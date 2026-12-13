@@ -1,11 +1,13 @@
-.recycle-page .rc-nav {
+.recycle-page .rc-nav.container {
     display: flex;
-    gap: 14px 30px;
-    flex-wrap: wrap;
-    padding-block: 24px;
-    border-bottom: 1px solid var(--color-card-border);
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: thin;
+    width: 100%;
+    max-width: none;
+    padding-inline: max(20px, (100% - 1160px) / 2);
+    gap: 6px;
 }
-.recycle-page .rc-nav a,
 .recycle-page .rc-back {
     color: var(--color-primary);
     text-decoration: none;
@@ -22,8 +24,9 @@
 }
 .recycle-page .rc-section h2 {
     margin: 0 0 18px;
-    padding-left: 18px;
-    border-left: 3px solid var(--brand-blue);
+    display: flex;
+    align-items: center;
+    gap: 16px;
     font-size: clamp(25px, 3vw, 34px);
     letter-spacing: -.035em;
 }
@@ -118,7 +121,6 @@
     .recycle-page .rc-hud-details .rc-photo { max-width: 400px; }
 }
 @media (max-width: 720px) {
-    .recycle-page .rc-nav { gap: 16px 22px; }
     .recycle-page .rc-section { padding-block: 36px; }
     .recycle-page .rc-grid,
     .recycle-page .rc-split,

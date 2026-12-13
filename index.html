@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261213">
+    <link rel="stylesheet" href="brand.css?v=20261213-2">
     <script defer src="analytics.js"></script>
 </head>
 <body class="portfolio">
@@ -160,11 +160,7 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
     <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
         <div class="modal-content">
             <div class="modal-header">
-                <div class="breadcrumb">
-                    <a href="#projects" class="breadcrumb-link" id="modalBreadcrumb" data-i18n="modal.projectBreadcrumb">Projects</a>
-                    <span> / </span>
-                    <span id="modalTitle" data-i18n="modal.projectDetails">Project Details</span>
-                </div>
+                <h2 id="modalTitle"></h2>
                 <button class="modal-close" id="modalClose" type="button" data-i18n-attr-aria-label="modal.close" aria-label="Close"><span aria-hidden="true">&times;</span></button>
             </div>
             <div class="modal-body">
@@ -180,21 +176,14 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
                     <div class="tab-content">
                         <!-- Overview Tab -->
                         <div class="tab-pane active" id="overviewTab">
-                            <div class="project-detail-video" id="modalVideo">
-                                <!-- Video will be inserted here -->
+                            <div>
+                                <div class="project-detail-video" id="modalVideo"></div>
+                                <div id="modalLinks" class="project-links"></div>
                             </div>
                             <div class="project-detail-section">
-                                <!-- Header with Links Container -->
-                                <div class="header-with-links" style="display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 1rem; margin-bottom: 1rem;">
-                                    <h3 data-i18n="global.overview">Project Overview</h3>
-                                    <div id="modalLinks" class="project-links"></div>
-                                </div>
-
+                                <div id="projectTypeBadge"></div>
+                                <h3 id="roleInfo"></h3>
                                 <p id="modalDescription"></p>
-                                <div class="project-meta">
-                                    <div class="project-type-badges" id="projectTypeBadge"></div>
-                                    <div class="role-info" id="roleInfo"></div>
-                                </div>
                                 <div class="tech-stack" id="modalTechStack"></div>
                                 <div class="download-section" id="downloadSection"></div>
                             </div>
@@ -239,9 +228,9 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" data-i18n-attr-aria-label="index.contactBackToTop" aria-label="Back to top">↑</button>
 
-    <script src="locale.js?v=20261213"></script>
-    <script src="project-content.ko.js?v=20261213"></script>
-    <script src="detail-shell.js?v=20261213"></script>
-    <script src="app.js?v=20261213"></script>
+    <script src="locale.js?v=20261213-2"></script>
+    <script src="project-content.ko.js?v=20261213-2"></script>
+    <script src="detail-shell.js?v=20261213-2"></script>
+    <script src="app.js?v=20261213-2"></script>
 </body>
 </html>

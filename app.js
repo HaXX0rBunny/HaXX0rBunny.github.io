@@ -19,7 +19,8 @@ const projectsData = {
             "C++",
             "Blueprint"
         ],
-        "byline": "Team lead, 4 people at the start and 3 at completion",
+        "byline": "Team lead / Final team of 3",
+        "cardSummary": "I wrote the movement, dodge and camera controls in C++ and tied the size of raindrops to the game’s time scale.",
         "description": "I built the stages and programmed movement, directional dodges and camera controls in C++. I used Motion Matching and linked time dilation in Blueprint to the scale of Niagara raindrops.",
         "videoUrl": "https://www.youtube.com/embed/264Wfi25UOU",
         "poster": "Assets/images/edgedrive-gameplay.jpg",
@@ -83,9 +84,11 @@ const projectsData = {
         "project_type": "team",
         "is_team_project": true,
         "team_size": 2,
+        "team_label": "Team of 2 / Jun 19–25, 2024",
         "my_role": "Gameplay & Systems Programmer",
         "technologies": ["C", "CProcessing", "FMOD"],
-        "byline": "2-person team, gameplay",
+        "byline": "Gameplay / Team of 2",
+        "cardSummary": "I programmed the boss’s attack, hit and death states and reused projectiles between attacks.",
         "description": "I wrote the boss state machine and collision tests for this 2D platformer. I used a pool to reuse projectiles between attacks.",
         "videoUrl": "https://www.youtube.com/embed/dd0ZqgdRN5Y",
         "poster": "Assets/images/megarogue-gameplay.jpg",
@@ -112,18 +115,21 @@ const projectsData = {
         ],
         "troubleshooting": {
             "projectile_timestep": {
+                "title": "Projectile movement at different frame rates",
                 "problem": "Projectile movement could slow down at 60 Hz and stop updating at frame times below 0.01 seconds.",
                 "root_cause": "The integration count used floor(dt / 0.01), discarding the remainder and producing zero steps at 120 Hz.",
                 "solution": "Split each frame's full dt into three equal substeps and run movement plus collision for every substep.",
                 "result": "The updated loop integrates the complete frame delta across three substeps, eliminating zero-step updates at high refresh rates."
             },
             "enemy_patrol_collision": {
+                "title": "Patrols moving into walls",
                 "problem": "A patrolling enemy could accumulate movement into a wall or platform edge before reversing.",
                 "root_cause": "The code reversed velocity after a tentative move without restoring the pre-move position.",
                 "solution": "Save originalPos, test the tentative move, restore on collision or missing ground, then flip direction.",
                 "result": "Rejected patrol moves no longer become the starting point of the next frame."
             },
             "sound_lifetime": {
+                "title": "Audio cleanup on state changes",
                 "problem": "Player and menu audio handles had overlapping or missing cleanup paths across state transitions.",
                 "root_cause": "Cleanup was split between button callbacks, GameOver_exit, and state-exit functions.",
                 "solution": "Moved ownership to the corresponding game/menu exit paths and removed duplicate callback cleanup.",
@@ -149,8 +155,8 @@ const projectsData = {
         "team_size": 4,
         "my_role": "UI Systems & Gameplay Integration Programmer",
         "technologies": ["C++", "Alpha Engine", "FMOD"],
-        "byline": "4-person team, UI",
-        "description": "I built the shop and combat HUD. When clicking a menu also triggered a combat action, I separated input handling by game state.",
+        "byline": "UI / Team of 4",
+        "description": "I built the shop and combat HUD and fixed a bug that let menu clicks trigger combat actions.",
         "videoUrl": "https://www.youtube.com/embed/I_cFyhu3i0E",
         "detailPage": "huntress.html",
         "links": {
@@ -204,7 +210,7 @@ const projectsData = {
             "FBX SDK"
         ],
         "byline": "Game Tech Lab / Teams of 3 to 4",
-        "description": "I built an atlas baker and an HLSL shader for octahedral impostors. In a scene with 50,000 copies of one mesh, frame time fell from 6.62 ms to 3.21 ms.",
+        "description": "I built an octahedral impostor baker and shader. In a scene with 50,000 copies of one mesh, frame time dropped from 6.62 ms to 3.21 ms.",
         "title": "C++ Rendering & Engine Development",
         "views": [["editor"], ["mesh", "gametechlab/evidence/week05-runtime-full-mesh.png"], ["impostor", "gametechlab/evidence/week05-runtime-impostor.png"]],
         "coverImage": "Assets/images/GameTechLab3rd-Engine-Editor.png",
@@ -319,11 +325,11 @@ const projectsData = {
         },
         "highlights": [
             {
-                "label": "Impostor comparison",
+                "label": "Impostors",
                 "href": "gametechlab.html#week05/evidence"
             },
             {
-                "label": "Standalone build",
+                "label": "Build",
                 "href": "gametechlab.html#week09/evidence"
             }
         ]
@@ -345,8 +351,8 @@ const projectsData = {
             "Slate",
             "Perforce"
         ],
-        "byline": "Team lead, 3 people / Released on Fab",
-        "description": "The plug-in exaggerates movement without editing the original animation. I built the motion analyzer, GPU deformation and Slate controls. I also coordinated when our renderer would read each frame’s results.",
+        "byline": "Led a team of 3 / Fab release",
+        "description": "I built a motion analyzer, GPU deformation and a live preview editor. Artists can exaggerate a pose without changing the original animation.",
         "views": [["cover"], ["original", "overanimation/motion-phase-original-grid.png"], ["deformed", "overanimation/motion-phase-deformed-grid.png"]],
         "coverImage": "Assets/images/overanimation/dynamic-overanimation-hero.webp",
         "coverAlt": "Dynamic OverAnimation product artwork showing a stylized GPU mesh deformation effect",
@@ -450,8 +456,8 @@ const projectsData = {
             "UMG",
             "Diversion"
         ],
-        "byline": "3-person team / 2026 Epic AI MegaJam",
-        "description": "In this defense game, players escort a walking fortress and recruit fallen enemies. I built hit reactions, the HUD and menus, including how prompts switch between keyboard and gamepad.",
+        "byline": "2026 Epic AI MegaJam / Team of 3",
+        "description": "I built hit reactions, menus and the HUD for a game about defending a walking fortress. The prompts follow the player’s switch between keyboard and gamepad.",
         "views": [["cover"], ["keyboard", "recycle/hud-keyboard.webp"], ["controller", "recycle/hud-gamepad.webp"]],
         "coverImage": "Assets/images/recycle/recycle-cover.webp",
         "coverAlt": "Recycle gameplay with the walking fortress in a desert",
@@ -784,8 +790,18 @@ function createProjectCard(id, project) {
     const href = project.detailPage || project.links?.overview || `#project-${id}`;
     const cover = project.coverImage || project.poster || "Assets/images/huntress-gameplay.jpg";
     const t = key => getPortfolioText('index.' + key);
+    const destination = href + ({3:'#troubleshooting', 5:'#result', 6:'#hud'}[id] || '');
+    const action = t({3:'fixes', 4:'weeks', 5:'comparison', 6:'hud'}[id] || 'videoDetails');
     const views = project.views || [];
-    const links = (project.highlights || []).map(item => `<a href="${item.href}">${item.label}</a>`);
+    const tools = project.technologies.slice(0, 3).join(' / ');
+    const frames = views.map(([key, path]) => ({
+        src: path ? 'Assets/images/' + path : cover,
+        thumb: 'Assets/images/previews/' + (key === 'cover' && id === '6' ? 'recycle' : key) + '.webp',
+        label: path ? t(key + 'Note') : project.title,
+        choice: t(key),
+        alt: path ? project.title + ' / ' + t(key) : project.coverAlt
+    }));
+    const links = frames.length ? (project.highlights || []).map(item => `<a href="${item.href}">${item.label}</a>`) : [];
     if (project.links?.fab) links.push(`<a href="${project.links.fab}" target="_blank" rel="noopener noreferrer">${t('fabLink')}</a>`);
     if (project.downloadLink) links.push(`<a href="${project.downloadLink}" target="_blank" rel="noopener noreferrer">${project.downloadLabel || getPortfolioText('global.downloadDemo')}</a>`);
     card.innerHTML = `
@@ -793,28 +809,33 @@ function createProjectCard(id, project) {
             <a href="${href}" class="work-image" tabindex="-1" aria-label="${project.title}">
                 <img src="${cover}" alt="${project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
             </a>
-            ${views.length ? `<div class="view-options" role="group" aria-label="${project.title} ${t('screens')}">
-                ${views.map(([key], i) => `<button type="button" aria-pressed="${i === 0}">${t(key)}</button>`).join('')}
+            ${frames.length ? `<button class="expand-shot" type="button" aria-label="${t('enlarge')}"></button>
+            <div class="view-options" role="group" aria-label="${project.title} ${t('screens')}">
+                ${frames.map(({choice,thumb}, i) => `<button type="button" aria-pressed="${i === 0}">
+                    <img src="${thumb}" width="64" height="36" alt="" loading="lazy">${choice}</button>`).join('')}
             </div>` : ''}
         </div>
         <div class="work-copy">
             <p class="work-context">${project.byline}</p>
             <h3><a href="${href}">${project.title}</a></h3>
-            <p class="work-summary">${project.description}</p>
-            <p class="tools-used">${project.technologies.join(', ')}</p>
+            <p class="work-summary">${project.cardSummary || project.description}</p>
+            ${frames.length ? `<p class="tools-used" aria-live="polite">${tools}</p>` : ''}
             <div class="work-links">
-                <a href="${href}">${getPortfolioText('global.viewDetails')}</a>
+                <a href="${destination}" aria-label="${project.title} — ${action}">${action}</a>
                 ${links.join('')}
             </div>
         </div>`;
-    const image = card.querySelector('img');
+    const image = card.querySelector('.work-image img');
     const buttons = card.querySelectorAll('.view-options button');
+    let active = 0;
     buttons.forEach((button, index) => button.addEventListener('click', () => {
-        const [key, path] = views[index];
-        image.src = path ? 'Assets/images/' + path : cover;
-        image.alt = path ? project.title + ' / ' + t(key) : project.coverAlt;
+        active = index;
+        image.src = frames[index].src;
+        image.alt = frames[index].alt;
+        card.querySelector('.tools-used').textContent = index ? frames[index].label : tools;
         buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
     }));
+    card.querySelector('.expand-shot')?.addEventListener('click', () => openScreens(frames, active));
     return card;
 }
 
@@ -888,15 +909,6 @@ function openProjectModal(projectId, options = {}) {
 
     const timelineButton = document.querySelector('[data-tab="timeline"]');
     if (timelineButton) timelineButton.hidden = !project.development_timeline;
-
-    // Show/hide collaboration tab based on project type
-    const collaborationTab = document.getElementById('collaborationTab');
-    if (collaborationTab) {
-        collaborationTab.style.display = 'block';
-        collaborationTab.textContent = project.is_team_project
-            ? getPortfolioText('modal.tabCollaboration', 'Team & Collaboration')
-            : getPortfolioText('global.soloDevelopment', 'Solo Development');
-    }
 
     // Show modal
     projectModal.classList.add('active');
@@ -1036,28 +1048,8 @@ function populateOverviewTab(project) {
         }
     }
 
-    // Project type badge
-    if (projectTypeBadge) {
-        const typeText = project.team_label || project.type_label || (project.is_team_project
-            ? `${getPortfolioText('index.team', 'Team')}, ${project.team_size}`
-            : getPortfolioText('index.solo', 'Solo'));
-        const typeBadgeClass = project.is_team_project ? 'team' : 'solo';
-        const scopeBadge = project.scope_label
-            ? `<div class="project-scope-badge">${project.scope_label}</div>`
-            : '';
-
-        projectTypeBadge.innerHTML = `
-            <div class="project-type-badge ${typeBadgeClass}">
-                <span>${typeText}</span>
-            </div>
-            ${scopeBadge}
-        `;
-    }
-
-    // Role info
-    if (roleInfo) {
-        roleInfo.innerHTML = `<strong>${getPortfolioText('modal.rolePrefix', 'Role:')}</strong> ${project.my_role}`;
-    }
+    projectTypeBadge.textContent = project.team_label || project.byline;
+    roleInfo.textContent = project.my_role;
 
     // Tech stack
     if (modalTechStack) {
@@ -1082,46 +1074,21 @@ function populateCollaborationTab(project) {
     const collaborationContent = document.querySelector('#collaborationTab-content .collaboration-content');
     if (!collaborationContent) return;
 
-    if (project.is_team_project) {
-        const teamSize = project.collaboration_details.team_size;
-        const teamSizeText = typeof teamSize === 'number'
-            ? (window.PortfolioI18n?.getLocale?.() === 'ko' ? `${teamSize}명` : `${teamSize} members`)
-            : teamSize;
-        collaborationContent.innerHTML = `
-            <div class="team-overview">
-                <h3>${getPortfolioText('global.teamOverview', 'Team Overview')}</h3>
-                <p><strong>${getPortfolioText('global.teamSize', 'Team Size')}:</strong> ${teamSizeText}</p>
-                <p><strong>${getPortfolioText('global.myRole', 'My Role')}:</strong> ${project.collaboration_details.my_role}</p>
-                <p><strong>${getPortfolioText('global.teamDynamics', 'Team Dynamics')}:</strong> ${project.collaboration_details.team_dynamics}</p>
-            </div>
-            ${project.collaboration_details.team_roles?.length ? `<div class="team-roles">
-                <h3>${getPortfolioText('global.teamComposition', 'Team Composition')}</h3>
-                <ul>${project.collaboration_details.team_roles.map(role => `<li>${role}</li>`).join('')}</ul>
-            </div>` : ''}
-            <div class="collaboration-tools">
-                <h3>${getPortfolioText('global.collaborationTools', 'Collaboration Tools')}</h3>
-                <ul>
-                    ${project.collaboration_details.collaboration_tools.map(tool => `<li>${tool}</li>`).join('')}
-                </ul>
-            </div>
-        `;
-    } else {
-        collaborationContent.innerHTML = `
-            <div class="team-overview">
-                <h3>${getPortfolioText('global.soloDevelopment', 'Solo Development')}</h3>
-                <p><strong>${getPortfolioText('global.projectType', 'Project Type')}:</strong> ${project.collaboration_details.project_type}</p>
-                <p><strong>${getPortfolioText('global.scope', 'Scope')}:</strong> ${project.collaboration_details.scope}</p>
-                ${project.collaboration_details.time_constraint ?
-                `<p><strong>${getPortfolioText('global.timeConstraint', 'Time Constraint')}:</strong> ${project.collaboration_details.time_constraint}</p>` : ''}
-            </div>
-            <div class="team-roles">
-                <h3>${getPortfolioText('global.selfManagedAspects', 'Self-Managed Aspects')}</h3>
-                <ul>
-                    ${project.collaboration_details.self_managed_aspects.map(aspect => `<li>${aspect}</li>`).join('')}
-                </ul>
-            </div>
-        `;
-    }
+    const info = project.collaboration_details;
+    collaborationContent.innerHTML = `
+        <div class="team-overview">
+            <h3>${getPortfolioText('global.teamOverview')}</h3>
+            <p>${info.team_dynamics}</p>
+        </div>
+        <div class="team-roles">
+            <h3>${getPortfolioText('global.teamComposition')}</h3>
+            <ul>${info.team_roles.map(role => `<li>${role}</li>`).join('')}</ul>
+        </div>
+        <div class="collaboration-tools">
+            <h3>${getPortfolioText('global.collaborationTools')}</h3>
+            <ul>${info.collaboration_tools.map(tool => `<li>${tool}</li>`).join('')}</ul>
+        </div>
+    `;
 }
 
 function populateTechnicalTab(project) {
@@ -1137,33 +1104,15 @@ function populateChallengesTab(project) {
     const challengesContent = document.querySelector('#challengesTab .challenges-content');
     if (!challengesContent) return;
 
-    const troubleshootingCards = Object.entries(project.troubleshooting).map(([key, issue]) => `
-        <div class="troubleshooting-card">
-            <h4>${issue.title || key.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</h4>
-            <div class="problem-solution-grid">
-                <div class="problem-section">
-                    <h5>${getPortfolioText('global.problem', 'Problem')}</h5>
-                    <p>${issue.problem}</p>
-                </div>
-                <div class="solution-section">
-                    <h5>${getPortfolioText('global.solution', 'Solution')}</h5>
-                    <p>${issue.solution}</p>
-                </div>
-            </div>
-            <div class="problem-solution-grid">
-                <div class="problem-section">
-                    <h5>${getPortfolioText('global.rootCause', 'Root Cause')}</h5>
-                    <p>${issue.root_cause}</p>
-                </div>
-                <div class="result-highlight">
-                    <h5>${getPortfolioText('global.result', 'Result')}</h5>
-                    <p>${issue.result}</p>
-                </div>
-            </div>
-        </div>
+    const rows = { problem: 'problem', root_cause: 'rootCause', solution: 'solution', result: 'result' };
+    challengesContent.innerHTML = Object.entries(project.troubleshooting).map(([key, issue]) => `
+        <section class="troubleshooting-card">
+            <h4>${issue.title || key.replaceAll('_', ' ')}</h4>
+            <dl>${Object.entries(rows).map(([field, label]) =>
+                `<div><dt>${getPortfolioText('global.' + label)}</dt><dd>${issue[field]}</dd></div>`
+            ).join('')}</dl>
+        </section>
     `).join('');
-
-    challengesContent.innerHTML = troubleshootingCards;
 }
 
 function populateTimelineTab(project) {

@@ -3,9 +3,10 @@ window.PORTFOLIO_PROJECT_KO = {
     "1": {
         "team_label": "최종 3인 팀, 2024.12 – 2025.02",
         "scope_label": "게임플레이",
-        "my_role": "팀장, 스테이지, 캐릭터, 시간 제어",
-        "byline": "팀장, 4인으로 시작해 3인으로 완성",
-        "description": "스테이지와 캐릭터를 맡아 C++로 이동과 회피, 시점 조작을 구현하고 Motion Matching을 적용했습니다. Blueprint에서 시간 배율을 바꾸면 Niagara의 빗방울 크기도 따라 변하도록 했습니다.",
+        "my_role": "팀장 겸 게임플레이 프로그래머",
+        "byline": "팀장 / 최종 3인 팀",
+        "cardSummary": "C++로 이동과 회피, 시점 조작을 구현하고 시간 배율에 맞춰 빗방울 크기를 바꿨습니다.",
+        "description": "스테이지와 플레이어 캐릭터를 맡았습니다. C++로 이동과 회피, 시점 조작을 구현하고 Motion Matching으로 동작을 연결했습니다. Blueprint에서 시간 배율을 바꾸면 Niagara의 빗방울 크기도 따라 변합니다.",
         "collaboration_details": {
             "team_size": "4명으로 시작, 최종 3명",
             "my_role": "팀장, 스테이지, 캐릭터, 시간 제어",
@@ -38,7 +39,7 @@ window.PORTFOLIO_PROJECT_KO = {
         },
         "development_timeline": null,
         "subtitle": "3D 액션 게임, 캐릭터 이동과 시간 제어",
-        "source_note": "공개 저장소에서 캐릭터 조작 C++ 컴포넌트와 일부 에셋을 볼 수 있습니다. 시간 제어와 비 파티클 Blueprint의 동작은 영상과 배포 빌드에 담았습니다.",
+        "source_note": "저장소에 캐릭터 조작 코드와 일부 에셋을 공개했습니다. 시간 제어와 비 연출은 플레이 영상과 빌드에서 확인할 수 있습니다.",
         "highlights": [
             {
                 "label": "C++ 캐릭터 조작",
@@ -49,16 +50,17 @@ window.PORTFOLIO_PROJECT_KO = {
             "href": "https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/docs/edgedrive-blueprint.md"
             },
             {
-                "label": "공개 캐릭터, 입력 에셋",
+                "label": "캐릭터와 입력 에셋",
             "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/tree/Sanghyeon/Content"
             }
         ]
     },
     "2": {
-        "team_label": "팀 프로젝트, 2명",
+        "team_label": "2인 팀 / 2024.06.19 – 06.25",
         "scope_label": "게임 프로젝트",
         "my_role": "게임플레이와 시스템 개발",
-        "byline": "2인 팀, 게임플레이",
+        "byline": "게임플레이 / 2인 팀",
+        "cardSummary": "보스의 공격과 피격, 사망을 상태별로 나누고 발사체를 재사용하도록 구현했습니다.",
         "description": "보스의 공격과 피격, 사망을 상태별로 나누고 충돌 판정을 구현했습니다. 발사체는 풀에 돌려보내 다음 공격에서 다시 사용했습니다.",
         "collaboration_details": {
             "team_size": 2,
@@ -83,9 +85,9 @@ window.PORTFOLIO_PROJECT_KO = {
         "troubleshooting": {
             "projectile_timestep": {
                 "problem": "60Hz에서 발사체가 느려지거나, 프레임 간격이 0.01초 미만이면 업데이트가 멈추는 현상",
-                "root_cause": "프레임 통합 횟수를 `floor(dt / 0.01)`으로 계산해 나머지 시간을 버려 120Hz에서 0 step이 발생",
-                "solution": "프레임 델타를 3분할 서브스텝으로 나눠 이동/충돌을 분할 처리",
-                "result": "매 프레임의 전체 dt를 세 번의 서브스텝에 반영해 고주사율에서도 0-step 업데이트가 발생하지 않도록 보정",
+                "root_cause": "프레임 시간을 0.01초로 나눈 뒤 소수점을 버렸습니다. 120Hz에서는 한 프레임이 약 0.008초여서 업데이트 횟수가 0이 됐습니다.",
+                "solution": "한 프레임의 시간을 셋으로 나누고 각 구간마다 이동과 충돌을 계산했습니다.",
+                "result": "한 프레임이 0.01초보다 짧아도 발사체가 멈추지 않게 됐습니다.",
                 "title": "프레임레이트에 따른 발사체 이동 오차"
             },
             "enemy_patrol_collision": {
@@ -130,8 +132,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "팀 프로젝트, 4명",
         "scope_label": "게임 프로젝트",
         "my_role": "UI 개발과 게임 상태 연동",
-        "byline": "4인 팀, UI 개발",
-        "description": "상점과 전투 HUD를 만들었습니다. 메뉴를 클릭할 때 전투 조작도 실행되는 문제를 발견해 게임 상태에 따라 입력 처리를 나눴습니다.",
+        "byline": "UI 개발 / 4인 팀",
+        "description": "상점과 전투 HUD를 맡아 메뉴 클릭이 전투 입력으로도 처리되는 문제를 고쳤습니다.",
         "collaboration_details": {
             "team_size": 4,
             "my_role": "UI 개발과 게임 상태 연동",
@@ -183,7 +185,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "렌더링, 독립 실행 빌드",
         "my_role": "렌더링과 엔진 개발",
         "byline": "게임테크랩 3기 / 주차별 3~4인 팀",
-        "description": "같은 메시를 5만 개 그리는 장면에 Octahedral Impostor를 적용했습니다. 방향별 이미지를 굽는 도구와 보간 셰이더를 구현해 이 장면의 프레임 시간을 6.62ms에서 3.21ms로 줄였습니다.",
+        "description": "방향별 이미지를 굽는 도구와 임포스터 셰이더를 구현했습니다. 같은 메시 5만 개를 그리는 장면에서 프레임 시간을 6.62ms에서 3.21ms로 줄였습니다.",
         "title": "C++ 렌더링과 엔진 개발",
         "coverAlt": "Game Tech Lab 과정에서 개발한 커스텀 C++ 엔진 파티클 에디터",
         "coverLabel": "C++ 자체 엔진",
@@ -295,11 +297,11 @@ window.PORTFOLIO_PROJECT_KO = {
         "subtitle": "C++ 렌더링 및 엔진 개발",
         "highlights": [
             {
-                "label": "임포스터 비교 보기",
+                "label": "렌더링 비교",
                 "href": "gametechlab.html#week05/evidence"
             },
             {
-                "label": "독립 실행 빌드 보기",
+                "label": "독립 실행 빌드",
                 "href": "gametechlab.html#week09/evidence"
             }
         ]
@@ -309,8 +311,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "Fab 출시",
         "my_role": "팀장, 동작 분석, GPU 변형, 편집 도구",
         "subtitle": "애니메이션 과장 변형 플러그인",
-        "byline": "팀장, 3인 팀 / Fab 출시",
-        "description": "원본 애니메이션을 고치지 않고 움직임의 강약을 살리는 Unreal Engine 플러그인입니다. 동작 분석과 GPU 변형, Slate 편집기를 맡았습니다. 팀원과 분석 결과를 넘길 시점을 정하고 각 기능을 통합했습니다.",
+        "byline": "팀장 / 3인 팀 / Fab 출시",
+        "description": "팔을 뻗을 때는 동작을 과장하고 멈추면 원래 형태로 돌아옵니다. 움직임을 분석해 메시를 변형하는 기능과 효과를 조절하는 편집기를 만들었습니다.",
         "coverAlt": "스타일화된 GPU 메시 변형 효과를 보여 주는 Dynamic OverAnimation 제품 이미지",
         "coverLabel": "Dynamic OverAnimation",
         "collaboration_details": {
@@ -396,8 +398,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "3인 팀, 2026년 11월",
         "scope_label": "itch.io Windows 빌드 공개",
         "my_role": "전투 피드백, HUD와 메뉴, 입력",
-        "byline": "3인 팀 / 2026 Epic AI MegaJam",
-        "description": "움직이는 요새를 지키며 쓰러진 적을 아군으로 바꾸는 게임입니다. 피격 반응과 메뉴, HUD를 맡아 키보드와 게임패드를 바꿔 쓸 때 화면의 조작 안내도 함께 바뀌도록 했습니다.",
+        "byline": "2026 Epic AI MegaJam / 3인 팀",
+        "description": "움직이는 요새를 지키는 게임에서 피격 반응과 메뉴, HUD를 맡았습니다. 키보드와 게임패드를 바꿔 쓰면 화면의 조작 안내도 함께 바뀝니다.",
         "coverAlt": "사막의 보행 요새와 Recycle 게임플레이",
         "downloadLabel": "itch.io Windows 빌드"
     }

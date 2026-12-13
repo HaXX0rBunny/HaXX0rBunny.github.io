@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261213">
+    <link rel="stylesheet" href="brand.css?v=20261213-2">
     <script defer src="analytics.js"></script>
 </head>
 <body class="overanim-page">
@@ -22,7 +22,7 @@
         <div class="container lab-nav-content">
             <a class="lab-brand" href="index.html">HaXX0rBunny</a>
             <div class="lab-nav-actions">
-                <a class="lab-back-link" href="index.html#projects" data-oa-key="nav.back">Back to portfolio</a>
+                <a class="lab-back-link" href="index.html#work-overanimation" data-oa-key="nav.back">Back to portfolio</a>
                 <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to light theme">Light</button>
                 <button class="theme-toggle lang-toggle" id="languageToggle" type="button" aria-label="Switch to Korean">한국어</button>
             </div>
@@ -85,15 +85,29 @@
                         <p class="overanim-panel-label" data-oa-key="validation.compareLabel">Phase-driven deformation</p>
                         <h2 data-oa-key="validation.compareTitle">The same motion, with exaggeration applied</h2>
                     </header>
-                    <div class="overanim-evidence-gallery">
-                        <figure>
-                            <img src="Assets/images/overanimation/motion-phase-original-grid.png" alt="Four original combat animation frames before OverAnimation deformation" loading="lazy" data-oa-key="validation.originalImageAlt" data-oa-attr="alt">
-                            <figcaption><strong data-oa-key="validation.originalTitle">Before</strong><span data-oa-key="validation.originalBody">Four poses from the original animation.</span></figcaption>
-                        </figure>
-                        <figure>
-                            <img src="Assets/images/overanimation/motion-phase-deformed-grid.png" alt="Four combat animation frames with phase-driven OverAnimation deformation" loading="lazy" data-oa-key="validation.resultImageAlt" data-oa-attr="alt">
-                            <figcaption><strong data-oa-key="validation.resultTitle">After</strong><span data-oa-key="validation.resultBody">The mesh stretches and deforms with the motion to emphasize the action.</span></figcaption>
-                        </figure>
+                    <div class="pose-study">
+                        <div>
+                            <div class="pose-stage">
+                                <span class="pose-sample" aria-hidden="true"></span>
+                                <span class="pose-sample original" aria-hidden="true"></span>
+                                <span class="pose-divider" aria-hidden="true"></span>
+                                <input type="range" min="0" max="100" value="50" aria-label="Original on the left" data-i18n-attr-aria-label="index.originalShare">
+                            </div>
+                            <div class="pose-switch">
+                                <button data-split="100" data-oa-key="validation.originalTitle">Before</button>
+                                <button data-split="50" data-i18n="index.compare">Compare poses</button>
+                                <button data-split="0" data-oa-key="validation.resultTitle">After</button>
+                            </div>
+                        </div>
+                        <div class="pose-aside">
+                            <p data-i18n="index.poseHint">Pick a frame and drag the divider. Watch how the silhouette of the green character’s arm changes.</p>
+                            <div class="pose-choices">
+                                <button data-pose="1" data-i18n-attr-aria-label="index.pose1" aria-pressed="true"><span class="pose-sample"></span></button>
+                                <button data-pose="2" data-i18n-attr-aria-label="index.pose2" aria-pressed="false"><span class="pose-sample"></span></button>
+                                <button data-pose="3" data-i18n-attr-aria-label="index.pose3" aria-pressed="false"><span class="pose-sample"></span></button>
+                                <button data-pose="4" data-i18n-attr-aria-label="index.pose4" aria-pressed="false"><span class="pose-sample"></span></button>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -646,14 +660,14 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
     <footer class="overanim-footer">
         <div class="container">
             <div><strong>HaXX0rBunny</strong><span data-oa-key="footer.role">C++, Rendering, Unreal Engine</span></div>
-            <a href="index.html#projects" data-oa-key="nav.back">Back to portfolio</a>
+            <a href="index.html#work-overanimation" data-oa-key="nav.back">Back to portfolio</a>
         </div>
     </footer>
 
-    <script src="locale.js?v=20261213"></script>
+    <script src="locale.js?v=20261213-2"></script>
     <script src="overanimation.ko.js?v=20261213"></script>
     <script src="overanimation-localize.js"></script>
-    <script src="detail-shell.js?v=20261213"></script>
+    <script src="detail-shell.js?v=20261213-2"></script>
     <script src="code-view.js?v=20261017-theme16"></script>
 </body>
 </html>

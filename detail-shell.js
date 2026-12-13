@@ -69,3 +69,100 @@ document.addEventListener('click', (event) => {
     button.replaceWith(frame);
     frame.focus();
 });
+
+// Keep the original image links usable for new tabs and downloads.
+function openScreens(frames, index) {
+    const t = key => window.PortfolioI18n.t(key);
+    const viewer = document.createElement('dialog');
+    viewer.className = 'image-reader';
+    viewer.setAttribute('aria-label', t('index.enlarge'));
+    viewer.innerHTML = `<a target="_blank" rel="noopener noreferrer" aria-label="${t('index.fullSize')}"><img alt=""></a><div>
+        <button aria-label="${t('index.previousImage')}">←</button>
+        <span aria-live="polite"></span>
+        <button aria-label="${t('index.nextImage')}">→</button>
+        <button aria-label="${t('modal.close')}" autofocus>×</button></div>`;
+    const [prev, next, close] = viewer.querySelectorAll('button');
+    prev.hidden = next.hidden = frames.length < 2;
+    function show(step) {
+        index = (index + step + frames.length) % frames.length;
+        const frame = frames[index];
+        viewer.querySelector('a').href = frame.src;
+        viewer.querySelector('img').src = frame.src;
+        viewer.querySelector('img').alt = frame.alt;
+        viewer.querySelector('span').textContent = frame.label || frame.alt;
+    }
+    prev.onclick = () => show(-1);
+    next.onclick = () => show(1);
+    close.onclick = () => viewer.close();
+    viewer.onkeydown = e => {
+        if (e.key === 'ArrowLeft') show(-1);
+        if (e.key === 'ArrowRight') show(1);
+    };
+    viewer.onclick = e => { if (e.target === viewer) viewer.close(); };
+    viewer.onclose = () => viewer.remove();
+    document.body.append(viewer);
+    show(0);
+    viewer.showModal();
+}
+
+const poses = document.querySelector('.pose-study');
+if (poses) {
+    const slider = poses.querySelector('input');
+    const stage = poses.querySelector('.pose-stage');
+    const update = () => {
+        stage.style.setProperty('--split', slider.value + '%');
+        poses.querySelectorAll('[data-split]').forEach(button => {
+            button.setAttribute('aria-pressed', String(slider.value === button.dataset.split));
+        });
+    };
+    slider.addEventListener('input', update);
+    poses.addEventListener('click', event => {
+        const choice = event.target.closest('button');
+        if (!choice) return;
+        if (choice.dataset.pose) {
+            stage.dataset.pose = choice.dataset.pose;
+            poses.querySelectorAll('button[data-pose]').forEach(b => b.setAttribute('aria-pressed', String(b === choice)));
+        } else {
+            slider.value = choice.dataset.split;
+            update();
+        }
+    });
+    update();
+}
+
+const sectionLinks = [...document.querySelectorAll('main > nav a[href^="#"]')];
+if (sectionLinks.length) {
+    const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+    let previous = -1;
+    function trackSection() {
+        const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+        const current = bottom ? sections.length - 1 : sections.findLastIndex(s => s.getBoundingClientRect().top <= 172);
+        if (current === previous) return;
+        sectionLinks[previous]?.removeAttribute('aria-current');
+        previous = current;
+        const link = sectionLinks[current];
+        if (!link) return;
+        link.setAttribute('aria-current', 'location');
+        const rail = link.parentElement;
+        if (rail.scrollWidth > rail.clientWidth) {
+            rail.scrollLeft += link.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - link.offsetWidth) / 2;
+        }
+    }
+    window.addEventListener('scroll', trackSection, {passive:true});
+    window.addEventListener('load', trackSection);
+    window.addEventListener('resize', trackSection);
+}
+
+document.addEventListener('click', event => {
+    const link = event.target.closest('.rc-image-link, .lab-runtime-evidence-figure a');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const group = link.closest('.lab-runtime-evidence-figures, .rc-section');
+    const items = [...group.querySelectorAll('.rc-image-link, .lab-runtime-evidence-figure a')];
+    const unique = [...new Map(items.map(a => [a.href, a])).values()];
+    openScreens(unique.map(a => ({
+        src: a.href,
+        alt: a.querySelector('img').alt,
+        label: a.parentElement.querySelector('figcaption strong, figcaption p')?.textContent || a.parentElement.querySelector('figcaption')?.textContent
+    })), unique.findIndex(a => a.href === link.href));
+});
