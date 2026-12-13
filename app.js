@@ -583,6 +583,7 @@ document.addEventListener('DOMContentLoaded', function () {
         openLinkedProject();
     });
     window.addEventListener('hashchange', openLinkedProject);
+    window.addEventListener('hashchange', updateActiveNavLink);
     openLinkedProject();
     initializeScrollEffects();
     initializeTypingEffect();
@@ -671,14 +672,16 @@ function updateActiveNavLink() {
     sections.forEach(sectionId => {
         const section = document.getElementById(sectionId);
         if (section) {
-            const sectionTop = section.offsetTop - 100;
+            const sectionTop = section.getBoundingClientRect().top + window.scrollY - 100;
             if (window.scrollY >= sectionTop) {
                 current = sectionId;
             }
         }
     });
 
-    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = 'contact';
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
+        current = location.hash === '#skills' && document.getElementById('skills').getBoundingClientRect().top >= -2 ? 'skills' : 'contact';
+    }
     navLinks.forEach(link => {
         link.classList.remove('active');
         if (link.getAttribute('href') === `#${current}`) {
@@ -732,7 +735,7 @@ function initializeHeroVideo() {
     };
     const syncPlayback = () => {
         if (wantsPlay && inView && !document.hidden) {
-            if (!video.getAttribute('src')) video.src = video.dataset.src;
+            if (!video.getAttribute('src')) video.src = matchMedia('(max-width: 800px)').matches ? video.dataset.mobileSrc : video.dataset.src;
             video.play().catch(error => {
                 if (error.name !== 'AbortError') wantsPlay = false;
                 updateControls();
@@ -796,7 +799,9 @@ function createProjectCard(id, project) {
     const action = t({3:'fixes', 4:'weeks', 5:'comparison', 6:'hud'}[id] || 'videoDetails');
     const views = project.views || [];
     const initial = {4:1, 6:1}[id] || 0;
+    const preview = key => `Assets/images/previews/view-${key}.webp`;
     const frames = views.map(([key, path]) => ({
+        preview: preview(key === 'cover' ? (id === '6' ? 'recycle' : 'hero') : key),
         src: path ? 'Assets/images/' + path : cover,
         thumb: 'Assets/images/previews/' + (key === 'cover' && id === '6' ? 'recycle' : key) + '.webp',
         label: path ? t(key + 'Note') : project.title,
@@ -809,7 +814,7 @@ function createProjectCard(id, project) {
     card.innerHTML = `
         <div class="work-visual">
             <a href="${href}" class="work-image" tabindex="-1" aria-label="${project.title}">
-                <img src="${frames[initial]?.src || cover}" alt="${frames[initial]?.alt || project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
+                <img src="${frames[initial]?.preview || preview({1:'edge', 2:'mega', 3:'huntress'}[id])}" alt="${frames[initial]?.alt || project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
             </a>
             ${frames.length ? `<button class="expand-shot" type="button" aria-label="${t('enlarge')}"></button>
             <div class="view-options" role="group" aria-label="${project.title} ${t('screens')}">
@@ -833,7 +838,7 @@ function createProjectCard(id, project) {
     let active = initial;
     buttons.forEach((button, index) => button.addEventListener('click', () => {
         active = index;
-        image.src = frames[index].src;
+        image.src = frames[index].preview;
         image.alt = frames[index].alt;
         card.querySelector('[aria-live]').textContent = frames[index].label;
         buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));

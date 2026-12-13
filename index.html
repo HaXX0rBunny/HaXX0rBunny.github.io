@@ -15,15 +15,19 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-1">
+    <link rel="stylesheet" href="brand.css?v=20261214-2">
     <script defer src="analytics.js"></script>
 </head>
 <body class="portfolio">
-    <a class="skip-link" href="#main" data-i18n="index.skip">Skip to content</a>
-    <!-- Navigation -->
-    <nav class="navbar" id="navbar">
-        <div class="nav-container">
+    <header class="nav navbar" id="navbar">
+        <nav class="wrap nav-container">
+            <a class="skip-link" href="#main" data-i18n="index.skip">Skip to content</a>
             <a class="nav-logo" href="#hero">HaXX0rBunny</a>
+            <button class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Menu" data-i18n-attr-aria-label="index.menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#hero" class="nav-link" data-i18n="index.navHome">Home</a></li>
                 <li><a href="#projects" class="nav-link" data-i18n="index.navProjects">Projects</a></li>
@@ -33,60 +37,64 @@
             <div class="nav-controls">
                 <button class="theme-toggle" id="themeToggle" data-i18n-attr-aria-label="global.themeToLightAria" aria-label="Switch to light theme">Light</button>
                 <button class="theme-toggle lang-toggle" id="languageToggle" data-i18n="global.siteLangLabel" data-i18n-attr-aria-label="global.siteLangAria" aria-label="Korean">한국어</button>
-                <button class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Menu" data-i18n-attr-aria-label="index.menu">
-                    <span></span>
-                    <span></span>
-                    <span></span>
-                </button>
             </div>
-        </div>
-    </nav>
+        </nav>
+    </header>
 
     <!-- Main Content -->
     <main id="main">
         <section class="reel" id="hero" data-enter>
-            <div class="reel-stage" aria-hidden="true">
-                <video id="heroBackgroundVideo" muted loop playsinline preload="none" poster="Assets/images/edgedrive-gameplay.jpg" data-src="Assets/videos/edge-drive-loop.mp4"></video>
-            </div>
+            <video aria-hidden="true" id="heroBackgroundVideo" muted loop playsinline preload="none" poster="Assets/images/edgedrive-gameplay.jpg" data-src="Assets/videos/edge-drive-720.mp4" data-mobile-src="Assets/videos/edge-drive-432.mp4"></video>
             <div class="wrap">
-                <p class="discipline" data-i18n="index.ctaText">Gameplay and rendering programmer</p>
-                <h1 aria-label="Cho Sanghyeon"><span id="typingText" aria-hidden="true">Cho
+                <div class="hero-text">
+                    <p class="discipline" data-i18n="index.ctaText">Gameplay and rendering programmer</p>
+                    <h1 aria-label="Cho Sanghyeon"><span id="typingText" aria-hidden="true">Cho
 Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
-                <p class="intro" data-i18n="index.heroDescription">I started with mods for games I loved. Today I build character movement in C++ and Unreal Engine. I led a team of three to release our animation plug-in on Fab.</p>
-                <div class="reel-links">
-                    <a class="primary" href="#projects" data-i18n="index.viewProjects">Explore projects</a>
-                    <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    <p class="intro" data-i18n="index.heroDescription">I started with mods for games I loved. Today I build character movement in C++ and Unreal Engine. I led a team of three to release our animation plug-in on Fab.</p>
+                    <div class="reel-links">
+                        <a class="primary" href="#projects" data-i18n="index.viewProjects">Explore projects</a>
+                        <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                    <div class="reel-controls" id="heroVideoControls" role="group" aria-label="Background video" hidden>
+                        <a href="#project-1" aria-label="Edge Drive">Edge Drive</a>
+                        <button id="heroVideoPlay" type="button" aria-controls="heroBackgroundVideo" aria-label="Play background video" title="Play background video" aria-pressed="false">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z"/></svg>
+                        </button>
+                        <button id="heroVideoStop" type="button" aria-controls="heroBackgroundVideo" aria-label="Stop background video" title="Stop background video" aria-pressed="true">
+                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4Z"/></svg>
+                        </button>
+                    </div>
                 </div>
             </div>
-            <div class="reel-controls" id="heroVideoControls" role="group" aria-label="Background video" hidden>
-                <a href="#project-1" aria-label="Edge Drive">Edge Drive</a>
-                <button id="heroVideoPlay" type="button" aria-controls="heroBackgroundVideo" aria-label="Play background video" title="Play background video" aria-pressed="false">
-                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z"/></svg>
-                </button>
-                <button id="heroVideoStop" type="button" aria-controls="heroBackgroundVideo" aria-label="Stop background video" title="Stop background video" aria-pressed="true">
-                    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4Z"/></svg>
-                </button>
+        </section>
+
+        <section class="work" id="projects">
+            <div class="wrap">
+                <header class="work-heading">
+                    <h2 data-i18n="index.featuredProjects">Selected projects</h2>
+                    <nav aria-label="Project index" data-i18n-attr-aria-label="index.projectIndexAria">
+                        <a href="#work-overanimation" data-i18n="index.projectIndexPlugin">Animation</a>
+                        <a href="#work-gametechlab" data-i18n="index.projectIndexEngine">Rendering</a>
+                        <a href="#work-recycle" data-i18n="index.projectIndexRecycle">Game UI</a>
+                        <a href="#work-edgedrive" data-i18n="index.projectIndexGameplay">Controls</a>
+                    </nav>
+                </header>
+                <div class="work-grid" id="projectsGrid"></div>
+            </div>
+        </section>
+        <section class="archive" id="archive">
+            <div class="wrap">
+                <h2 data-i18n="index.additionalProjects">Earlier games</h2>
+                <div class="work-grid" id="additionalProjectsGrid"></div>
             </div>
         </section>
 
-        <section class="wrap work" id="projects">
-            <header class="work-heading">
-                <h2 data-i18n="index.featuredProjects">Selected projects</h2>
-                <nav aria-label="Project index" data-i18n-attr-aria-label="index.projectIndexAria">
-                    <a href="#work-overanimation" data-i18n="index.projectIndexPlugin">Animation</a>
-                    <a href="#work-gametechlab" data-i18n="index.projectIndexEngine">Rendering</a>
-                    <a href="#work-recycle" data-i18n="index.projectIndexRecycle">Game UI</a>
-                    <a href="#work-edgedrive" data-i18n="index.projectIndexGameplay">Controls</a>
-                </nav>
-            </header>
-            <div class="work-grid" id="projectsGrid"></div>
-            <h2 data-i18n="index.additionalProjects">Earlier games</h2>
-            <div class="work-grid" id="additionalProjectsGrid"></div>
-        </section>
+    </main>
 
-        <section class="background-info" id="skills">
-            <div class="wrap bio">
+    <footer class="closing background-info" id="skills">
+        <div class="wrap">
+            <div class="bio">
                 <div>
                     <h2 data-i18n="index.skillsExpertise">Programming notes</h2>
                     <p class="motivation" data-i18n="index.motivation">I like tracing a small glitch on screen back to the line of code that caused it. These are four problems I ran into and what I changed.</p>
@@ -113,43 +121,40 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
                         <a href="gametechlab.html#week09/evidence" data-i18n="index.skillAiLink">Standalone build</a>
                     </details>
                 </div>
-                <h2 data-i18n="index.educationTraining">Education</h2>
-                <ol class="study">
-                    <li><div><h3>KRAFTON Jungle</h3><span data-i18n="index.jungle">Game Tech Lab, third cohort</span></div><time>2026</time></li>
-                    <li><div><h3>DigiPen Academy</h3><span data-i18n="index.digipen">Game programming, Busan</span></div><time>2024.06 – 2025.02</time></li>
-                    <li><div><h3 data-i18n="index.university">Gyeongsang National University</h3><span data-i18n="index.degree">Computer Science and Engineering</span></div><time>2016.03 – 2023.02</time></li>
-                </ol>
+                <section class="education">
+                    <h3 data-i18n="index.educationTraining">Education</h3>
+                    <ol class="study">
+                        <li><div><strong>KRAFTON Jungle</strong><span data-i18n="index.jungle">Game Tech Lab, third cohort</span></div><time>2026</time></li>
+                        <li><div><strong>DigiPen Academy</strong><span data-i18n="index.digipen">Game programming, Busan</span></div><time>2024.06 – 2025.02</time></li>
+                        <li><div><strong data-i18n="index.university">Gyeongsang National University</strong><span data-i18n="index.degree">Computer Science and Engineering</span></div><time>2016.03 – 2023.02</time></li>
+                    </ol>
+                </section>
+                <section class="reach" id="contact" data-moment="giant-type-pass" data-moment-opts='{"image":"/Assets/images/previews/view-edge.webp","travel":45}'>
+                    <div>
+                        <h3 class="mo-gt__type" data-i18n="index.contactTitle">Contact</h3>
+                        <p data-i18n="index.contactLead">I’m looking for game client and engine programming roles. You can reach me on LinkedIn.</p>
+                        <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                        <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
+                    </div>
+                    <div class="contact-art" aria-hidden="true">
+                        <svg viewBox="0 0 600 600" focusable="false">
+                            <polygon points="300,20 580,300 512.8,300 300,87.2" class="facet-sky"/>
+                            <polygon points="580,300 300,580 300,512.8 512.8,300" class="facet-light"/>
+                            <polygon points="300,580 20,300 87.2,300 300,512.8" class="facet-deep"/>
+                            <polygon points="20,300 300,20 300,87.2 87.2,300" class="facet-blue"/>
+                            <polygon points="165.6,445.6 176.8,456.8 206.37,419.17 197.86,410.66" class="facet-cut"/>
+                            <path d="M300 3 597 300 300 597 3 300Z" fill="none" class="facet-outline"/>
+                            <path d="M300 99 501 300 300 501 99 300Z" fill="none" class="facet-inner" stroke-width="1.4"/>
+                            <path d="M252 136 264 148 252 160 240 148Z" class="facet-sky"/>
+                        </svg>
+                    </div>
+                </section>
             </div>
-        </section>
-        <section class="reach" id="contact" data-moment="giant-type-pass" data-moment-opts='{"image":"/Assets/images/edgedrive-gameplay.jpg","travel":45}'>
-            <div class="wrap">
-                <div>
-                    <h2 class="mo-gt__type" data-i18n="index.contactTitle">Contact</h2>
-                    <p data-i18n="index.contactLead">I’m looking for game client and engine programming roles. You can reach me on LinkedIn.</p>
-                    <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
-                </div>
-                <div class="contact-art" aria-hidden="true">
-                    <svg viewBox="0 0 600 600" focusable="false">
-                        <polygon points="300,20 580,300 512.8,300 300,87.2" class="facet-sky"/>
-                        <polygon points="580,300 300,580 300,512.8 512.8,300" class="facet-light"/>
-                        <polygon points="300,580 20,300 87.2,300 300,512.8" class="facet-deep"/>
-                        <polygon points="20,300 300,20 300,87.2 87.2,300" class="facet-blue"/>
-                        <polygon points="165.6,445.6 176.8,456.8 206.37,419.17 197.86,410.66" class="facet-cut"/>
-                        <path d="M300 3 597 300 300 597 3 300Z" fill="none" class="facet-outline"/>
-                        <path d="M300 99 501 300 300 501 99 300Z" fill="none" class="facet-inner" stroke-width="1.4"/>
-                        <path d="M252 136 264 148 252 160 240 148Z" class="facet-sky"/>
-                    </svg>
-                </div>
+            <div class="site-footer-content">
+                <strong>HaXX0rBunny</strong>
+                <span>Cho Sanghyeon</span>
+                <a href="#hero" data-i18n="index.contactBackToTop">Back to top</a>
             </div>
-        </section>
-    </main>
-
-    <footer class="site-footer">
-        <div class="wrap site-footer-content">
-            <strong>HaXX0rBunny</strong>
-            <span>Cho Sanghyeon</span>
-            <a href="#hero" data-i18n="index.contactBackToTop">Back to top</a>
         </div>
     </footer>
 
@@ -228,7 +233,7 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
     <script src="locale.js?v=20261214-1"></script>
     <script src="project-content.ko.js?v=20261214-1"></script>
     <script src="detail-shell.js?v=20261214-1"></script>
-    <script src="app.js?v=20261214-1"></script>
+    <script src="app.js?v=20261214-2"></script>
     <script type="module" src="Assets/moments/moments.js"></script>
 </body>
 </html>
