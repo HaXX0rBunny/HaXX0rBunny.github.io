@@ -3,27 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="HaXX0rBunny portfolio: C++ gameplay, real-time rendering, engine architecture, and Unreal Engine development." data-i18n-attr-content="index.pageDescription">
-    <title data-i18n="index.pageTitle">Cho Sanghyeon, C++ Game Programmer</title>
+    <meta name="description" content="Cho Sanghyeon’s game programming projects, from an Unreal Engine animation plug-in released on Fab to DirectX 11 rendering and playable team games." data-i18n-attr-content="index.pageDescription">
+    <title data-i18n="index.pageTitle">Cho Sanghyeon | Gameplay and Rendering Programmer</title>
+    <link rel="canonical" href="https://haxx0rbunny.github.io/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Cho Sanghyeon | Gameplay and Rendering Programmer">
+    <meta property="og:description" content="Cho Sanghyeon’s game programming projects, from an Unreal Engine animation plug-in released on Fab to DirectX 11 rendering and playable team games.">
+    <meta property="og:url" content="https://haxx0rbunny.github.io/">
+    <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
+    <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261108-diamond1">
+    <link rel="stylesheet" href="brand.css?v=20261213">
     <script defer src="analytics.js"></script>
 </head>
-<body>
+<body class="portfolio">
+    <a class="skip-link" href="#main" data-i18n="index.skip">Skip to content</a>
     <!-- Navigation -->
     <nav class="navbar at-hero" id="navbar">
         <div class="nav-container">
-            <a class="nav-logo" href="#hero">CSH Portfolio</a>
+            <a class="nav-logo" href="#hero">HaXX0rBunny</a>
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#hero" class="nav-link" data-i18n="index.navHome">Home</a></li>
                 <li><a href="#projects" class="nav-link" data-i18n="index.navProjects">Projects</a></li>
-                <li><a href="#skills" class="nav-link" data-i18n="index.navSkills">Skills</a></li>
+                <li><a href="#skills" class="nav-link" data-i18n="index.navSkills">Background</a></li>
                 <li><a href="#contact" class="nav-link" data-i18n="index.navContact">Contact</a></li>
             </ul>
             <div class="nav-controls">
                 <button class="theme-toggle" id="themeToggle" data-i18n-attr-aria-label="global.themeToLightAria" aria-label="Switch to light theme">Light</button>
                 <button class="theme-toggle lang-toggle" id="languageToggle" data-i18n="global.siteLangLabel" data-i18n-attr-aria-label="global.siteLangAria" aria-label="Korean">한국어</button>
-                <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+                <button class="nav-toggle" id="navToggle" aria-controls="navMenu" aria-expanded="false" aria-label="Menu" data-i18n-attr-aria-label="index.menu">
                     <span></span>
                     <span></span>
                     <span></span>
@@ -33,44 +41,29 @@
     </nav>
 
     <!-- Main Content -->
-    <main class="main-content">
-        <!-- Hero Section -->
-        <section class="hero-section" id="hero">
-            <div class="hero-background" aria-hidden="true">
-                <video id="heroBackgroundVideo" class="hero-background-video" muted loop playsinline preload="none" poster="Assets/images/edgedrive-gameplay.jpg" data-src="Assets/videos/edge-drive-background.mp4.mp4"></video>
+    <main id="main">
+        <section class="reel" id="hero">
+            <div class="reel-stage" aria-hidden="true">
+                <video id="heroBackgroundVideo" muted loop playsinline preload="none" poster="Assets/images/edgedrive-gameplay.jpg" data-src="Assets/videos/edge-drive-loop.mp4"></video>
+                <svg viewBox="0 0 640 640" fill="none" focusable="false">
+                    <path d="M320 1 639 320 320 639 1 320Z M320 26 614 320 320 614 26 320Z" stroke="#b2dfff" stroke-opacity=".36"/>
+                    <path d="m85 236 210-210M531 505l83-83" stroke="#9ddaff" stroke-width="3"/>
+                    <path d="m70 239 12 12-12 12-12-12z" fill="#78c9ff"/>
+                </svg>
             </div>
-            <svg class="hero-crystal" viewBox="0 0 600 600" aria-hidden="true" focusable="false">
-                <path d="M300 20 580 300 566 300 300 34Z" class="crystal-sky"/>
-                <path d="M580 300 300 580 300 566 566 300Z" class="crystal-light"/>
-                <path d="M300 580 20 300 34 300 300 566Z" class="crystal-deep"/>
-                <path d="M20 300 300 20 300 34 34 300Z" class="crystal-blue"/>
-                <path d="M300 3 597 300 300 597 3 300Z" fill="none" class="crystal-outline"/>
-                <path d="M300 64 536 300 300 536 64 300Z" fill="none" class="crystal-inner"/>
-                <path d="M300 124 476 300 300 476 124 300Z" fill="none" class="crystal-inner"/>
-                <path d="M114 104 140 130 114 156 88 130Z" class="crystal-satellite"/>
-                <path d="M88 116 102 130 88 144 74 130Z" class="crystal-blue"/>
-                <path d="M140 124 146 130 140 136 134 130Z" class="crystal-light"/>
-            </svg>
-            <div class="hero-content">
-                <p class="hero-kicker">GAMEPLAY / ENGINE</p>
-                <h1 class="hero-name" aria-label="Cho Sanghyeon">
-                    <span id="typingText" aria-hidden="true">Cho Sanghyeon</span><span id="typingCursor" class="typing-cursor" aria-hidden="true" hidden>|</span>
-                </h1>
-                <p class="hero-subtitle" data-i18n="index.ctaText">Game Developer</p>
-                <p class="hero-description" data-i18n="index.heroDescription">
-                    I’m Sanghyeon Jo, a game developer adding my own touch to the worlds I once admired on screen. I build character movement, animation and game UI in C++ and Unreal Engine. I led a three-person team that released an animation plug-in on Fab, and optimized rendering in a C++ engine. I want to create worlds people find themselves wanting to return to after they put the game down, as I do with the games I’ve loved.
-                </p>
-                <div class="hero-contact">
-                    <a href="#projects" class="contact-link contact-link--primary" data-i18n="index.viewProjects">View selected projects</a>
-                    <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <span>LinkedIn</span>
-                    </a>
-                    <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer" class="contact-link">
-                        <span>GitHub</span>
-                    </a>
+            <div class="folio-width">
+                <p class="discipline" data-i18n="index.ctaText">Gameplay and rendering programmer</p>
+                <h1 aria-label="Cho Sanghyeon"><span id="typingText" aria-hidden="true">Cho
+Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
+                <p class="intro" data-i18n="index.heroDescription">I build character movement and animation in C++ and Unreal Engine. I led the three-person team that released Dynamic OverAnimation on Fab.</p>
+                <div class="reel-links">
+                    <a class="primary" href="#projects" data-i18n="index.viewProjects">Explore projects</a>
+                    <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
             </div>
-            <div class="hero-video-controls" id="heroVideoControls" role="group" aria-label="Background video" hidden>
+            <div class="reel-controls" id="heroVideoControls" role="group" aria-label="Background video" hidden>
+                <a href="#project-1" aria-label="Edge Drive">Edge Drive</a>
                 <button id="heroVideoPlay" type="button" aria-controls="heroBackgroundVideo" aria-label="Play background video" title="Play background video" aria-pressed="false">
                     <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z"/></svg>
                 </button>
@@ -80,109 +73,64 @@
             </div>
         </section>
 
-        <!-- Projects Section -->
-        <section class="projects-section portfolio-chapter" id="projects" data-chapter="PROJECTS">
-            <div class="container">
-                <div class="section-heading section-title-layout">
-                    <span class="slide-ornament" aria-hidden="true"><i></i><i></i><i></i></span>
-                    <span class="slide-number" aria-hidden="true">01</span>
-                    <div class="section-heading-copy">
-                        <h2 class="section-title" data-i18n="index.featuredProjects">Selected Projects</h2>
-                        <p class="section-lead" data-i18n="index.featuredProjectsLead">A released animation plug-in, C++ engine work and a game-jam shooter.</p>
-                    </div>
-                </div>
-                <nav class="project-index" aria-label="Project index" data-i18n-attr-aria-label="index.projectIndexAria">
-                    <a href="#work-overanimation"><img class="project-index-image" src="Assets/images/overanimation/dynamic-overanimation-hero.webp" alt="" aria-hidden="true" loading="lazy" width="640" height="360"><span class="project-index-number" aria-hidden="true">01</span><span><strong>Dynamic OverAnimation</strong><small data-i18n="index.projectIndexPlugin">Animation deformation plug-in</small></span><span class="project-index-arrow" aria-hidden="true">↘</span></a>
-                    <a href="#work-gametechlab"><img class="project-index-image" src="Assets/images/GameTechLab3rd-Engine-Editor.png" alt="" aria-hidden="true" loading="lazy" width="640" height="360"><span class="project-index-number" aria-hidden="true">02</span><span><strong>GameTechLab3rd</strong><small data-i18n="index.projectIndexEngine">Rendering and custom engine</small></span><span class="project-index-arrow" aria-hidden="true">↘</span></a>
-                    <a href="#work-recycle"><img class="project-index-image" src="Assets/images/recycle/recycle-cover.webp" alt="" aria-hidden="true" loading="lazy" width="640" height="360"><span class="project-index-number" aria-hidden="true">03</span><span><strong>Recycle</strong><small data-i18n="index.projectIndexRecycle">Combat feedback and game UI</small></span><span class="project-index-arrow" aria-hidden="true">↘</span></a>
+        <section class="folio-width work" id="projects">
+            <header class="work-heading">
+                <h2 data-i18n="index.featuredProjects">Selected projects</h2>
+                <nav aria-label="Project index" data-i18n-attr-aria-label="index.projectIndexAria">
+                    <a href="#work-overanimation" data-i18n="index.projectIndexPlugin">Animation</a>
+                    <a href="#work-gametechlab" data-i18n="index.projectIndexEngine">Rendering</a>
+                    <a href="#work-recycle" data-i18n="index.projectIndexRecycle">Game UI</a>
+                    <a href="#work-edgedrive" data-i18n="index.projectIndexGameplay">Controls</a>
                 </nav>
-                <div class="projects-grid" id="projectsGrid">
-                    <!-- Selected projects are inserted here. -->
-                </div>
-                <div class="additional-projects-heading">
-                    <h3 data-i18n="index.additionalProjects">Other Projects</h3>
-                    <p data-i18n="index.additionalLead">Character movement, boss behavior and UI from earlier team games.</p>
-                </div>
-                <div class="projects-grid" id="additionalProjectsGrid"></div>
-            </div>
+            </header>
+            <div class="work-grid" id="projectsGrid"></div>
+            <h2 data-i18n="index.additionalProjects">Earlier games</h2>
+            <div class="work-grid" id="additionalProjectsGrid"></div>
         </section>
 
-        <!-- Skills Section -->
-        <section class="skills-section portfolio-chapter" id="skills" data-chapter="SKILLS">
-            <div class="container">
-                    <div class="section-heading section-title-layout">
-                        <span class="slide-ornament" aria-hidden="true"><i></i><i></i><i></i></span>
-                        <span class="slide-number" aria-hidden="true">02</span>
-                        <div class="section-heading-copy">
-                        <h2 class="section-title" data-i18n="index.skillsExpertise">Technical Experience</h2>
-                        <p class="section-lead" data-i18n="index.skillsLead">Languages and tools I used, with examples from the projects.</p>
-                    </div>
+        <section class="background-info" id="skills">
+            <div class="folio-width bio">
+                <div>
+                    <h2 data-i18n="index.skillsExpertise">Programming notes</h2>
+                    <p class="motivation" data-i18n="index.motivation">I started making mods because I wanted to change how my favorite games felt. Now I want to build worlds that make someone else want to come back after they put the controller down.</p>
                 </div>
-                <div class="skills-grid presentation-sheet">
-                    <div class="skill-category">
-                        <h3 data-i18n="index.coreSkills">Gameplay and animation</h3>
-                        <div class="tech-stack"><span class="tech-badge">C++</span><span class="tech-badge">C</span><span class="tech-badge">Unreal Engine 5</span><span class="tech-badge">Blueprint</span></div>
-                        <p class="skill-experience" data-i18n="index.coreExperience">I implemented boss behavior in C, player movement and time control in Blueprint, and animation analysis and editing tools in C++.</p>
-                        <a class="skill-project-link" href="overanimation.html#contribution" data-i18n="index.skillCoreLink">Plug-in implementation</a>
-                    </div>
-                    <div class="skill-category">
-                        <h3 data-i18n="index.renderSkills">Rendering and engines</h3>
-                        <div class="tech-stack"><span class="tech-badge">DirectX 11</span><span class="tech-badge">HLSL / USF</span><span class="tech-badge">OpenGL</span><span class="tech-badge">RDG</span></div>
-                        <p class="skill-experience" data-i18n="index.renderExperience">I built a C++/OpenGL engine and used HLSL shaders in DirectX 11 to render repeated objects as impostors.</p>
-                        <a class="skill-project-link" href="gametechlab.html#week05/implementation" data-i18n="index.skillRenderLink">Rendering implementation</a>
-                    </div>
-                    <div class="skill-category">
-                        <h3 data-i18n="index.toolSkills">Tools and collaboration</h3>
-                        <div class="tech-stack"><span class="tech-badge">Python</span><span class="tech-badge">Slate</span><span class="tech-badge">ImGui</span><span class="tech-badge">Git</span><span class="tech-badge">Perforce</span></div>
-                        <p class="skill-experience" data-i18n="index.toolExperience">As team lead, I coordinated data formats, update timing, and integration order. I used Git and Perforce for shared changes, and Python for data checks and build automation.</p>
-                        <a class="skill-project-link" href="gametechlab.html#week09/implementation" data-i18n="index.skillToolsLink">Standalone build</a>
-                    </div>
-                    <div class="skill-category">
-                        <h3 data-i18n="index.aiSkills">AI-assisted development</h3>
-                        <div class="tech-stack"><span class="tech-badge">Benchmark</span><span class="tech-badge">Build automation</span></div>
-                        <p class="skill-experience" data-i18n="index.aiExperience">I used AI to write benchmark and build tools, then checked them by running the code. I corrected hardcoded paths that tied the tools to one environment.</p>
-                        <a class="skill-project-link" href="gametechlab.html#week09/evidence" data-i18n="index.skillAiLink">Build workflow</a>
-                    </div>
+                <div class="notes">
+                    <article>
+                        <h3 data-i18n="index.coreSkills">Animation</h3>
+                        <p data-i18n="index.coreExperience">Small changes in motion could make the effect jump between body regions. I adjusted the transition conditions and copied the chosen result into a snapshot for the render thread.</p>
+                        <a href="overanimation.html#phase-analyzer" data-i18n="index.skillCoreLink">Motion Phase Analyzer</a>
+                    </article>
+                    <article>
+                        <h3 data-i18n="index.renderSkills">Rendering</h3>
+                        <p data-i18n="index.renderExperience">Of 256 views baked into the atlas, 149 were distorted or nearly empty. I checked coverage per tile, then corrected the bounds, camera axes and matrix conventions.</p>
+                        <a href="gametechlab.html#week05/implementation" data-i18n="index.skillRenderLink">Atlas generation</a>
+                    </article>
+                    <article>
+                        <h3 data-i18n="index.toolSkills">Game UI</h3>
+                        <p data-i18n="index.toolExperience">During a cinematic, a held input could carry over from gameplay. I cleared pending input on the transition and gave control back when the sequence ended.</p>
+                        <a href="recycle.html#code" data-i18n="index.skillToolsLink">Recycle source code</a>
+                    </article>
+                    <article>
+                        <h3 data-i18n="index.aiSkills">Build automation</h3>
+                        <p data-i18n="index.aiExperience">I used Codex to draft benchmark and build tools. Testing exposed paths tied to a single PC. I corrected those paths and checked the packaged game’s assets and exit code.</p>
+                        <a href="gametechlab.html#week09/evidence" data-i18n="index.skillAiLink">Standalone build</a>
+                    </article>
                 </div>
-
-                <div class="education-section">
-                    <div class="section-subheading section-title-layout">
-                        <div class="section-subheading-title">
-                            <span class="slide-number" aria-hidden="true">03</span>
-                            <div>
-                                <h3 data-i18n="index.educationTraining">Education & Training</h3>
-                            </div>
-                        </div>
-                        <p data-i18n="index.backgroundLead">Computer science foundation followed by focused game and engine development programs.</p>
-                    </div>
-                    <div class="education-card presentation-sheet">
-                        <div class="education-entry">
-                            <p class="education-meta">Gyeongsang National University <span>(2016.03 - 2023.02)</span></p>
-                            <h4>Bachelor of Computer Science and Engineering</h4>
-                        </div>
-                        <div class="education-entry">
-                            <p class="education-meta">DigiPen Institute of Technology <span>(2024–2025)</span></p>
-                            <h4>DigiPen Game Academy 1st Class in Busan</h4>
-                        </div>
-                        <div class="education-entry">
-                            <p class="education-meta">Krafton Jungle <span>(2026)</span></p>
-                            <h4>Game Tech Lab 3rd</h4>
-                        </div>
-                    </div>
-                </div>
+                <h2 data-i18n="index.educationTraining">Education</h2>
+                <ol class="study">
+                    <li><div><h3>KRAFTON Jungle</h3><span data-i18n="index.jungle">Game Tech Lab, third cohort</span></div><time>2026</time></li>
+                    <li><div><h3>DigiPen Academy</h3><span data-i18n="index.digipen">Game programming, Busan</span></div><time>2024.06 – 2025.02</time></li>
+                    <li><div><h3 data-i18n="index.university">Gyeongsang National University</h3><span data-i18n="index.degree">Computer Science and Engineering</span></div><time>2016.03 – 2023.02</time></li>
+                </ol>
             </div>
         </section>
-
-        <section class="contact-section" id="contact">
-            <div class="container contact-summary">
-                <div class="contact-heading">
-                    <span class="slide-number" aria-hidden="true">04</span>
+        <section class="reach" id="contact">
+            <div class="folio-width">
+                <div>
                     <h2 data-i18n="index.contactTitle">Contact</h2>
-                    <p data-i18n="index.contactLead">I am looking for game client and engine programming roles using C++ and Unreal Engine.</p>
-                </div>
-                <div class="contact-links">
-                    <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-                    <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+                    <p data-i18n="index.contactLead">I’m looking for game client and engine programming roles. You can reach me on LinkedIn.</p>
+                    <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+                    <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
                 </div>
                 <div class="contact-art" aria-hidden="true">
                     <svg viewBox="0 0 600 600" focusable="false">
@@ -203,7 +151,7 @@
     <footer class="site-footer">
         <div class="container site-footer-content">
             <strong>HaXX0rBunny</strong>
-            <span>C++, Real-time Rendering, Unreal Engine</span>
+            <span>Cho Sanghyeon</span>
             <a href="#hero" data-i18n="index.contactBackToTop">Back to top</a>
         </div>
     </footer>
@@ -291,8 +239,9 @@
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" data-i18n-attr-aria-label="index.contactBackToTop" aria-label="Back to top">↑</button>
 
-    <script src="locale.js?v=20261124-intro2"></script>
-    <script src="project-content.ko.js?v=20261124-recycle1"></script>
-    <script src="app.js?v=20261124-recycle1"></script>
+    <script src="locale.js?v=20261213"></script>
+    <script src="project-content.ko.js?v=20261213"></script>
+    <script src="detail-shell.js?v=20261213"></script>
+    <script src="app.js?v=20261213"></script>
 </body>
 </html>

@@ -10,7 +10,7 @@ window.OVERANIM_KO = {
     "links.docs": "문서 보기",
     "hero.kicker": "KRAFTON Jungle Epic Project, DynaMax",
     "hero.role": "팀장, 동작 분석, GPU 변형, 편집 도구",
-    "hero.lede": "캐릭터의 움직임을 분석해 늘이거나 눌러 주는 Unreal Engine 플러그인입니다. 3인 팀의 팀장으로 동작 분석기와 GPU 변형, 편집 도구를 구현하고 기능을 통합해 Fab에 출시했습니다.",
+    "hero.lede": "캐릭터가 팔을 뻗는 순간에는 동작을 과장하고, 동작이 끝나면 원래 모습으로 돌아옵니다. 저는 움직임의 단계를 판정하는 코드와 GPU 변형, Slate 편집기를 구현했습니다. 3인 팀을 이끌어 플러그인을 통합하고 Fab에 출시했습니다.",
     "hero.imageAlt": "Dynamic OverAnimation 제품 이미지",
     "hero.figureTitle": "Dynamic OverAnimation 플러그인",
     "hero.figureCaption": "동작에 맞춰 캐릭터의 메시를 실시간으로 변형합니다.",

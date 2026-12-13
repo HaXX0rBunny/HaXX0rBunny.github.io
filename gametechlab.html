@@ -5,11 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" id="pageDescription" content="HaXX0rBunny's C++ rendering and engine development record from KRAFTON Jungle Game Tech Lab 3rd." data-i18n-attr-content="lab.pageDescription">
     <title data-i18n="lab.pageTitle">GameTechLab3rd, C++ Rendering & Engine Development</title>
+    <link rel="canonical" href="https://haxx0rbunny.github.io/gametechlab.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="GameTechLab3rd, C++ Rendering & Engine Development">
+    <meta property="og:description" content="HaXX0rBunny's C++ rendering and engine development record from KRAFTON Jungle Game Tech Lab 3rd.">
+    <meta property="og:url" content="https://haxx0rbunny.github.io/gametechlab.html">
+    <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/GameTechLab3rd-Engine-Editor.png">
+    <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261107-cobalt1">
+    <link rel="stylesheet" href="brand.css?v=20261213">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page">
+    <a class="skip-link" href="#main" data-i18n="index.skip">Skip to content</a>
     <header class="lab-nav">
         <div class="container lab-nav-content">
             <a class="lab-brand" href="index.html">HaXX0rBunny</a>
@@ -21,13 +29,13 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="lab-hero">
             <div class="container lab-hero-grid">
                 <div class="lab-hero-copy">
                     <p class="section-kicker" data-i18n="lab.heroKicker">KRAFTON Jungle, Game Tech Lab 3rd</p>
-                    <h1 data-i18n="lab.heroTitle">C++ Rendering &amp; Engine Development</h1>
-                    <p data-i18n="lab.heroDescription">A weekly record of the rendering systems, editor tools, runtime features, and integration work completed during Game Tech Lab 3rd.</p>
+                    <h1 data-i18n="lab.heroTitle">C++ rendering and engine development</h1>
+                    <p data-i18n="lab.heroDescription">Across 14 weeks I worked on a DirectX 11 renderer and the tools to run games outside the editor. The fifth week covers my impostor shader. The ninth follows a Windows build from its scene files to launch.</p>
 
                     <div class="lab-hero-meta">
                         <div>
@@ -51,7 +59,7 @@
 
                 <figure class="lab-hero-visual">
                     <img src="Assets/images/GameTechLab3rd-Engine-Editor.png" alt="Custom C++ engine particle editor developed during Game Tech Lab" data-i18n-attr-alt="lab.heroImageAlt">
-                    <figcaption data-i18n="lab.heroImageCaption">Custom engine particle editor from the later stage of the program.</figcaption>
+                    <figcaption data-i18n="lab.heroImageCaption">Particle editor from our team’s C++ engine.</figcaption>
                 </figure>
             </div>
         </section>
@@ -64,7 +72,7 @@
                     <div><span>Full Mesh</span><i aria-hidden="true"></i><b>6.62 ms</b></div>
                     <div><span>Impostor</span><i aria-hidden="true"></i><b>3.21 ms</b></div>
                 </div>
-                <p data-i18n="lab.impostorSummary">A comparison of Full Mesh and Impostor rendering in the same 50,000-object scene, with test conditions.</p>
+                <p data-i18n="lab.impostorSummary">I compared the same scene on one PC at 1280 × 720 in a Release build with VSync off.</p>
                 <span class="highlight-link" data-i18n="lab.resultLink">View comparison and conditions ↗</span>
             </a>
             <a class="lab-highlight" href="#week09/evidence">
@@ -145,8 +153,8 @@
             <a href="index.html#projects" data-i18n="global.portfolio">Portfolio</a>
         </div>
     </footer>
-    <script src="locale.js?v=20261019-design19"></script>
-    <script src="detail-shell.js?v=20261019-design19"></script>
+    <script src="locale.js?v=20261213"></script>
+    <script src="detail-shell.js?v=20261213"></script>
     <script src="gametechlab.ko.js?v=20261019-design19"></script>
     <script src="gametechlab.js?v=20261019-ppt21"></script>
     <script src="code-view.js?v=20261017-theme16"></script>

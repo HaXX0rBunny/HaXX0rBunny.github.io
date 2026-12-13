@@ -5,12 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Recycle, a three-person Unreal Engine game-jam project. Gameplay flow, HUD and menus, gamepad input, combat feedback and selected C++ source." data-i18n-attr-content="recycle.metaDescription">
     <title data-i18n="recycle.pageTitle">Recycle | Gameplay, HUD and input</title>
+    <link rel="canonical" href="https://haxx0rbunny.github.io/recycle.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Recycle | Gameplay, HUD and input">
+    <meta property="og:description" content="Recycle, a three-person Unreal Engine game-jam project. Gameplay flow, HUD and menus, gamepad input, combat feedback and selected C++ source.">
+    <meta property="og:url" content="https://haxx0rbunny.github.io/recycle.html">
+    <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/recycle/recycle-cover.webp">
+    <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261108-diamond1">
+    <link rel="stylesheet" href="brand.css?v=20261213">
     <link rel="stylesheet" href="recycle.css?v=20261124-3">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page huntress-page recycle-page">
+    <a class="skip-link" href="#main" data-i18n="index.skip">Skip to content</a>
     <header class="lab-nav"><div class="container lab-nav-content">
         <a class="lab-brand" href="index.html">HaXX0rBunny</a>
         <div class="lab-nav-actions">
@@ -19,12 +27,12 @@
             <button class="theme-toggle lang-toggle" id="languageToggle" type="button">한국어</button>
         </div>
     </div></header>
-    <main>
+    <main id="main">
         <section class="huntress-hero"><div class="container huntress-hero-grid">
             <div class="huntress-hero-copy">
                 <p class="section-kicker">2026 Epic AI MegaJam</p><h1>Recycle</h1>
-                <p class="huntress-hero-role" data-i18n="recycle.role">Gameplay systems, HUD, menus and input</p>
-                <p class="huntress-hero-lede" data-i18n="recycle.intro">A first-person defense game about escorting a walking fortress and turning fallen enemies into allied reinforcements. Our three-person team submitted a Windows build to the 2026 Epic AI MegaJam.</p>
+                <p class="huntress-hero-role" data-i18n="recycle.role">Combat feedback, HUD and controls</p>
+                <p class="huntress-hero-lede" data-i18n="recycle.intro">Escort a walking fortress and turn fallen enemies into allies. I built the HUD, menus and hit reactions for our three-person team’s Windows entry in the 2026 Epic AI MegaJam.</p>
                 <div class="huntress-hero-actions">
                     <a class="huntress-action huntress-action--primary" href="https://dkael.itch.io/recycle" target="_blank" rel="noopener noreferrer" data-i18n="recycle.build">Play the Windows build</a>
                     <a class="huntress-action" href="https://itch.io/jam/2026-epic-ai-megajam/rate/5377919" target="_blank" rel="noopener noreferrer" data-i18n="recycle.entry">Jam entry</a>
@@ -51,7 +59,7 @@
             <a href="#code" data-i18n="recycle.navCode">Source code</a>
             <a href="#team" data-i18n="recycle.navTeam">Team and release</a>
         </nav>
-        <div class="container rc-scope"><p data-i18n="recycle.scopeIntro">I developed the HUD, menus and gamepad input, and connected combat to the maintenance cycle. My work also included supply rules, aim assist and infantry hit reactions. Teammates built fortress locomotion and the core enemy and recovery systems.</p></div>
+        <div class="container rc-scope"><p data-i18n="recycle.scopeIntro">My teammates built fortress movement, enemy behavior and recovery. I connected the combat and maintenance phases and handled gamepad input, supply rules, aim assist and hit reactions.</p></div>
         <section class="rc-section container" id="hud">
             <h2 data-i18n="recycle.hudTitle">HUD and minimap</h2><p class="rc-lead" data-i18n="recycle.hudIntro">The player needs to watch their own health, protect the fortress and keep track of several weapons. I grouped the health gauges and route around the minimap, with the equipped weapon and ammunition on the other side of the screen.</p><p class="rc-note" data-i18n="recycle.imageHint">Select a screenshot to view it at full size. These are captures from development.</p>
             <figure class="rc-photo rc-photo--full"><a class="rc-image-link" href="Assets/images/recycle/hud-gamepad.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/hud-gamepad.webp" width="2560" height="1400" loading="lazy" alt="Recycle gameplay HUD with health and minimap at left and gamepad weapon prompts at right" data-i18n-attr-alt="recycle.hudAlt"></a><figcaption data-i18n="recycle.hudCaption">Gameplay HUD with gamepad prompts. Health and navigation are on the left; the equipped weapon, magazine and weapon slots are on the right.</figcaption></figure>
@@ -130,11 +138,11 @@
                     <div><dt data-i18n="recycle.sourceAim">Gamepad aim assist</dt><dd>RecycleAimAssist / RecycleDefensePlayer</dd></div>
                 </dl>
             </details>
-            <p class="rc-note rc-disclosure" data-i18n="recycle.ai">The jam entry discloses AI assistance in code, graphics and text. The descriptions above distinguish my assigned work from the team’s other systems.</p>
+            <p class="rc-note rc-disclosure" data-i18n="recycle.ai">Our jam submission lists AI assistance with code, graphics and text.</p>
             <a class="rc-back" href="index.html#work-recycle" data-i18n="recycle.back">Back to selected projects</a>
         </section>
     </main>
-    <script src="locale.js?v=20261124-recycle3"></script>
-    <script src="detail-shell.js"></script>
+    <script src="locale.js?v=20261213"></script>
+    <script src="detail-shell.js?v=20261213"></script>
 </body>
 </html>

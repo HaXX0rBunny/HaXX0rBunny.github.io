@@ -54,7 +54,7 @@ function initializeDetailPageChrome() {
     });
 }
 
-initializeDetailPageChrome();
+if (!document.body.classList.contains('portfolio')) initializeDetailPageChrome();
 
 document.addEventListener('click', (event) => {
     const button = event.target.closest('.video-poster[data-video-id]');

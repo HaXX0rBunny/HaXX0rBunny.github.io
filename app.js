@@ -19,8 +19,10 @@ const projectsData = {
             "C++",
             "Blueprint"
         ],
-        "description": "From December 2024 to February 2025, I led the team and worked on the stages and player character. I implemented input binding, movement, dodge selection and camera look in C++ components. I used Motion Matching for animation and connected Blueprint time controls to Niagara rain parameters.",
+        "byline": "Team lead, 4 people at the start and 3 at completion",
+        "description": "I built the stages and programmed movement, directional dodges and camera controls in C++. I used Motion Matching and linked time dilation in Blueprint to the scale of Niagara raindrops.",
         "videoUrl": "https://www.youtube.com/embed/264Wfi25UOU",
+        "poster": "Assets/images/edgedrive-gameplay.jpg",
         "links": {
             "github": "https://github.com/Team-Illegal-Design-Club/EdgeDrive",
             "youtube": "https://youtube.com/watch?v=264Wfi25UOU"
@@ -57,7 +59,7 @@ const projectsData = {
         },
         "development_timeline": null,
         "downloadLink": "https://drive.google.com/file/d/1XqZQiWAvwnG1kajS_e9Vc4t5MeMhALR_/view?usp=sharing",
-        "team_label": "3-person team at completion",
+        "team_label": "3 people at completion, Dec 2024 – Feb 2025",
         "scope_label": "Gameplay",
         "source_note": "The public repository includes the C++ character components and selected assets. Time-control and rain Blueprint behavior is shown in the video and downloadable build.",
         "highlights": [
@@ -83,10 +85,13 @@ const projectsData = {
         "team_size": 2,
         "my_role": "Gameplay & Systems Programmer",
         "technologies": ["C", "CProcessing", "FMOD"],
-        "description": "A 2D action game built with C and CProcessing. I worked on boss attacks, hit and death handling, collision detection, and a projectile pool. The source repository is named APETI.",
+        "byline": "2-person team, gameplay",
+        "description": "I wrote the boss state machine and collision tests for this 2D platformer. I used a pool to reuse projectiles between attacks.",
         "videoUrl": "https://www.youtube.com/embed/dd0ZqgdRN5Y",
+        "poster": "Assets/images/megarogue-gameplay.jpg",
         "links": {
-            "github": "https://github.com/HaXX0rBunny/APETI"
+            "github": "https://github.com/HaXX0rBunny/APETI",
+            "youtube": "https://youtube.com/watch?v=dd0ZqgdRN5Y"
         },
         "collaboration_details": {
             "team_size": 2,
@@ -144,7 +149,8 @@ const projectsData = {
         "team_size": 4,
         "my_role": "UI Systems & Gameplay Integration Programmer",
         "technologies": ["C++", "Alpha Engine", "FMOD"],
-        "description": "A four-person C++ game where players buy upgrades, then aim artillery shots affected by wind and gravity. I built the menu, store, and combat HUD, including buttons, hover behavior, and item tooltips. I also fixed UI clicks that triggered combat input at the same time.",
+        "byline": "4-person team, UI",
+        "description": "I built the shop and combat HUD. When clicking a menu also triggered a combat action, I separated input handling by game state.",
         "videoUrl": "https://www.youtube.com/embed/I_cFyhu3i0E",
         "detailPage": "huntress.html",
         "links": {
@@ -183,7 +189,6 @@ const projectsData = {
         "downloadLabel": "Windows Installer"
     },
     "4": {
-        "title": "GameTechLab3rd",
         "subtitle": "C++ Rendering & Engine Development",
         "project_type": "collection",
         "team_label": "Team Project, 3–4 Members",
@@ -198,7 +203,10 @@ const projectsData = {
             "ImGui",
             "FBX SDK"
         ],
-        "description": "In weekly C++ and DirectX 11 team projects, I worked on rendering, tools and runtime features. I implemented octahedral impostors for a scene with 50,000 instances of one mesh, and later worked on standalone Windows builds and stale object references in the Tick queue.",
+        "byline": "Game Tech Lab / Teams of 3 to 4",
+        "description": "I built an atlas baker and an HLSL shader for octahedral impostors. In a scene with 50,000 copies of one mesh, frame time fell from 6.62 ms to 3.21 ms.",
+        "title": "C++ Rendering & Engine Development",
+        "views": [["editor"], ["mesh", "gametechlab/evidence/week05-runtime-full-mesh.png"], ["impostor", "gametechlab/evidence/week05-runtime-impostor.png"]],
         "coverImage": "Assets/images/GameTechLab3rd-Engine-Editor.png",
         "coverAlt": "Custom C++ engine particle editor developed during Game Tech Lab",
         "coverLabel": "Custom C++ Engine",
@@ -337,7 +345,9 @@ const projectsData = {
             "Slate",
             "Perforce"
         ],
-        "description": "I led the three-person team building this Unreal Engine animation plug-in. I agreed on data formats, update timing, and integration order with teammates, while implementing motion analysis, GPU deformation, and editor tools. We checked the combined features with automated tests and previews and released the plug-in on Fab.",
+        "byline": "Team lead, 3 people / Released on Fab",
+        "description": "The plug-in exaggerates movement without editing the original animation. I built the motion analyzer, GPU deformation and Slate controls. I also coordinated when our renderer would read each frame’s results.",
+        "views": [["cover"], ["original", "overanimation/motion-phase-original-grid.png"], ["deformed", "overanimation/motion-phase-deformed-grid.png"]],
         "coverImage": "Assets/images/overanimation/dynamic-overanimation-hero.webp",
         "coverAlt": "Dynamic OverAnimation product artwork showing a stylized GPU mesh deformation effect",
         "coverLabel": "Dynamic OverAnimation",
@@ -440,7 +450,9 @@ const projectsData = {
             "UMG",
             "Diversion"
         ],
-        "description": "A first-person defense game about escorting a walking fortress and recycling fallen enemies into allies. I worked on weapon hit reactions, explosion knockback, the HUD and menus, and gamepad and English/Korean support. The team submitted a Windows build to the 2026 Epic AI MegaJam.",
+        "byline": "3-person team / 2026 Epic AI MegaJam",
+        "description": "In this defense game, players escort a walking fortress and recruit fallen enemies. I built hit reactions, the HUD and menus, including how prompts switch between keyboard and gamepad.",
+        "views": [["cover"], ["keyboard", "recycle/hud-keyboard.webp"], ["controller", "recycle/hud-gamepad.webp"]],
         "coverImage": "Assets/images/recycle/recycle-cover.webp",
         "coverAlt": "Recycle gameplay with the walking fortress in a desert",
         "detailPage": "recycle.html",
@@ -555,6 +567,10 @@ document.addEventListener('DOMContentLoaded', function () {
         if (match) openProjectModal(match[1]);
         else if (currentProjectId) closeProjectModal();
     };
+    document.addEventListener('click', event => {
+        const link = event.target.closest('a[href^="#project-"]');
+        if (link) modalTrigger = link;
+    });
     window.addEventListener('hashchange', openLinkedProject);
     openLinkedProject();
     initializeScrollEffects();
@@ -618,20 +634,18 @@ function toggleTheme() {
 }
 
 function initializeNavigation() {
-    // Mobile menu toggle
-    if (navToggle) {
-        navToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-            navToggle.classList.toggle('active');
-        });
-    }
-
-    // Close mobile menu when clicking on links
-    document.querySelectorAll('.nav-link').forEach(link => {
-        link.addEventListener('click', () => {
-            if (navMenu) navMenu.classList.remove('active');
-            if (navToggle) navToggle.classList.remove('active');
-        });
+    const showMenu = open => {
+        navMenu.classList.toggle('active', open);
+        navToggle.classList.toggle('active', open);
+        navToggle.setAttribute('aria-expanded', String(open));
+    };
+    navToggle.addEventListener('click', () => showMenu(!navMenu.classList.contains('active')));
+    navMenu.addEventListener('click', () => showMenu(false));
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && navMenu.classList.contains('active')) {
+            showMenu(false);
+            navToggle.focus();
+        }
     });
 
     // Update active navigation link on scroll
@@ -656,6 +670,7 @@ function updateActiveNavLink() {
         }
     });
 
+    if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) current = 'contact';
     navLinks.forEach(link => {
         link.classList.remove('active');
         if (link.getAttribute('href') === `#${current}`) {
@@ -674,10 +689,10 @@ function initializeTypingEffect() {
     let index = 0;
     const type = () => {
         name.textContent = text.slice(0, ++index);
-        if (index < text.length) setTimeout(type, 85);
+        if (index < text.length) setTimeout(type, 63);
         else setTimeout(() => { cursor.hidden = true; }, 1800);
     };
-    setTimeout(type, 350);
+    type();
 }
 
 function initializeHeroVideo() {
@@ -763,61 +778,43 @@ function initializeProjects() {
 function createProjectCard(id, project) {
     project = getLocalizedProject(id, project);
     const card = document.createElement('article');
-    card.className = 'project-card';
+    card.className = 'work-entry';
     card.dataset.project = id;
-    const sectionAnchor = { '5': 'work-overanimation', '4': 'work-gametechlab', '1': 'work-edgedrive', '6': 'work-recycle' }[id];
-    if (sectionAnchor) {
-        card.id = sectionAnchor;
-        card.classList.add('presentation-sheet');
-    }
-    const detailUrl = project.detailPage || (project.project_type === 'collection' ? project.links?.overview : null);
-    const href = detailUrl || `#project-${id}`;
-    const typeText = project.team_label || project.type_label || (project.is_team_project
-        ? `${getPortfolioText('index.team', 'Team')}, ${project.team_size}`
-        : getPortfolioText('index.solo', 'Solo'));
-    const coverImage = project.coverImage || ({
-        '1': 'Assets/images/edgedrive-gameplay.jpg',
-        '2': 'Assets/images/megarogue-gameplay.jpg',
-        '3': 'Assets/images/huntress-gameplay.jpg'
-    })[id];
-    const detailLabel = getPortfolioText('global.viewDetails', 'View Details');
-    const media = coverImage
-        ? `<a href="${href}" class="project-media project-action project-detail-btn" tabindex="-1" aria-label="${project.title}, ${detailLabel}">
-             <img src="${coverImage}" alt="${project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
-           </a>`
-        : project.videoUrl
-            ? `<div class="project-media project-media--video"><iframe src="${project.videoUrl}?rel=0" title="${project.title}" loading="lazy" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe></div>`
-            : '';
-    const meta = [typeText, project.scope_label].filter(Boolean).join(', ');
-    const download = project.downloadLink
-        ? `<a href="${project.downloadLink}" target="_blank" rel="noopener noreferrer" class="project-action download-btn">${project.downloadLabel || getPortfolioText('global.downloadDemo', 'Download Demo')} <span aria-hidden="true">↓</span></a>`
-        : '';
-    const highlights = project.highlights?.length
-        ? `<div class="project-evidence-links">${project.highlights.map(item => `<a class="project-action" href="${item.href}">${item.label} <span aria-hidden="true">↗</span></a>`).join('')}</div>`
-        : '';
+    card.id = {1:'work-edgedrive', 2:'work-megarogue', 3:'work-huntress', 4:'work-gametechlab', 5:'work-overanimation', 6:'work-recycle'}[id];
+    const href = project.detailPage || project.links?.overview || `#project-${id}`;
+    const cover = project.coverImage || project.poster || "Assets/images/huntress-gameplay.jpg";
+    const t = key => getPortfolioText('index.' + key);
+    const views = project.views || [];
+    const links = (project.highlights || []).map(item => `<a href="${item.href}">${item.label}</a>`);
+    if (project.links?.fab) links.push(`<a href="${project.links.fab}" target="_blank" rel="noopener noreferrer">${t('fabLink')}</a>`);
+    if (project.downloadLink) links.push(`<a href="${project.downloadLink}" target="_blank" rel="noopener noreferrer">${project.downloadLabel || getPortfolioText('global.downloadDemo')}</a>`);
     card.innerHTML = `
-        <div class="project-info">
-            <p class="project-meta-line">${meta}</p>
-            <h3><a href="${href}" class="project-action project-detail-btn">${project.title}</a></h3>
-            <p class="project-subtitle">${project.subtitle}</p>
-            <p class="project-role"><span class="project-role-label">${getPortfolioText('global.myRole', 'My Role')}</span><span>${project.my_role}</span></p>
-            <p class="project-description">${project.description}</p>
-            <div class="project-tools"><span class="project-role-label">${getPortfolioText('global.techStack', 'Tech Stack')}</span><div class="tech-stack">${project.technologies.map(tech => `<span class="tech-badge">${tech}</span>`).join('')}</div></div>
-            ${highlights}
-            <div class="project-actions">
-                <a href="${href}" class="project-action project-detail-btn">${detailLabel} <span aria-hidden="true">↗</span></a>
-                ${download}
+        <div class="work-visual">
+            <a href="${href}" class="work-image" tabindex="-1" aria-label="${project.title}">
+                <img src="${cover}" alt="${project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
+            </a>
+            ${views.length ? `<div class="view-options" role="group" aria-label="${project.title} ${t('screens')}">
+                ${views.map(([key], i) => `<button type="button" aria-pressed="${i === 0}">${t(key)}</button>`).join('')}
+            </div>` : ''}
+        </div>
+        <div class="work-copy">
+            <p class="work-context">${project.byline}</p>
+            <h3><a href="${href}">${project.title}</a></h3>
+            <p class="work-summary">${project.description}</p>
+            <p class="tools-used">${project.technologies.join(', ')}</p>
+            <div class="work-links">
+                <a href="${href}">${getPortfolioText('global.viewDetails')}</a>
+                ${links.join('')}
             </div>
         </div>`;
-    card.insertAdjacentHTML(id === '4' ? 'beforeend' : 'afterbegin', media);
-    if (!detailUrl) {
-        card.querySelectorAll('.project-detail-btn').forEach(link => {
-            link.addEventListener('click', event => {
-                event.preventDefault();
-                openProjectModal(id);
-            });
-        });
-    }
+    const image = card.querySelector('img');
+    const buttons = card.querySelectorAll('.view-options button');
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+        const [key, path] = views[index];
+        image.src = path ? 'Assets/images/' + path : cover;
+        image.alt = path ? project.title + ' / ' + t(key) : project.coverAlt;
+        buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
+    }));
     return card;
 }
 
@@ -867,7 +864,7 @@ function initializeModal() {
 
 function openProjectModal(projectId, options = {}) {
     const wasOpen = projectModal.classList.contains('active');
-    if (!wasOpen) modalTrigger = document.activeElement;
+    if (!wasOpen && document.activeElement !== document.body) modalTrigger = document.activeElement;
     currentProjectId = projectId;
     const project = getLocalizedProject(projectId);
 
@@ -919,27 +916,25 @@ function closeProjectModal() {
     document.body.style.overflow = '';
     currentProjectId = null;
     if (modalTrigger?.isConnected) modalTrigger.focus({ preventScroll: true });
-    modalTrigger = null;
-    if (/^#project-/.test(location.hash)) history.replaceState(null, '', '#projects');
-
-    // Stop video
-    const modalVideo = document.getElementById('modalVideo');
-    if (modalVideo) {
-        const iframe = modalVideo.querySelector('iframe');
-        if (iframe) {
-            const src = iframe.src;
-            iframe.src = src; // Reload iframe to stop video
-        }
+    if (/^#project-/.test(location.hash)) {
+        const fromLink = !modalTrigger;
+        history.replaceState(null, '', '#projects');
+        if (fromLink) document.getElementById('projects').scrollIntoView();
     }
+    modalTrigger = null;
+
+    projectModal.querySelector('#modalVideo iframe')?.remove();
 }
 
 function switchTab(tabId) {
-    // Update tab buttons
+    if (tabId !== 'overview' && document.querySelector('#modalVideo iframe')) {
+        populateOverviewTab(getLocalizedProject(currentProjectId));
+    }
+    document.querySelector('.tab-content').scrollTop = 0;
     tabBtns.forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.getAttribute('data-tab') === tabId) {
-            btn.classList.add('active');
-        }
+        const selected = btn.dataset.tab === tabId;
+        btn.classList.toggle('active', selected);
+        btn.setAttribute('aria-pressed', String(selected));
     });
 
     // Update tab panes
@@ -970,13 +965,12 @@ function populateOverviewTab(project) {
                      alt="${project.coverAlt || project.title}"
                      class="project-detail-cover">
             `;
-        } else if (project.videoUrl) {
+        } else if (project.videoUrl && project.poster) {
             modalVideo.innerHTML = `
-                <iframe src="${project.videoUrl}?modestbranding=1&rel=0"
-                        title="${project.title}"
-                        allowfullscreen>
-                </iframe>
-            `;
+                <button type="button" class="video-poster" data-video-id="${project.videoUrl.split('/').pop()}" aria-label="${project.title} / ${getPortfolioText('index.playVideo')}">
+                    <img src="${project.poster}" alt="">
+                    <span class="video-poster-play" aria-hidden="true">▶</span>
+                </button>`;
         } else {
             modalVideo.innerHTML = `
                 <div class="modal-video-placeholder">
@@ -1007,8 +1001,8 @@ function populateOverviewTab(project) {
                 const iconKey = platform.toLowerCase();
                 const iconSvg = icons[iconKey] || icons.default;
 
-                // Capitalize Label
-                const label = platform.charAt(0).toUpperCase() + platform.slice(1);
+                linkBtn.rel = 'noopener noreferrer';
+                const label = { github: 'GitHub', youtube: 'YouTube' }[platform] || platform;
 
                 linkBtn.innerHTML = `${iconSvg} ${label}`;
                 modalLinks.appendChild(linkBtn);
@@ -1067,13 +1061,7 @@ function populateOverviewTab(project) {
 
     // Tech stack
     if (modalTechStack) {
-        const techBadges = project.technologies.map(tech => {
-            let badgeClass = 'tech-badge';
-            if (tech.includes('C++') || tech.includes('Unreal Engine')) badgeClass += ' expert';
-            else if (tech.includes('OpenGL') || tech.includes('C')) badgeClass += ' advanced';
-            return `<span class="${badgeClass}">${tech}</span>`;
-        }).join('');
-        modalTechStack.innerHTML = techBadges;
+        modalTechStack.textContent = project.technologies.join(', ');
     }
 
     // Download section
@@ -1234,17 +1222,6 @@ function initializeScrollEffects() {
 
     });
 }
-
-// Error handling for videos
-document.addEventListener('DOMContentLoaded', () => {
-    const iframes = document.querySelectorAll('iframe');
-    iframes.forEach(iframe => {
-        iframe.addEventListener('error', () => {
-            console.warn('Video failed to load:', iframe.src);
-            iframe.style.display = 'none';
-        });
-    });
-});
 
 // Utility functions
 function debounce(func, wait) {

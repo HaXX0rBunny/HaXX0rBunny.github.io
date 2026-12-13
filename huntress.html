@@ -5,11 +5,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Huntress: C++ menu, store and combat HUD development, input handling, and UI troubleshooting." data-huntress-meta="description">
     <title data-huntress-meta="title">Huntress, C++ UI Systems & Gameplay Integration</title>
+    <link rel="canonical" href="https://haxx0rbunny.github.io/huntress.html">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Huntress, C++ UI Systems & Gameplay Integration">
+    <meta property="og:description" content="Huntress: C++ menu, store and combat HUD development, input handling, and UI troubleshooting.">
+    <meta property="og:url" content="https://haxx0rbunny.github.io/huntress.html">
+    <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/huntress-gameplay.jpg">
+    <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261107-cobalt1">
+    <link rel="stylesheet" href="brand.css?v=20261213">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page huntress-page">
+    <a class="skip-link" href="#main" data-i18n="index.skip">Skip to content</a>
     <header class="lab-nav">
         <div class="container lab-nav-content">
             <a class="lab-brand" href="index.html">HaXX0rBunny</a>
@@ -21,15 +29,15 @@
         </div>
     </header>
 
-    <main>
+    <main id="main">
         <section class="huntress-hero" id="top">
             <div class="container huntress-hero-grid">
                 <div class="huntress-hero-copy">
                     <p class="section-kicker">C++ Team Project, Alpha Engine</p>
                     <h1>Huntress</h1>
-                    <p class="huntress-hero-role">UI Systems &amp; Gameplay Integration Programmer</p>
+                    <p class="huntress-hero-role">Menus, shop and combat HUD</p>
                     <p class="huntress-hero-lede">
-                        A 2D turn-based strategy game where players buy upgrades and fire projectiles affected by wind and gravity. I built the menu, store and combat HUD, including buttons and item tooltips, and connected UI input to the current combat state.
+                        In this turn-based game, players buy equipment in the shop and use it in battle. I built the menus, shop and combat HUD, then fixed a bug where one click triggered both a UI action and a gameplay action.
                     </p>
 
                     <div class="huntress-hero-actions" aria-label="Project links">
@@ -466,10 +474,10 @@ for (int i = 0; i &lt; 4; ++i)
             <a href="index.html#projects">Portfolio</a>
         </div>
     </footer>
-    <script src="locale.js?v=20261019-design19"></script>
-    <script src="huntress.ko.js?v=20261019-design19"></script>
+    <script src="locale.js?v=20261213"></script>
+    <script src="huntress.ko.js?v=20261213"></script>
     <script src="huntress-localize.js"></script>
-    <script src="detail-shell.js?v=20261019-design19"></script>
+    <script src="detail-shell.js?v=20261213"></script>
     <script src="code-view.js?v=20261017-theme16"></script>
 </body>
 </html>

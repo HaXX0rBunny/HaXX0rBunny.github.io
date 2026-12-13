@@ -1,10 +1,11 @@
 // Korean narrative overrides. English project data remains canonical in app.js.
 window.PORTFOLIO_PROJECT_KO = {
     "1": {
-        "team_label": "최종 3인 팀",
+        "team_label": "최종 3인 팀, 2024.12 – 2025.02",
         "scope_label": "게임플레이",
         "my_role": "팀장, 스테이지, 캐릭터, 시간 제어",
-        "description": "2024년 12월부터 2025년 2월까지 팀장으로 스테이지와 플레이어 캐릭터를 맡았습니다. 입력 연결과 이동, 회피 방향 선택, 시점 조작은 C++ 컴포넌트로 구현했습니다. 애니메이션에는 Motion Matching을 적용하고, Blueprint 시간 제어를 Niagara 비 파라미터와 연결했습니다.",
+        "byline": "팀장, 4인으로 시작해 3인으로 완성",
+        "description": "스테이지와 캐릭터를 맡아 C++로 이동과 회피, 시점 조작을 구현하고 Motion Matching을 적용했습니다. Blueprint에서 시간 배율을 바꾸면 Niagara의 빗방울 크기도 따라 변하도록 했습니다.",
         "collaboration_details": {
             "team_size": "4명으로 시작, 최종 3명",
             "my_role": "팀장, 스테이지, 캐릭터, 시간 제어",
@@ -57,7 +58,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "팀 프로젝트, 2명",
         "scope_label": "게임 프로젝트",
         "my_role": "게임플레이와 시스템 개발",
-        "description": "C와 CProcessing으로 만든 2D 액션 게임입니다. 보스의 공격과 피격, 사망 처리, 충돌 판정, 발사체 풀을 담당했습니다. 소스 저장소는 APETI라는 이름으로 공개되어 있습니다.",
+        "byline": "2인 팀, 게임플레이",
+        "description": "보스의 공격과 피격, 사망을 상태별로 나누고 충돌 판정을 구현했습니다. 발사체는 풀에 돌려보내 다음 공격에서 다시 사용했습니다.",
         "collaboration_details": {
             "team_size": 2,
             "my_role": "게임플레이와 시스템 개발",
@@ -128,7 +130,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "팀 프로젝트, 4명",
         "scope_label": "게임 프로젝트",
         "my_role": "UI 개발과 게임 상태 연동",
-        "description": "상점에서 장비를 준비하고 바람과 중력을 고려해 포격하는 4인 팀의 C++ 게임입니다. 메뉴와 상점, 전투 HUD를 맡아 버튼과 툴팁이 게임 상태에 맞게 동작하도록 구현했습니다. UI를 클릭할 때 전투 조작까지 실행되던 입력 충돌도 수정했습니다.",
+        "byline": "4인 팀, UI 개발",
+        "description": "상점과 전투 HUD를 만들었습니다. 메뉴를 클릭할 때 전투 조작도 실행되는 문제를 발견해 게임 상태에 따라 입력 처리를 나눴습니다.",
         "collaboration_details": {
             "team_size": 4,
             "my_role": "UI 개발과 게임 상태 연동",
@@ -179,7 +182,9 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "팀 프로젝트, 3~4명",
         "scope_label": "렌더링, 독립 실행 빌드",
         "my_role": "렌더링과 엔진 개발",
-        "description": "주차별 C++과 DirectX 11 팀 프로젝트에서 렌더링과 도구, 실행 기능을 개발했습니다. 동일 메시 5만 개 장면에 Octahedral Impostor를 적용했고, 후반에는 Windows 독립 실행 빌드와 Tick 큐의 해제된 객체 참조 문제를 다뤘습니다.",
+        "byline": "게임테크랩 3기 / 주차별 3~4인 팀",
+        "description": "같은 메시를 5만 개 그리는 장면에 Octahedral Impostor를 적용했습니다. 방향별 이미지를 굽는 도구와 보간 셰이더를 구현해 이 장면의 프레임 시간을 6.62ms에서 3.21ms로 줄였습니다.",
+        "title": "C++ 렌더링과 엔진 개발",
         "coverAlt": "Game Tech Lab 과정에서 개발한 커스텀 C++ 엔진 파티클 에디터",
         "coverLabel": "C++ 자체 엔진",
         "collaboration_details": {
@@ -304,7 +309,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "Fab 출시",
         "my_role": "팀장, 동작 분석, GPU 변형, 편집 도구",
         "subtitle": "애니메이션 과장 변형 플러그인",
-        "description": "3인 팀의 팀장으로 개발한 Unreal Engine 애니메이션 플러그인입니다. 팀원과 데이터 형식, 갱신 시점과 기능 통합 순서를 정하고, 직접 동작 분석과 GPU 변형, 편집 도구를 구현했습니다. 자동화 테스트와 미리보기로 연결된 기능을 확인한 뒤 Fab에 출시했습니다.",
+        "byline": "팀장, 3인 팀 / Fab 출시",
+        "description": "원본 애니메이션을 고치지 않고 움직임의 강약을 살리는 Unreal Engine 플러그인입니다. 동작 분석과 GPU 변형, Slate 편집기를 맡았습니다. 팀원과 분석 결과를 넘길 시점을 정하고 각 기능을 통합했습니다.",
         "coverAlt": "스타일화된 GPU 메시 변형 효과를 보여 주는 Dynamic OverAnimation 제품 이미지",
         "coverLabel": "Dynamic OverAnimation",
         "collaboration_details": {
@@ -390,7 +396,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "3인 팀, 2026년 11월",
         "scope_label": "itch.io Windows 빌드 공개",
         "my_role": "전투 피드백, HUD와 메뉴, 입력",
-        "description": "걸어가는 요새를 호위하며 쓰러진 적을 아군으로 재활용하는 1인칭 디펜스 게임입니다. 무기별 피격 반응과 폭발 넉백, HUD와 메뉴, 게임패드와 한영 전환을 맡았습니다. 팀이 완성한 Windows 빌드를 2026 Epic AI MegaJam에 출품했습니다.",
+        "byline": "3인 팀 / 2026 Epic AI MegaJam",
+        "description": "움직이는 요새를 지키며 쓰러진 적을 아군으로 바꾸는 게임입니다. 피격 반응과 메뉴, HUD를 맡아 키보드와 게임패드를 바꿔 쓸 때 화면의 조작 안내도 함께 바뀌도록 했습니다.",
         "coverAlt": "사막의 보행 요새와 Recycle 게임플레이",
         "downloadLabel": "itch.io Windows 빌드"
     }
