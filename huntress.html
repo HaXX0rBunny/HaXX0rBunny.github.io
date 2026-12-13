@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/huntress-gameplay.jpg">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261213-2">
+    <link rel="stylesheet" href="brand.css?v=20261214-1">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page huntress-page">
@@ -257,12 +257,11 @@ SubtitleComp::Update();</code></pre>
                 </header>
 
                 <div class="huntress-trouble-list">
-                    <article class="huntress-trouble-card">
-                        <header>
+                    <details class="huntress-trouble-card reading-case">
+                        <summary>
                             <span class="huntress-case-index">01</span>
                             <div><p>Render order</p><h3>World and UI shared a presentation phase</h3></div>
-                            <a href="https://github.com/HaXX0rBunny/Huntress/commit/3a050194c58a6007311fa17b682486f69ec49eff" target="_blank" rel="noreferrer"><code>3a05019</code></a>
-                        </header>
+                        </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>World graphics and interface sprites could not be ordered independently.</p></div>
                             <div><span>Root cause</span><p><code>UIComponent</code> followed the same graphics-manager path, while the frame only exposed world graphics followed by subtitles.</p></div>
@@ -281,15 +280,14 @@ ComponentManager&lt;InterfaceComponent&gt;::GetInstance().Update();
 SubtitleComp::Update();</code></pre></div>
                         </div>
                         </details>
-                        <footer><code>AlphaEngine/GSM/GameStateManager.cpp</code><span>Code comparison</span></footer>
-                    </article>
+                        <footer><a href="https://github.com/HaXX0rBunny/Huntress/commit/3a050194c58a6007311fa17b682486f69ec49eff" target="_blank" rel="noreferrer"><code>3a05019</code></a><code>AlphaEngine/GSM/GameStateManager.cpp</code><span>Code comparison</span></footer>
+                    </details>
 
-                    <article class="huntress-trouble-card">
-                        <header>
+                    <details class="huntress-trouble-card reading-case">
+                        <summary>
                             <span class="huntress-case-index">02</span>
                             <div><p>Button hit testing</p><h3>Hover feedback made visible buttons unclickable</h3></div>
-                            <a href="https://github.com/HaXX0rBunny/Huntress/commit/3f82bc61e80dcae5c53b7703b55298911269ab3b" target="_blank" rel="noreferrer"><code>3f82bc6</code></a>
-                        </header>
+                        </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>A button changed to alpha <code>0.7</code> on hover, then failed its own click test even though it remained visible.</p></div>
                             <div><span>Root cause</span><p>The hit test treated every alpha other than exactly <code>1.0</code> as disabled, conflating hidden, disabled, and hover-feedback states.</p></div>
@@ -311,15 +309,14 @@ SubtitleComp::Update();</code></pre></div>
 }</code></pre></div>
                         </div>
                         </details>
-                        <footer><code>AlphaEngine/Components/ButtonComp.cpp, IsClicked()</code><span>Code comparison</span></footer>
-                    </article>
+                        <footer><a href="https://github.com/HaXX0rBunny/Huntress/commit/3f82bc61e80dcae5c53b7703b55298911269ab3b" target="_blank" rel="noreferrer"><code>3f82bc6</code></a><code>AlphaEngine/Components/ButtonComp.cpp, IsClicked()</code><span>Code comparison</span></footer>
+                    </details>
 
-                    <article class="huntress-trouble-card">
-                        <header>
+                    <details class="huntress-trouble-card reading-case">
+                        <summary>
                             <span class="huntress-case-index">03</span>
                             <div><p>Input arbitration</p><h3>Clicking the HUD also changed world aiming state</h3></div>
-                            <a href="https://github.com/HaXX0rBunny/Huntress/commit/c21bd735a74f248b91b1c94794233f8849186271" target="_blank" rel="noreferrer"><code>c21bd73</code></a>
-                        </header>
+                        </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>Clicking a lower-screen item or HUD control could also toggle the left-click aiming path in <code>CombatComp</code>.</p></div>
                             <div><span>Root cause</span><p>UI and world input both consumed the same left-button trigger without a screen-region boundary.</p></div>
@@ -342,15 +339,14 @@ SubtitleComp::Update();</code></pre></div>
 }</code></pre></div>
                         </div>
                         </details>
-                        <footer><code>AlphaEngine/Combat/Combat.cpp, CombatComp::Update()</code><span>Code comparison</span></footer>
-                    </article>
+                        <footer><a href="https://github.com/HaXX0rBunny/Huntress/commit/c21bd735a74f248b91b1c94794233f8849186271" target="_blank" rel="noreferrer"><code>c21bd73</code></a><code>AlphaEngine/Combat/Combat.cpp, CombatComp::Update()</code><span>Code comparison</span></footer>
+                    </details>
 
-                    <article class="huntress-trouble-card">
-                        <header>
+                    <details class="huntress-trouble-card reading-case">
+                        <summary>
                             <span class="huntress-case-index">04</span>
                             <div><p>HUD data binding</p><h3>Enemy health used the player's maximum HP</h3></div>
-                            <a href="https://github.com/HaXX0rBunny/Huntress/commit/4d687a4957d13daf0913f6dd1f2a271672c50c53" target="_blank" rel="noreferrer"><code>4d687a4</code></a>
-                        </header>
+                        </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>The enemy bar displayed the wrong normalized height and anchor when player and enemy maximum health differed.</p></div>
                             <div><span>Root cause</span><p>Enemy current HP was divided by <code>playerData-&gt;maxLife</code> in both scale and position expressions.</p></div>
@@ -369,15 +365,14 @@ SubtitleComp::Update();</code></pre></div>
 enemyHpComp-&gt;SetScale({80, 200 * ratio});</code></pre></div>
                         </div>
                         </details>
-                        <footer><code>AlphaEngine/UI/CombatUI.cpp, UpdateCombatUI()</code><span>Code comparison</span></footer>
-                    </article>
+                        <footer><a href="https://github.com/HaXX0rBunny/Huntress/commit/4d687a4957d13daf0913f6dd1f2a271672c50c53" target="_blank" rel="noreferrer"><code>4d687a4</code></a><code>AlphaEngine/UI/CombatUI.cpp, UpdateCombatUI()</code><span>Code comparison</span></footer>
+                    </details>
 
-                    <article class="huntress-trouble-card">
-                        <header>
+                    <details class="huntress-trouble-card reading-case">
+                        <summary>
                             <span class="huntress-case-index">05</span>
                             <div><p>State-dependent lifetime</p><h3>Combat HUD dereferenced combat objects outside combat</h3></div>
-                            <a href="https://github.com/HaXX0rBunny/Huntress/commit/5dc4717d6f8faca7d8ba64c0638aa1c73451c4f4" target="_blank" rel="noreferrer"><code>5dc4717</code></a>
-                        </header>
+                        </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>Wind, angle and gauge updates could run while the game was in a store or transition state.</p></div>
                             <div><span>Root cause</span><p>State-dependent <code>player</code>, <code>enemy</code>, and <code>directionArrow</code> components were dereferenced without a combat-state gate.</p></div>
@@ -398,15 +393,14 @@ UpdateCombatGauges();</code></pre></div>
 }</code></pre></div>
                         </div>
                         </details>
-                        <footer><code>AlphaEngine/UI/CombatUI.cpp, UpdateCombatUI()</code><span>Code comparison, combat-state guard for HUD updates</span></footer>
-                    </article>
+                        <footer><a href="https://github.com/HaXX0rBunny/Huntress/commit/5dc4717d6f8faca7d8ba64c0638aa1c73451c4f4" target="_blank" rel="noreferrer"><code>5dc4717</code></a><code>AlphaEngine/UI/CombatUI.cpp, UpdateCombatUI()</code><span>Code comparison, combat-state guard for HUD updates</span></footer>
+                    </details>
 
-                    <article class="huntress-trouble-card">
-                        <header>
+                    <details class="huntress-trouble-card reading-case">
+                        <summary>
                             <span class="huntress-case-index">06</span>
                             <div><p>Tooltip lifetime</p><h3>ItemInfo pointers were used before allocation</h3></div>
-                            <a href="https://github.com/HaXX0rBunny/Huntress/commit/95d8772e2fe6c59e92a1c0853d44b91b95231241" target="_blank" rel="noreferrer"><code>95d8772</code></a>
-                        </header>
+                        </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>Four tooltip pointers were initialized to null and used to call <code>CreateItemInfo()</code> before allocation.</p></div>
                             <div><span>Root cause</span><p>The tooltip feature added use sites without a matching allocation and destruction interval.</p></div>
@@ -428,8 +422,8 @@ for (int i = 0; i &lt; 4; ++i)
     delete iteminfo[i];</code></pre></div>
                         </div>
                         </details>
-                        <footer><code>AlphaEngine/UI/CombatUI.cpp, InitCombatUI()/ExitCombatUI()</code><span>Code comparison</span></footer>
-                    </article>
+                        <footer><a href="https://github.com/HaXX0rBunny/Huntress/commit/95d8772e2fe6c59e92a1c0853d44b91b95231241" target="_blank" rel="noreferrer"><code>95d8772</code></a><code>AlphaEngine/UI/CombatUI.cpp, InitCombatUI()/ExitCombatUI()</code><span>Code comparison</span></footer>
+                    </details>
                 </div>
             </div>
         </section>
@@ -492,10 +486,10 @@ for (int i = 0; i &lt; 4; ++i)
             <a href="index.html#work-huntress">Portfolio</a>
         </div>
     </footer>
-    <script src="locale.js?v=20261213-2"></script>
-    <script src="huntress.ko.js?v=20261213"></script>
+    <script src="locale.js?v=20261214-1"></script>
+    <script src="huntress.ko.js?v=20261214-1"></script>
     <script src="huntress-localize.js"></script>
-    <script src="detail-shell.js?v=20261213-2"></script>
+    <script src="detail-shell.js?v=20261214-1"></script>
     <script src="code-view.js?v=20261017-theme16"></script>
 </body>
 </html>

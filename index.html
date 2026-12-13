@@ -1,6 +1,8 @@
 <!DOCTYPE html>
-<html lang="en" data-color-scheme="light">
+<html data-type="software" lang="en" data-color-scheme="light">
 <head>
+    <meta name="page-type" content="software">
+    <meta name="site-kind" content="gaming">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Cho Sanghyeon’s game programming projects, from an Unreal Engine animation plug-in released on Fab to DirectX 11 rendering and playable team games." data-i18n-attr-content="index.pageDescription">
@@ -13,13 +15,13 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261213-2">
+    <link rel="stylesheet" href="brand.css?v=20261214-1">
     <script defer src="analytics.js"></script>
 </head>
 <body class="portfolio">
     <a class="skip-link" href="#main" data-i18n="index.skip">Skip to content</a>
     <!-- Navigation -->
-    <nav class="navbar at-hero" id="navbar">
+    <nav class="navbar" id="navbar">
         <div class="nav-container">
             <a class="nav-logo" href="#hero">HaXX0rBunny</a>
             <ul class="nav-menu" id="navMenu">
@@ -42,20 +44,15 @@
 
     <!-- Main Content -->
     <main id="main">
-        <section class="reel" id="hero">
+        <section class="reel" id="hero" data-enter>
             <div class="reel-stage" aria-hidden="true">
                 <video id="heroBackgroundVideo" muted loop playsinline preload="none" poster="Assets/images/edgedrive-gameplay.jpg" data-src="Assets/videos/edge-drive-loop.mp4"></video>
-                <svg viewBox="0 0 640 640" fill="none" focusable="false">
-                    <path d="M320 1 639 320 320 639 1 320Z M320 26 614 320 320 614 26 320Z" stroke="#b2dfff" stroke-opacity=".36"/>
-                    <path d="m85 236 210-210M531 505l83-83" stroke="#9ddaff" stroke-width="3"/>
-                    <path d="m70 239 12 12-12 12-12-12z" fill="#78c9ff"/>
-                </svg>
             </div>
-            <div class="folio-width">
+            <div class="wrap">
                 <p class="discipline" data-i18n="index.ctaText">Gameplay and rendering programmer</p>
                 <h1 aria-label="Cho Sanghyeon"><span id="typingText" aria-hidden="true">Cho
 Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
-                <p class="intro" data-i18n="index.heroDescription">I build character movement and animation in C++ and Unreal Engine. I led the three-person team that released Dynamic OverAnimation on Fab.</p>
+                <p class="intro" data-i18n="index.heroDescription">I started with mods for games I loved. Today I build character movement in C++ and Unreal Engine. I led a team of three to release our animation plug-in on Fab.</p>
                 <div class="reel-links">
                     <a class="primary" href="#projects" data-i18n="index.viewProjects">Explore projects</a>
                     <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -73,7 +70,7 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
             </div>
         </section>
 
-        <section class="folio-width work" id="projects">
+        <section class="wrap work" id="projects">
             <header class="work-heading">
                 <h2 data-i18n="index.featuredProjects">Selected projects</h2>
                 <nav aria-label="Project index" data-i18n-attr-aria-label="index.projectIndexAria">
@@ -89,32 +86,32 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
         </section>
 
         <section class="background-info" id="skills">
-            <div class="folio-width bio">
+            <div class="wrap bio">
                 <div>
                     <h2 data-i18n="index.skillsExpertise">Programming notes</h2>
-                    <p class="motivation" data-i18n="index.motivation">I started making mods because I wanted to change how my favorite games felt. Now I want to build worlds that make someone else want to come back after they put the controller down.</p>
+                    <p class="motivation" data-i18n="index.motivation">I like tracing a small glitch on screen back to the line of code that caused it. These are four problems I ran into and what I changed.</p>
                 </div>
                 <div class="notes">
-                    <article>
-                        <h3 data-i18n="index.coreSkills">Animation</h3>
-                        <p data-i18n="index.coreExperience">Small changes in motion could make the effect jump between body regions. I adjusted the transition conditions and copied the chosen result into a snapshot for the render thread.</p>
+                    <details>
+                        <summary data-i18n="index.coreSkills">How I stopped an effect jumping between limbs</summary>
+                        <p data-i18n="index.coreExperience">Small score changes made the effect jump between limbs. I checked both the score difference and the relative lead before switching to a new body region.</p>
                         <a href="overanimation.html#phase-analyzer" data-i18n="index.skillCoreLink">Motion Phase Analyzer</a>
-                    </article>
-                    <article>
-                        <h3 data-i18n="index.renderSkills">Rendering</h3>
+                    </details>
+                    <details>
+                        <summary data-i18n="index.renderSkills">Why 149 of 256 views came out wrong</summary>
                         <p data-i18n="index.renderExperience">Of 256 views baked into the atlas, 149 were distorted or nearly empty. I checked coverage per tile, then corrected the bounds, camera axes and matrix conventions.</p>
                         <a href="gametechlab.html#week05/implementation" data-i18n="index.skillRenderLink">Atlas generation</a>
-                    </article>
-                    <article>
-                        <h3 data-i18n="index.toolSkills">Game UI</h3>
+                    </details>
+                    <details>
+                        <summary data-i18n="index.toolSkills">Clearing held input as a cutscene starts</summary>
                         <p data-i18n="index.toolExperience">During a cinematic, a held input could carry over from gameplay. I cleared pending input on the transition and gave control back when the sequence ended.</p>
                         <a href="recycle.html#code" data-i18n="index.skillToolsLink">Recycle source code</a>
-                    </article>
-                    <article>
-                        <h3 data-i18n="index.aiSkills">Build automation</h3>
+                    </details>
+                    <details>
+                        <summary data-i18n="index.aiSkills">A build path tied to my PC</summary>
                         <p data-i18n="index.aiExperience">I used Codex to draft benchmark and build tools. Testing exposed paths tied to a single PC. I corrected those paths and checked the packaged game’s assets and exit code.</p>
                         <a href="gametechlab.html#week09/evidence" data-i18n="index.skillAiLink">Standalone build</a>
-                    </article>
+                    </details>
                 </div>
                 <h2 data-i18n="index.educationTraining">Education</h2>
                 <ol class="study">
@@ -124,10 +121,10 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
                 </ol>
             </div>
         </section>
-        <section class="reach" id="contact">
-            <div class="folio-width">
+        <section class="reach" id="contact" data-moment="giant-type-pass" data-moment-opts='{"image":"/Assets/images/edgedrive-gameplay.jpg","travel":45}'>
+            <div class="wrap">
                 <div>
-                    <h2 data-i18n="index.contactTitle">Contact</h2>
+                    <h2 class="mo-gt__type" data-i18n="index.contactTitle">Contact</h2>
                     <p data-i18n="index.contactLead">I’m looking for game client and engine programming roles. You can reach me on LinkedIn.</p>
                     <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                     <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -149,7 +146,7 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
     </main>
 
     <footer class="site-footer">
-        <div class="container site-footer-content">
+        <div class="wrap site-footer-content">
             <strong>HaXX0rBunny</strong>
             <span>Cho Sanghyeon</span>
             <a href="#hero" data-i18n="index.contactBackToTop">Back to top</a>
@@ -228,9 +225,10 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" data-i18n-attr-aria-label="index.contactBackToTop" aria-label="Back to top">↑</button>
 
-    <script src="locale.js?v=20261213-2"></script>
-    <script src="project-content.ko.js?v=20261213-2"></script>
-    <script src="detail-shell.js?v=20261213-2"></script>
-    <script src="app.js?v=20261213-2"></script>
+    <script src="locale.js?v=20261214-1"></script>
+    <script src="project-content.ko.js?v=20261214-1"></script>
+    <script src="detail-shell.js?v=20261214-1"></script>
+    <script src="app.js?v=20261214-1"></script>
+    <script type="module" src="Assets/moments/moments.js"></script>
 </body>
 </html>

@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/GameTechLab3rd-Engine-Editor.png">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261213-2">
+    <link rel="stylesheet" href="brand.css?v=20261214-1">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page">
@@ -57,10 +57,25 @@
                     </div>
                 </div>
 
-                <figure class="lab-hero-visual">
-                    <img src="Assets/images/GameTechLab3rd-Engine-Editor.png" alt="Custom C++ engine particle editor developed during Game Tech Lab" data-i18n-attr-alt="lab.heroImageAlt">
-                    <figcaption data-i18n="lab.heroImageCaption">Particle editor from our team’s C++ engine.</figcaption>
-                </figure>
+                <div class="lab-hero-visual frame-set">
+                    <div class="frame-picks">
+                        <button aria-controls="fullMesh" aria-pressed="true" data-i18n="index.mesh">Full mesh</button>
+                        <button aria-controls="impostor" aria-pressed="false" data-i18n="index.impostor">Impostor</button>
+                        <button aria-controls="editor" aria-pressed="false" data-i18n="index.editor">Editor</button>
+                    </div>
+                    <figure id="fullMesh">
+                        <a href="#week05/evidence"><img src="Assets/images/gametechlab/evidence/week05-runtime-full-mesh.png" alt="Full mesh, 50,000 objects" data-i18n-attr-alt="index.meshNote" width="1280" height="720"></a>
+                        <figcaption data-i18n="index.meshNote">50,000 meshes / 10,725 draw calls / 6.62 ms</figcaption>
+                    </figure>
+                    <figure id="impostor" hidden>
+                        <a href="#week05/evidence"><img src="Assets/images/gametechlab/evidence/week05-runtime-impostor.png" alt="Impostor, 50,000 objects" data-i18n-attr-alt="index.impostorNote" width="1280" height="720" loading="lazy"></a>
+                        <figcaption data-i18n="index.impostorNote">50,000 impostors / 2 draw calls / 3.21 ms</figcaption>
+                    </figure>
+                    <figure id="editor" hidden>
+                        <img src="Assets/images/GameTechLab3rd-Engine-Editor.png" alt="Custom C++ engine particle editor developed during Game Tech Lab" data-i18n-attr-alt="lab.heroImageAlt" loading="lazy">
+                        <figcaption data-i18n="lab.heroImageCaption">Particle editor from our team’s C++ engine.</figcaption>
+                    </figure>
+                </div>
             </div>
         </section>
 
@@ -153,8 +168,8 @@
             <a href="index.html#work-gametechlab" data-i18n="global.portfolio">Portfolio</a>
         </div>
     </footer>
-    <script src="locale.js?v=20261213-2"></script>
-    <script src="detail-shell.js?v=20261213-2"></script>
+    <script src="locale.js?v=20261214-1"></script>
+    <script src="detail-shell.js?v=20261214-1"></script>
     <script src="gametechlab.ko.js?v=20261019-design19"></script>
     <script src="gametechlab.js?v=20261019-ppt21"></script>
     <script src="code-view.js?v=20261017-theme16"></script>

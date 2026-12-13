@@ -210,6 +210,7 @@ const projectsData = {
             "FBX SDK"
         ],
         "byline": "Game Tech Lab / Teams of 3 to 4",
+        "cardSummary": "I built a tool that captures a mesh from 256 angles and a shader that blends those views. I measured frame time in the same DirectX 11 scene with 50,000 instances before and after the change.",
         "description": "I built an octahedral impostor baker and shader. In a scene with 50,000 copies of one mesh, frame time dropped from 6.62 ms to 3.21 ms.",
         "title": "C++ Rendering & Engine Development",
         "views": [["editor"], ["mesh", "gametechlab/evidence/week05-runtime-full-mesh.png"], ["impostor", "gametechlab/evidence/week05-runtime-impostor.png"]],
@@ -575,7 +576,11 @@ document.addEventListener('DOMContentLoaded', function () {
     };
     document.addEventListener('click', event => {
         const link = event.target.closest('a[href^="#project-"]');
-        if (link) modalTrigger = link;
+        if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        modalTrigger = link;
+        history.pushState(null, '', link.hash);
+        openLinkedProject();
     });
     window.addEventListener('hashchange', openLinkedProject);
     openLinkedProject();
@@ -659,9 +664,6 @@ function initializeNavigation() {
 }
 
 function updateActiveNavLink() {
-    const navbar = document.getElementById('navbar');
-    const hero = document.getElementById('hero');
-    if (navbar && hero) navbar.classList.toggle('at-hero', hero.getBoundingClientRect().bottom > navbar.offsetHeight);
     const sections = ['hero', 'projects', 'skills', 'contact'];
     const navLinks = document.querySelectorAll('.nav-link');
 
@@ -793,7 +795,7 @@ function createProjectCard(id, project) {
     const destination = href + ({3:'#troubleshooting', 5:'#result', 6:'#hud'}[id] || '');
     const action = t({3:'fixes', 4:'weeks', 5:'comparison', 6:'hud'}[id] || 'videoDetails');
     const views = project.views || [];
-    const tools = project.technologies.slice(0, 3).join(' / ');
+    const initial = {4:1, 6:1}[id] || 0;
     const frames = views.map(([key, path]) => ({
         src: path ? 'Assets/images/' + path : cover,
         thumb: 'Assets/images/previews/' + (key === 'cover' && id === '6' ? 'recycle' : key) + '.webp',
@@ -807,19 +809,20 @@ function createProjectCard(id, project) {
     card.innerHTML = `
         <div class="work-visual">
             <a href="${href}" class="work-image" tabindex="-1" aria-label="${project.title}">
-                <img src="${cover}" alt="${project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
+                <img src="${frames[initial]?.src || cover}" alt="${frames[initial]?.alt || project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
             </a>
             ${frames.length ? `<button class="expand-shot" type="button" aria-label="${t('enlarge')}"></button>
             <div class="view-options" role="group" aria-label="${project.title} ${t('screens')}">
-                ${frames.map(({choice,thumb}, i) => `<button type="button" aria-pressed="${i === 0}">
+                ${frames.map(({choice,thumb}, i) => `<button type="button" aria-pressed="${i === initial}">
                     <img src="${thumb}" width="64" height="36" alt="" loading="lazy">${choice}</button>`).join('')}
             </div>` : ''}
         </div>
-        <div class="work-copy">
+        <div class="work-copy"${href.startsWith('#project-') ? ` id="${href.slice(1)}"` : ''}>
             <p class="work-context">${project.byline}</p>
             <h3><a href="${href}">${project.title}</a></h3>
+            ${id === '4' ? '<p class="timing"><span>6.62</span> → <strong>3.21</strong> ms</p>' : ''}
             <p class="work-summary">${project.cardSummary || project.description}</p>
-            ${frames.length ? `<p class="tools-used" aria-live="polite">${tools}</p>` : ''}
+            ${frames.length ? `<p class="sr-only" aria-live="polite">${frames[initial].label}</p>` : ''}
             <div class="work-links">
                 <a href="${destination}" aria-label="${project.title} — ${action}">${action}</a>
                 ${links.join('')}
@@ -827,12 +830,12 @@ function createProjectCard(id, project) {
         </div>`;
     const image = card.querySelector('.work-image img');
     const buttons = card.querySelectorAll('.view-options button');
-    let active = 0;
+    let active = initial;
     buttons.forEach((button, index) => button.addEventListener('click', () => {
         active = index;
         image.src = frames[index].src;
         image.alt = frames[index].alt;
-        card.querySelector('.tools-used').textContent = index ? frames[index].label : tools;
+        card.querySelector('[aria-live]').textContent = frames[index].label;
         buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
     }));
     card.querySelector('.expand-shot')?.addEventListener('click', () => openScreens(frames, active));

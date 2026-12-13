@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261213-2">
+    <link rel="stylesheet" href="brand.css?v=20261214-1">
     <script defer src="analytics.js"></script>
 </head>
 <body class="overanim-page">
@@ -35,10 +35,10 @@
                 <div class="overanim-hero-copy">
                     <p class="section-kicker" data-oa-key="hero.kicker">KRAFTON Jungle Epic Project, DynaMax</p>
                     <h1>Dynamic<br><span>OverAnimation</span></h1>
-                    <p class="overanim-hero-lede" data-oa-key="hero.lede">When a character reaches forward, the mesh stretches with the gesture and then returns to its original shape. I built the motion analyzer, GPU deformation and Slate editor. I led our three-person team through integration and release on Fab.</p>
+                    <p class="overanim-hero-lede" data-oa-key="hero.lede">The plug-in exaggerates a gesture without editing the original clip. I wrote the motion analyzer, GPU deformation and Slate editor, and led our team of three through release on Fab.</p>
 
                     <div class="overanim-hero-actions">
-                        <a class="btn btn--primary overanim-cta overanim-cta--result" href="#result"><span data-oa-key="links.result">See the result</span><span aria-hidden="true">↓</span></a>
+                        <a class="btn btn--primary overanim-cta overanim-cta--result" href="#logic"><span data-oa-key="sectionNav.logic">Core logic</span><span aria-hidden="true">↓</span></a>
                         <a class="btn btn--secondary overanim-cta" href="https://www.fab.com/listings/8d23f843-b47c-4280-aa0a-d86cb49d77af" target="_blank" rel="noopener noreferrer" data-oa-key="links.fabHref" data-oa-attr="href">
                             <span data-oa-key="links.fab">View product on Fab</span><span aria-hidden="true">↗</span>
                         </a>
@@ -55,36 +55,8 @@
                     </dl>
                 </div>
 
-                <figure class="overanim-hero-visual">
-                    <img src="Assets/images/overanimation/dynamic-overanimation-hero.webp" alt="Dynamic OverAnimation product artwork" data-oa-key="hero.imageAlt" data-oa-attr="alt">
-                    <figcaption>
-                        <strong data-oa-key="hero.figureTitle">Dynamic OverAnimation Plug-in</strong>
-                        <span data-oa-key="hero.figureCaption">Real-time animation exaggeration through Unreal Engine's GPU Mesh Deformer pipeline.</span>
-                    </figcaption>
-                </figure>
-            </div>
-        </section>
-
-        <nav class="overanim-section-nav" aria-label="Project sections" data-oa-key="sectionNav.aria" data-oa-attr="aria-label">
-            <div class="container">
-                <a href="#result" data-oa-key="sectionNav.result">Before &amp; after</a>
-                <a href="#overview" data-oa-key="sectionNav.overview">Overview</a>
-                <a href="#contribution" data-oa-key="sectionNav.contribution">My contribution</a>
-                <a href="#architecture" data-oa-key="sectionNav.architecture">Architecture</a>
-                <a href="#phase-analyzer" data-oa-key="sectionNav.analyzer">Phase Analyzer</a>
-                <a href="#logic" data-oa-key="sectionNav.logic">Core logic</a>
-                <a href="#validation" data-oa-key="sectionNav.validation">Validation</a>
-                <a href="#product" data-oa-key="sectionNav.product">Product</a>
-            </div>
-        </nav>
-
-        <section class="overanim-section overanim-section--surface" id="result">
-            <div class="container presentation-sheet">
-                <div class="overanim-validation-comparison">
-                    <header>
-                        <p class="overanim-panel-label" data-oa-key="validation.compareLabel">Phase-driven deformation</p>
-                        <h2 data-oa-key="validation.compareTitle">The same motion, with exaggeration applied</h2>
-                    </header>
+                <div id="result" class="overanim-hero-visual">
+                    <h2 class="sr-only" data-oa-key="validation.compareTitle">The same motion, with exaggeration applied</h2>
                     <div class="pose-study">
                         <div>
                             <div class="pose-stage">
@@ -110,9 +82,21 @@
                         </div>
                     </div>
                 </div>
-
             </div>
         </section>
+
+        <nav class="overanim-section-nav" aria-label="Project sections" data-oa-key="sectionNav.aria" data-oa-attr="aria-label">
+            <div class="container">
+                <a href="#result" data-oa-key="sectionNav.result">Before &amp; after</a>
+                <a href="#overview" data-oa-key="sectionNav.overview">Overview</a>
+                <a href="#contribution" data-oa-key="sectionNav.contribution">My contribution</a>
+                <a href="#architecture" data-oa-key="sectionNav.architecture">Architecture</a>
+                <a href="#phase-analyzer" data-oa-key="sectionNav.analyzer">Phase Analyzer</a>
+                <a href="#logic" data-oa-key="sectionNav.logic">Core logic</a>
+                <a href="#validation" data-oa-key="sectionNav.validation">Validation</a>
+                <a href="#product" data-oa-key="sectionNav.product">Product</a>
+            </div>
+        </nav>
 
         <section class="overanim-section" id="overview">
             <div class="container presentation-sheet">
@@ -378,10 +362,10 @@ TestEqual(TEXT("Confirmed Action"),
                 </header>
 
                 <div class="overanim-case-stack">
-                    <article class="overanim-case">
+                    <details class="reading-case">
+                        <summary><h3 data-oa-key="logic.case1Title">Recover from hitches without replaying stale poses</h3></summary>
+                        <div class="overanim-case">
                         <div class="overanim-case-copy">
-                            <p class="overanim-panel-label" data-oa-key="logic.case1Label">Case 01, Pose timeline</p>
-                            <h3 data-oa-key="logic.case1Title">Recover from hitches without replaying stale poses</h3>
                             <dl>
                                 <div><dt data-oa-key="logic.problem">Problem</dt><dd data-oa-key="logic.case1Problem">After a frame hitch, fixed-step catch-up could replay old component-space poses as current motion.</dd></div>
                                 <div><dt data-oa-key="logic.cause">Cause</dt><dd data-oa-key="logic.case1Cause">The accumulator was bounded, but stale samples still needed to be rejected by comparing pose timestamps with consumption time.</dd></div>
@@ -400,12 +384,13 @@ const double MaximumAgeSeconds =
 return SampleAgeSeconds &gt;
     MaximumAgeSeconds + UE_DOUBLE_SMALL_NUMBER;</code></pre>
                         </div>
-                    </article>
+                    </div>
+                    </details>
 
-                    <article class="overanim-case">
+                    <details class="reading-case">
+                        <summary><h3 data-oa-key="logic.case2Title">Stop repeated Region owner switching</h3></summary>
+                        <div class="overanim-case">
                         <div class="overanim-case-copy">
-                            <p class="overanim-panel-label" data-oa-key="logic.case2Label">Case 02, Region selection</p>
-                            <h3 data-oa-key="logic.case2Title">Stop repeated Region owner switching</h3>
                             <dl>
                                 <div><dt data-oa-key="logic.problem">Problem</dt><dd data-oa-key="logic.case2Problem">Regions with similar scores could exchange ownership on adjacent frames.</dd></div>
                                 <div><dt data-oa-key="logic.cause">Cause</dt><dd data-oa-key="logic.case2Cause">Selecting only the current maximum provided no hysteresis.</dd></div>
@@ -428,12 +413,13 @@ if (!bCounterMotionPriority &amp;&amp;
     BestCandidateIndex = ActiveCandidateIndex;
 }</code></pre>
                         </div>
-                    </article>
+                    </div>
+                    </details>
 
-                    <article class="overanim-case">
+                    <details class="reading-case">
+                        <summary><h3 data-oa-key="logic.case3Title">Cancel queued GPU work when its component is destroyed</h3></summary>
+                        <div class="overanim-case">
                         <div class="overanim-case-copy">
-                            <p class="overanim-panel-label" data-oa-key="logic.case3Label">Case 03, Async teardown</p>
-                            <h3 data-oa-key="logic.case3Title">Cancel queued GPU work when its component is destroyed</h3>
                             <dl>
                                 <div><dt data-oa-key="logic.problem">Problem</dt><dd data-oa-key="logic.case3Problem">A component could be removed while its deformer work item was still waiting in the Render Thread queue.</dd></div>
                                 <div><dt data-oa-key="logic.cause">Cause</dt><dd data-oa-key="logic.case3Cause">The shared queue had no component-specific cancellation path, so stale work could survive teardown and skip the source-skinning fallback.</dd></div>
@@ -456,12 +442,13 @@ if (!bCounterMotionPriority &amp;&amp;
     CancelledWork.FallbackDelegate.ExecuteIfBound();
 }</code></pre>
                         </div>
-                    </article>
+                    </div>
+                    </details>
 
-                    <article class="overanim-case">
+                    <details class="reading-case">
+                        <summary><h3 data-oa-key="logic.case4Title">Keep visual attachments on deformed endpoints</h3></summary>
+                        <div class="overanim-case">
                         <div class="overanim-case-copy">
-                            <p class="overanim-panel-label" data-oa-key="logic.case4Label">Case 04, Socket attachment</p>
-                            <h3 data-oa-key="logic.case4Title">Keep visual attachments on deformed endpoints</h3>
                             <dl>
                                 <div><dt data-oa-key="logic.problem">Problem</dt><dd data-oa-key="logic.case4Problem">A socket-attached visual still followed the undeformed skeleton while Squash &amp; Stretch moved the visible endpoint.</dd></div>
                                 <div><dt data-oa-key="logic.cause">Cause</dt><dd data-oa-key="logic.case4Cause">GPU vertex deformation does not modify the source socket transform.</dd></div>
@@ -489,12 +476,13 @@ if (!NewOffsetWS.Equals(
 
 State.AppliedOffsetWS = NewOffsetWS;</code></pre>
                         </div>
-                    </article>
+                    </div>
+                    </details>
 
-                    <article class="overanim-case">
+                    <details class="reading-case">
+                        <summary><h3 data-oa-key="logic.case5Title">Resolve competing effects in the same Slot</h3></summary>
+                        <div class="overanim-case">
                         <div class="overanim-case-copy">
-                            <p class="overanim-panel-label" data-oa-key="logic.case5Label">Case 05, Response arbitration</p>
-                            <h3 data-oa-key="logic.case5Title">Resolve competing effects in the same Slot</h3>
                             <dl>
                                 <div><dt data-oa-key="logic.problem">Problem</dt><dd data-oa-key="logic.case5Problem">Motion, impact, and gameplay rules could target the same response slot during one frame, making update order decide the visible deformation.</dd></div>
                                 <div><dt data-oa-key="logic.cause">Cause</dt><dd data-oa-key="logic.case5Cause">Applying each request immediately gave no frame-wide view of conflicts.</dd></div>
@@ -520,12 +508,13 @@ if (bHasHigherPriority ||
     ExistingRequest = Request;
 }</code></pre>
                         </div>
-                    </article>
+                    </div>
+                    </details>
 
-                    <article class="overanim-case">
+                    <details class="reading-case">
+                        <summary><h3 data-oa-key="logic.case6Title">Collapse repeated contact callbacks into one impact response</h3></summary>
+                        <div class="overanim-case">
                         <div class="overanim-case-copy">
-                            <p class="overanim-panel-label" data-oa-key="logic.case6Label">Case 06, Collision signals</p>
-                            <h3 data-oa-key="logic.case6Title">Collapse repeated contact callbacks into one impact response</h3>
                             <dl>
                                 <div><dt data-oa-key="logic.problem">Problem</dt><dd data-oa-key="logic.case6Problem">One physical contact could produce several hit callbacks and stack the same deformation pulse.</dd></div>
                                 <div><dt data-oa-key="logic.cause">Cause</dt><dd data-oa-key="logic.case6Cause">The Physics Event Stream could report several Contacts for the same Gameplay Impact.</dd></div>
@@ -550,12 +539,13 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
     return true;
 }</code></pre>
                         </div>
-                    </article>
+                    </div>
+                    </details>
 
-                    <article class="overanim-case">
+                    <details class="reading-case">
+                        <summary><h3 data-oa-key="logic.case7Title">Restore the missing platform root for the Region Blend shader</h3></summary>
+                        <div class="overanim-case">
                         <div class="overanim-case-copy">
-                            <p class="overanim-panel-label" data-oa-key="logic.case7Label">Case 07, Global shader compile</p>
-                            <h3 data-oa-key="logic.case7Title">Restore the missing platform root for the Region Blend shader</h3>
                             <dl>
                                 <div><dt data-oa-key="logic.problem">Problem</dt><dd data-oa-key="logic.case7Problem">The Region Blend global compute shader failed to compile under DX12 / SM6.</dd></div>
                                 <div><dt data-oa-key="logic.cause">Cause</dt><dd data-oa-key="logic.case7Cause">The shader source began with parameter declarations without importing Unreal's platform root definitions.</dd></div>
@@ -567,7 +557,8 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
                             <div><span>RegionBlendShader.usf</span><span data-oa-key="logic.case7CodeLabel">Platform shader include</span></div>
                             <pre><code>#include "/Engine/Public/Platform.ush"</code></pre>
                         </div>
-                    </article>
+                    </div>
+                    </details>
                 </div>
             </div>
         </section>
@@ -664,10 +655,10 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
         </div>
     </footer>
 
-    <script src="locale.js?v=20261213-2"></script>
-    <script src="overanimation.ko.js?v=20261213"></script>
+    <script src="locale.js?v=20261214-1"></script>
+    <script src="overanimation.ko.js?v=20261214-1"></script>
     <script src="overanimation-localize.js"></script>
-    <script src="detail-shell.js?v=20261213-2"></script>
+    <script src="detail-shell.js?v=20261214-1"></script>
     <script src="code-view.js?v=20261017-theme16"></script>
 </body>
 </html>

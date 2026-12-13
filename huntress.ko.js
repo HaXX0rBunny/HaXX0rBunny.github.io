@@ -687,13 +687,13 @@ window.HUNTRESS_KO_TRANSLATIONS = [
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(1) > header > div > p",
+        "selector": ".huntress-trouble-card:nth-child(1) > summary > div > p",
         "values": [
             "렌더 순서"
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(1) > header > div > h3",
+        "selector": ".huntress-trouble-card:nth-child(1) > summary > div > h3",
         "values": [
             "월드와 UI가 동일한 출력 단계를 공유하던 문제"
         ]
@@ -741,13 +741,13 @@ window.HUNTRESS_KO_TRANSLATIONS = [
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(2) > header > div > p",
+        "selector": ".huntress-trouble-card:nth-child(2) > summary > div > p",
         "values": [
             "버튼 히트 테스트"
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(2) > header > div > h3",
+        "selector": ".huntress-trouble-card:nth-child(2) > summary > div > h3",
         "values": [
             "호버 피드백 때문에 보이는 버튼이 클릭되지 않던 문제"
         ]
@@ -795,13 +795,13 @@ window.HUNTRESS_KO_TRANSLATIONS = [
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(3) > header > div > p",
+        "selector": ".huntress-trouble-card:nth-child(3) > summary > div > p",
         "values": [
             "입력 중재"
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(3) > header > div > h3",
+        "selector": ".huntress-trouble-card:nth-child(3) > summary > div > h3",
         "values": [
             "HUD 클릭이 월드 조준 상태까지 변경하던 문제"
         ]
@@ -849,13 +849,13 @@ window.HUNTRESS_KO_TRANSLATIONS = [
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(4) > header > div > p",
+        "selector": ".huntress-trouble-card:nth-child(4) > summary > div > p",
         "values": [
             "HUD 데이터 바인딩"
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(4) > header > div > h3",
+        "selector": ".huntress-trouble-card:nth-child(4) > summary > div > h3",
         "values": [
             "적 체력 계산에 플레이어의 최대 HP를 사용하던 문제"
         ]
@@ -903,13 +903,13 @@ window.HUNTRESS_KO_TRANSLATIONS = [
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(5) > header > div > p",
+        "selector": ".huntress-trouble-card:nth-child(5) > summary > div > p",
         "values": [
             "상태 의존 객체 수명"
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(5) > header > div > h3",
+        "selector": ".huntress-trouble-card:nth-child(5) > summary > div > h3",
         "values": [
             "전투 밖에서 전투 객체를 역참조하던 HUD 문제"
         ]
@@ -957,13 +957,13 @@ window.HUNTRESS_KO_TRANSLATIONS = [
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(6) > header > div > p",
+        "selector": ".huntress-trouble-card:nth-child(6) > summary > div > p",
         "values": [
             "툴팁 객체 수명"
         ]
     },
     {
-        "selector": ".huntress-trouble-card:nth-child(6) > header > div > h3",
+        "selector": ".huntress-trouble-card:nth-child(6) > summary > div > h3",
         "values": [
             "할당 전에 ItemInfo 포인터를 사용하던 문제"
         ]

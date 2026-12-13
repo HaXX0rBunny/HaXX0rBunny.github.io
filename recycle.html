@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/recycle/recycle-cover.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261213-2">
+    <link rel="stylesheet" href="brand.css?v=20261214-1">
     <link rel="stylesheet" href="recycle.css?v=20261213-2">
     <script defer src="analytics.js"></script>
 </head>
@@ -62,12 +62,19 @@
         <div class="container rc-scope"><p data-i18n="recycle.scopeIntro">My teammates built fortress movement, enemy behavior and recovery. I connected the combat and maintenance phases and handled gamepad input, supply rules, aim assist and hit reactions.</p></div>
         <section class="rc-section container" id="hud">
             <h2 data-i18n="recycle.hudTitle">HUD and minimap</h2><p class="rc-lead" data-i18n="recycle.hudIntro">The player needs to watch their own health, protect the fortress and keep track of several weapons. I grouped the health gauges and route around the minimap, with the equipped weapon and ammunition on the other side of the screen.</p><p class="rc-note" data-i18n="recycle.imageHint">Select a screenshot to view it at full size. These are captures from development.</p>
-            <figure class="rc-photo rc-photo--full"><a class="rc-image-link" href="Assets/images/recycle/hud-gamepad.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/hud-gamepad.webp" width="2560" height="1400" loading="lazy" alt="Recycle gameplay HUD with health and minimap at left and gamepad weapon prompts at right" data-i18n-attr-alt="recycle.hudAlt"></a><figcaption data-i18n="recycle.hudCaption">Gameplay HUD with gamepad prompts. Health and navigation are on the left; the equipped weapon, magazine and weapon slots are on the right.</figcaption></figure>
+            <div class="frame-set">
+                <div class="frame-picks">
+                    <button aria-controls="padHud" aria-pressed="true" data-i18n="index.controller">Gamepad</button>
+                    <button aria-controls="keyHud" aria-pressed="false" data-i18n="index.keyboard">Keyboard</button>
+                </div>
+                <figure id="padHud" class="rc-photo rc-photo--full"><a class="rc-image-link" href="Assets/images/recycle/hud-gamepad.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/hud-gamepad.webp" width="2560" height="1400" loading="lazy" alt="Recycle gameplay HUD with health and minimap at left and gamepad weapon prompts at right" data-i18n-attr-alt="recycle.hudAlt"></a><figcaption data-i18n="recycle.hudCaption">Gameplay HUD with gamepad prompts. Health and navigation are on the left; the equipped weapon, magazine and weapon slots are on the right.</figcaption></figure>
+                <figure id="keyHud" hidden class="rc-photo rc-photo--full"><a class="rc-image-link" href="Assets/images/recycle/hud-keyboard.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/hud-keyboard.webp" width="2560" height="1400" loading="lazy" alt="Keyboard HUD showing the convoy route progress and weapon display" data-i18n-attr-alt="recycle.routeAlt"></a><figcaption data-i18n="recycle.routeCaption">Keyboard HUD during a route-progress check. The arc follows the convoy’s actual progress along its path.</figcaption></figure>
+            </div>
             <div class="rc-grid rc-hud-details">
                 <div><figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/hud-gamepad.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><span class="rc-detail rc-detail--status"><img src="Assets/images/recycle/hud-gamepad.webp" width="2560" height="1400" loading="lazy" alt="Close view of the health gauges and minimap from the gameplay screenshot" data-i18n-attr-alt="recycle.statusAlt"></span></a><figcaption data-i18n="recycle.statusCaption">Health gauges, fortress route and map markers.</figcaption></figure><h3 data-i18n="recycle.statusTitle">Health and navigation</h3><p data-i18n="recycle.statusBody">Player and fortress health share a circular display. The map rotates with the view and distinguishes enemies, allies and the fortress. A fortress outside the map range stays marked at its edge, while the route distinguishes traveled and remaining sections.</p></div>
                 <div><figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/hud-gamepad.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><span class="rc-detail rc-detail--weapon"><img src="Assets/images/recycle/hud-gamepad.webp" width="2560" height="1400" loading="lazy" alt="Close view of the equipped weapon, magazine and gamepad weapon slots" data-i18n-attr-alt="recycle.weaponAlt"></span></a><figcaption data-i18n="recycle.weaponCaption">Equipped weapon, loaded magazine and reserve magazines.</figcaption></figure><h3 data-i18n="recycle.weaponTitle">Weapon and ammunition display</h3><p data-i18n="recycle.weaponBody">Switching weapons updates the portrait and highlights the active slot. The loaded magazine and reserve magazines are shown separately. Weapon and reload state drive the material parameters used by the ammunition display.</p></div>
             </div>
-            <div class="rc-split">
+            <div class="rc-grid rc-text-columns">
                 <div><h3 data-i18n="recycle.hudStateTitle">Keeping the display in step with gameplay</h3><p data-i18n="recycle.hudStateBody">Gameplay objects own health and ammunition. The C++ widget reads those values and passes display parameters to UMG materials. Ammunition text and material parameters are rewritten when the relevant values change. Damaged health leaves a short trail before draining to the new value.</p><details class="rc-code"><summary data-i18n="recycle.hudCodeTitle">Ammunition material update</summary><p class="rc-code-label">RecyclePlayerHUDWidget.cpp</p><pre><code>        if (LoadedRoundsMaterial &amp;&amp; (bWeaponChanged || Loaded != LastLoaded
             || MagazineSize != LastMagazineSize || bReloading != bWasReloading))
         {
@@ -76,9 +83,8 @@
             LoadedRoundsMaterial-&gt;SetScalarParameterValue(TEXT(&quot;Capacity&quot;), MagazineSize);
             LoadedRoundsMaterial-&gt;SetScalarParameterValue(TEXT(&quot;Reloading&quot;), bReloading ? 1.f : 0.f);
         }</code></pre><p class="rc-note" data-i18n="recycle.codeNote">Excerpt from the project source.</p></details></div>
-                <figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/hud-keyboard.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/hud-keyboard.webp" width="2560" height="1400" loading="lazy" alt="Keyboard HUD showing the convoy route progress and weapon display" data-i18n-attr-alt="recycle.routeAlt"></a><figcaption data-i18n="recycle.routeCaption">Keyboard HUD during a route-progress check. The arc follows the convoy’s actual progress along its path.</figcaption></figure>
+                <div><h3 data-i18n="recycle.pickupTitle">Which weapon receives an ammunition pickup</h3><p data-i18n="recycle.pickupBody">A pickup first supplies the equipped finite-ammo weapon if it has room. Otherwise, it chooses the weapon with the fewest reserve rounds relative to magazine size. I preserved capacity limits and prevented duplicate collection. A valid pickup is consumed even when health or ammunition is already full.</p></div>
             </div>
-            <div class="rc-text-block"><h3 data-i18n="recycle.pickupTitle">Which weapon receives an ammunition pickup</h3><p data-i18n="recycle.pickupBody">A pickup first supplies the equipped finite-ammo weapon if it has room. Otherwise, it chooses the weapon with the fewest reserve rounds relative to magazine size. I preserved capacity limits and prevented duplicate collection. A valid pickup is consumed even when health or ammunition is already full.</p></div>
         </section>
         <section class="rc-section container" id="flow">
             <h2 data-i18n="recycle.flowTitle">Combat, maintenance and the next departure</h2>
@@ -142,7 +148,7 @@
             <a class="rc-back" href="index.html#work-recycle" data-i18n="recycle.back">Back to selected projects</a>
         </section>
     </main>
-    <script src="locale.js?v=20261213-2"></script>
-    <script src="detail-shell.js?v=20261213-2"></script>
+    <script src="locale.js?v=20261214-1"></script>
+    <script src="detail-shell.js?v=20261214-1"></script>
 </body>
 </html>

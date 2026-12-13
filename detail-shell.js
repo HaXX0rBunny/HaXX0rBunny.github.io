@@ -105,6 +105,18 @@ function openScreens(frames, index) {
     viewer.showModal();
 }
 
+for (const group of document.querySelectorAll('.frame-picks')) {
+    const buttons = group.querySelectorAll('button');
+    group.addEventListener('click', event => {
+        const selected = event.target.closest('button');
+        if (!selected) return;
+        for (const button of buttons) {
+            button.setAttribute('aria-pressed', String(button === selected));
+            document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
+        }
+    });
+}
+
 const poses = document.querySelector('.pose-study');
 if (poses) {
     const slider = poses.querySelector('input');
