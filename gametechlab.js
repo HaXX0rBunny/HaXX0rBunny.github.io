@@ -631,8 +631,8 @@ LoadedMeshes.clear();`
             {
                 caseId: 'impostor-bake-framing',
                 kicker: 'Output attached to the Case 03 fix',
-                title: 'Correcting the bake camera restored complete silhouettes across the directional atlas.',
-                summary: 'The first atlas clipped the mesh into narrow fragments in 149 of 256 cells. Rebuilding bounds from vertices, adding framing margin, using a pole-safe camera basis, and correcting matrix upload produced a complete 16 × 16 directional bake.',
+                title: 'Fixing the camera bounds for the apple atlas',
+                summary: 'The camera captured only a sliver of the apple from several directions. I recalculated the bounds from its vertices, allowed extra space around the mesh and corrected the camera axes and matrix upload.',
                 figures: [
                     {
                         stage: 'Before, clipped captures',
@@ -642,10 +642,10 @@ LoadedMeshes.clear();`
                         fit: 'contain'
                     },
                     {
-                        stage: 'After, complete directional bake',
+                        stage: 'After adjusting the camera',
                         src: 'Assets/images/gametechlab/evidence/week05-atlas-after-2960b5b.png',
-                        alt: 'Committed octahedral impostor atlas containing complete apple silhouettes across a sixteen by sixteen directional grid',
-                        caption: 'Complete apple silhouettes are preserved across the directional grid.',
+                        alt: 'Apple silhouettes in a 16 by 16 grid after baking',
+                        caption: 'All 256 tiles now have at least 5% non-black pixels.',
                         fit: 'contain'
                     }
                 ],
@@ -658,7 +658,7 @@ LoadedMeshes.clear();`
                 placement: 'result',
                 kicker: '50,000-object rendering comparison',
                 title: 'Full Mesh and Impostor performance',
-                summary: 'Compared HUD values in the same 50,000-object scene on one PC. The Impostor mean frame time was measured separately in a frame log.',
+                summary: 'The two screenshots show individual HUD readings. A separate impostor-only run averaged 2.033 ms over 4,481 frames.',
                 tags: ['Runtime HUD', '50,000 objects', 'Frame log'],
                 figures: [
                     {
@@ -676,7 +676,7 @@ LoadedMeshes.clear();`
                 ],
                 facts: [
                     { label: 'Workload', value: '50,000 objects', detail: '25k apple + 25k bitten apple' },
-                    { label: 'Frame time', value: '6.62 → 3.21 ms', detail: 'Full Mesh → Impostor HUD; Impostor log mean 2.033 ms over 4,481 frames' },
+                    { label: 'Frame time', value: '6.62 → 3.21 ms', detail: 'Full mesh and impostor HUD captures' },
                     { label: 'Draw calls', value: '10,725 → 2', detail: 'Full Mesh → Impostor' }
                 ],
                 trace: {
@@ -729,7 +729,7 @@ return ComponentToWorld;`
                 symptom: 'In the albedo atlas committed at ec931251, 149 of the 256 cells contained less than 5% non-black pixels and showed narrow apple fragments instead of a complete object view.',
                 cause: 'The WIP bake path framed the mesh with mesh-provided bounds, a custom FMatrix::MakeLookAt transform, and an orthographic projection that did not produce stable full-object coverage across the octahedral directions.',
                 fix: 'In b3f0a6c, recomputed min/max bounds from mesh vertices, used the largest half-extent with 20% padding, derived a pole-safe up basis, and built the left-handed view and orthographic projection with DirectXMath.',
-                result: 'The corrected bake keeps the complete apple silhouette in every directional cell and supplies the atlas used by the runtime Impostor path.',
+                result: 'No tile fell below the 5% threshold after the fix. I used this atlas for the runtime impostor.',
                 code: {
                     file: 'PerformanceEngine/Source/Renderer/ImpostorBaker.cpp',
                     context: 'CalculateCameraTransform() and vertex-derived bake bounds',

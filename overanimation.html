@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261214-2">
+    <link rel="stylesheet" href="brand.css?v=20261214-3">
     <script defer src="analytics.js"></script>
 </head>
 <body class="overanim-page">
@@ -35,7 +35,7 @@
                 <div class="overanim-hero-copy">
                     <p class="section-kicker" data-oa-key="hero.kicker">KRAFTON Jungle Epic Project, DynaMax</p>
                     <h1>Dynamic<br><span>OverAnimation</span></h1>
-                    <p class="overanim-hero-lede" data-oa-key="hero.lede">The plug-in exaggerates a gesture without editing the original clip. I wrote the motion analyzer, GPU deformation and Slate editor, and led our team of three through release on Fab.</p>
+                    <p class="overanim-hero-lede" data-oa-key="hero.lede">This Unreal Engine plug-in exaggerates a swing without editing the animation clip. I wrote the motion analysis, GPU deformation and Slate editor.</p>
 
                     <div class="overanim-hero-actions">
                         <a class="btn btn--primary overanim-cta overanim-cta--result" href="#logic"><span data-oa-key="sectionNav.logic">Core logic</span><span aria-hidden="true">↓</span></a>
@@ -154,7 +154,7 @@
                     <div>
                         <p class="section-kicker" data-oa-key="contribution.kicker">Role and implementation scope</p>
                         <h2 data-oa-key="contribution.title">Team coordination and my implementation work</h2>
-                        <p data-oa-key="contribution.lede">I led the three-person team and coordinated responsibilities and integration order across Runtime, Demo, and Editor. With the teammate responsible for Proxy and Vertex Factory, I agreed on data formats and update timing, then checked the combined features through automated tests and previews. My implementation work covered motion analysis, runtime responses, GPU deformation, and editor tools.</p>
+                        <p data-oa-key="contribution.lede">Animation exaggeration was new to all three of us. We recreated reference poses together. As team lead, I planned how to integrate the runtime, editor and demo. The teammate responsible for the proxy and vertex factory and I agreed on which data to pass and when. We checked the results in the preview and with automated tests before releasing the plug-in on Fab.</p>
                     </div>
                 </header>
 
@@ -220,7 +220,7 @@
                     </article>
                     <article class="overanim-panel">
                         <p class="overanim-panel-label">02, Render / GPU</p>
-                        <h3 data-oa-key="architecture.renderTitle">Ordered deformation</h3>
+                        <h3 data-oa-key="architecture.renderTitle">What the render thread receives and when</h3>
                         <p data-oa-key="architecture.renderBody">Each render task uses the values copied at submission, so its inputs stay the same when the Game Thread analyzes the next pose. Work is filtered by Scene and Execution Group, and compute passes execute in order at the MeshDeformer stage.</p>
                     </article>
                     <article class="overanim-panel">
@@ -655,8 +655,8 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
         </div>
     </footer>
 
-    <script src="locale.js?v=20261214-1"></script>
-    <script src="overanimation.ko.js?v=20261214-1"></script>
+    <script src="locale.js?v=20261214-3"></script>
+    <script src="overanimation.ko.js?v=20261214-3"></script>
     <script src="overanimation-localize.js"></script>
     <script src="detail-shell.js?v=20261214-1"></script>
     <script src="code-view.js?v=20261017-theme16"></script>

@@ -4,8 +4,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "최종 3인 팀, 2024.12 – 2025.02",
         "scope_label": "게임플레이",
         "my_role": "팀장 겸 게임플레이 프로그래머",
-        "byline": "팀장 / 최종 3인 팀",
-        "cardSummary": "C++로 이동과 회피, 시점 조작을 구현하고 시간 배율에 맞춰 빗방울 크기를 바꿨습니다.",
+        "byline": "팀장 / 4인으로 시작, 최종 3인",
+        "cardSummary": "C++로 이동과 회피, 시점 조작을 구현했습니다. Blueprint에서 시간 배율에 따라 Niagara의 빗방울 크기를 바꿨습니다.",
         "description": "스테이지와 플레이어 캐릭터를 맡았습니다. C++로 이동과 회피, 시점 조작을 구현하고 Motion Matching으로 동작을 연결했습니다. Blueprint에서 시간 배율을 바꾸면 Niagara의 빗방울 크기도 따라 변합니다.",
         "collaboration_details": {
             "team_size": "4명으로 시작, 최종 3명",
@@ -60,7 +60,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "게임 프로젝트",
         "my_role": "게임플레이와 시스템 개발",
         "byline": "게임플레이 / 2인 팀",
-        "cardSummary": "보스의 공격과 피격, 사망을 상태별로 나누고 발사체를 재사용하도록 구현했습니다.",
+        "cardSummary": "보스의 상태 전환과 발사체 풀을 맡았습니다. 프레임 간격이 10ms보다 짧아지면 발사체가 멈추던 버그를 고쳤습니다.",
         "description": "보스의 공격과 피격, 사망을 상태별로 나누고 충돌 판정을 구현했습니다. 발사체는 풀에 돌려보내 다음 공격에서 다시 사용했습니다.",
         "collaboration_details": {
             "team_size": 2,
@@ -184,9 +184,9 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "팀 프로젝트, 3~4명",
         "scope_label": "렌더링, 독립 실행 빌드",
         "my_role": "렌더링과 엔진 개발",
-        "byline": "게임테크랩 3기 / 주차별 3~4인 팀",
-        "cardSummary": "메시를 256개 방향에서 촬영하는 도구와 시점에 따라 이미지를 섞는 셰이더를 만들었습니다. 같은 메시 5만 개를 그리는 장면에서 적용 전후의 프레임 시간을 비교했습니다.",
-        "description": "방향별 이미지를 굽는 도구와 임포스터 셰이더를 구현했습니다. 같은 메시 5만 개를 그리는 장면에서 프레임 시간을 6.62ms에서 3.21ms로 줄였습니다.",
+        "byline": "크래프톤 정글 게임테크랩 3기 / 3~4인 팀",
+        "cardSummary": "사과 모델을 256개 방향에서 촬영하는 도구를 만들었습니다. 카메라가 움직일 때 시점에 맞는 이미지를 섞도록 HLSL 셰이더를 작성했습니다.",
+        "description": "사과 두 종류를 각각 2만 5천 개씩 배치했습니다. 원본 메시와 임포스터를 그린 두 화면에서 프레임 시간은 각각 6.62ms와 3.21ms였습니다.",
         "title": "C++ 렌더링과 엔진 개발",
         "coverAlt": "Game Tech Lab 과정에서 개발한 커스텀 C++ 엔진 파티클 에디터",
         "coverLabel": "C++ 자체 엔진",
@@ -213,10 +213,10 @@ window.PORTFOLIO_PROJECT_KO = {
         ],
         "troubleshooting": {
             "large_scene_rendering": {
-                "problem": "동일 메시를 대량 배치한 장면에서 전체 메시 렌더링을 계속 사용해 성능 병목이 급격히 증가",
+                "problem": "사과 두 종류를 5만 개 배치한 장면에서 반복되는 메시의 렌더링 비용이 컸습니다.",
                 "root_cause": "오브젝트가 늘어날수록 정점 처리량과 개별 드로우 호출이 증가",
                 "solution": "메시를 방향별로 촬영해 Atlas를 만들고, 반복 오브젝트를 임포스터로 묶어 렌더링",
-                "result": "오브젝트 5만 개의 테스트 장면에서 Draw Call을 10,725회에서 2회로, 프레임 시간을 6.62ms에서 3.21ms로 단축",
+                "result": "같은 장면에서 두 방식의 HUD를 비교했습니다. 드로 콜은 10,725회와 2회, 프레임 시간은 6.62ms와 3.21ms였습니다.",
                 "title": "대규모 반복 오브젝트 렌더링 병목"
             }
         },
@@ -313,8 +313,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "my_role": "팀장, 동작 분석, GPU 변형, 편집 도구",
         "subtitle": "애니메이션 과장 변형 플러그인",
         "byline": "팀장 / 3인 팀 / Fab 출시",
-        "description": "팔을 뻗을 때는 동작을 과장하고 멈추면 원래 형태로 돌아옵니다. 움직임을 분석해 메시를 변형하는 기능과 효과를 조절하는 편집기를 만들었습니다.",
-        "coverAlt": "스타일화된 GPU 메시 변형 효과를 보여 주는 Dynamic OverAnimation 제품 이미지",
+        "description": "원본 애니메이션을 그대로 두고 팔을 휘두르는 순간에 과장 효과를 더합니다. 저는 동작 분석과 GPU 변형, Slate 편집기를 맡았고 팀원이 만든 렌더링 코드와 연결했습니다.",
+        "coverAlt": "Fab에 공개한 Dynamic OverAnimation의 대표 이미지",
         "coverLabel": "Dynamic OverAnimation",
         "collaboration_details": {
             "team_size": "DynaMax, 3인 팀",
@@ -400,8 +400,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "itch.io Windows 빌드 공개",
         "my_role": "전투 피드백, HUD와 메뉴, 입력",
         "byline": "2026 Epic AI MegaJam / 3인 팀",
-        "description": "움직이는 요새를 지키는 게임에서 피격 반응과 메뉴, HUD를 맡았습니다. 키보드와 게임패드를 바꿔 쓰면 화면의 조작 안내도 함께 바뀝니다.",
+        "description": "전투 중 게임패드를 들면 키보드 안내가 패드 버튼으로 바뀝니다. 저는 입력 장치에 따라 HUD를 갱신하는 코드와 메뉴, 피격 반응을 만들었습니다.",
         "coverAlt": "사막의 보행 요새와 Recycle 게임플레이",
-        "downloadLabel": "itch.io Windows 빌드"
+        "downloadLabel": "itch.io"
     }
 };

@@ -131,7 +131,7 @@ window.HUNTRESS_KO_TRANSLATIONS = [
     {
         "selector": ".huntress-hero-facts > div:nth-child(4) dd",
         "values": [
-            "UI 아키텍처, 게임플레이 통합"
+            "메뉴 입력, 상점과 전투 HUD"
         ]
     },
     {

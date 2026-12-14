@@ -19,8 +19,8 @@ const projectsData = {
             "C++",
             "Blueprint"
         ],
-        "byline": "Team lead / Final team of 3",
-        "cardSummary": "I wrote the movement, dodge and camera controls in C++ and tied the size of raindrops to the game’s time scale.",
+        "byline": "Team lead / 4 members, then 3",
+        "cardSummary": "I wrote movement, dodging and camera controls in C++. In Blueprint I linked Niagara raindrop scale to changes in game time.",
         "description": "I built the stages and programmed movement, directional dodges and camera controls in C++. I used Motion Matching and linked time dilation in Blueprint to the scale of Niagara raindrops.",
         "videoUrl": "https://www.youtube.com/embed/264Wfi25UOU",
         "poster": "Assets/images/edgedrive-gameplay.jpg",
@@ -88,7 +88,7 @@ const projectsData = {
         "my_role": "Gameplay & Systems Programmer",
         "technologies": ["C", "CProcessing", "FMOD"],
         "byline": "Gameplay / Team of 2",
-        "cardSummary": "I programmed the boss’s attack, hit and death states and reused projectiles between attacks.",
+        "cardSummary": "I wrote the boss states and projectile pool, then fixed a bug that stopped projectiles when frames took less than 10 ms.",
         "description": "I wrote the boss state machine and collision tests for this 2D platformer. I used a pool to reuse projectiles between attacks.",
         "videoUrl": "https://www.youtube.com/embed/dd0ZqgdRN5Y",
         "poster": "Assets/images/megarogue-gameplay.jpg",
@@ -156,7 +156,7 @@ const projectsData = {
         "my_role": "UI Systems & Gameplay Integration Programmer",
         "technologies": ["C++", "Alpha Engine", "FMOD"],
         "byline": "UI / Team of 4",
-        "description": "I built the shop and combat HUD and fixed a bug that let menu clicks trigger combat actions.",
+        "description": "I built the shop and combat HUD. I fixed an input bug that let a single click activate both the menu and a combat action.",
         "videoUrl": "https://www.youtube.com/embed/I_cFyhu3i0E",
         "detailPage": "huntress.html",
         "links": {
@@ -210,8 +210,8 @@ const projectsData = {
             "FBX SDK"
         ],
         "byline": "Game Tech Lab / Teams of 3 to 4",
-        "cardSummary": "I built a tool that captures a mesh from 256 angles and a shader that blends those views. I measured frame time in the same DirectX 11 scene with 50,000 instances before and after the change.",
-        "description": "I built an octahedral impostor baker and shader. In a scene with 50,000 copies of one mesh, frame time dropped from 6.62 ms to 3.21 ms.",
+        "cardSummary": "I built a tool to capture each apple from 256 directions. My HLSL shader blends nearby views as the camera moves.",
+        "description": "We placed 25,000 instances of each of two apple meshes in one scene. The HUD showed 6.62 ms with full meshes and 3.21 ms with impostors.",
         "title": "C++ Rendering & Engine Development",
         "views": [["editor"], ["mesh", "gametechlab/evidence/week05-runtime-full-mesh.png"], ["impostor", "gametechlab/evidence/week05-runtime-impostor.png"]],
         "coverImage": "Assets/images/GameTechLab3rd-Engine-Editor.png",
@@ -243,10 +243,10 @@ const projectsData = {
         ],
         "troubleshooting": {
             "large_scene_rendering": {
-                "problem": "Rendering tens of thousands of repeated objects with full mesh geometry created a severe performance bottleneck.",
+                "problem": "The scene contained 25,000 whole apples and 25,000 bitten apples. I compared full geometry with impostors to measure the cost of repeated draws.",
                 "root_cause": "Per-object geometry and draw overhead scaled poorly as the scene population increased.",
                 "solution": "Baked the mesh from multiple directions into an atlas and rendered repeated objects together as instanced impostors.",
-                "result": "In the 50,000-object test scene, Draw Calls fell from 10,725 to 2 and frame time from 6.62 ms to 3.21 ms."
+                "result": "The two HUD captures show 10,725 and 2 draw calls, with frame times of 6.62 ms and 3.21 ms respectively."
             }
         },
         "development_timeline": {
@@ -352,11 +352,11 @@ const projectsData = {
             "Slate",
             "Perforce"
         ],
-        "byline": "Led a team of 3 / Fab release",
-        "description": "I built a motion analyzer, GPU deformation and a live preview editor. Artists can exaggerate a pose without changing the original animation.",
+        "byline": "Team lead / 3 people / Released on Fab",
+        "description": "The plug-in stretches a limb as it swings. I wrote the motion analysis, GPU deformation and Slate editor, then connected them to my teammate’s rendering code.",
         "views": [["cover"], ["original", "overanimation/motion-phase-original-grid.png"], ["deformed", "overanimation/motion-phase-deformed-grid.png"]],
         "coverImage": "Assets/images/overanimation/dynamic-overanimation-hero.webp",
-        "coverAlt": "Dynamic OverAnimation product artwork showing a stylized GPU mesh deformation effect",
+        "coverAlt": "Dynamic OverAnimation on Fab",
         "coverLabel": "Dynamic OverAnimation",
         "detailPage": "overanimation.html",
         "featured": true,
@@ -458,13 +458,13 @@ const projectsData = {
             "Diversion"
         ],
         "byline": "2026 Epic AI MegaJam / Team of 3",
-        "description": "I built hit reactions, menus and the HUD for a game about defending a walking fortress. The prompts follow the player’s switch between keyboard and gamepad.",
+        "description": "Pick up a gamepad during combat and the HUD switches from keyboard hints to button prompts. I handled that switch, the menus and the hit reactions.",
         "views": [["cover"], ["keyboard", "recycle/hud-keyboard.webp"], ["controller", "recycle/hud-gamepad.webp"]],
         "coverImage": "Assets/images/recycle/recycle-cover.webp",
-        "coverAlt": "Recycle gameplay with the walking fortress in a desert",
+        "coverAlt": "The walking fortress in Recycle",
         "detailPage": "recycle.html",
         "downloadLink": "https://dkael.itch.io/recycle",
-        "downloadLabel": "Windows build on itch.io",
+        "downloadLabel": "itch.io",
         "links": {
             "itch.io": "https://dkael.itch.io/recycle",
             "youtube": "https://youtu.be/MpizpxEJgNk"
@@ -798,36 +798,47 @@ function createProjectCard(id, project) {
     const destination = href + ({3:'#troubleshooting', 5:'#result', 6:'#hud'}[id] || '');
     const action = t({3:'fixes', 4:'weeks', 5:'comparison', 6:'hud'}[id] || 'videoDetails');
     const views = project.views || [];
-    const initial = {4:1, 6:1}[id] || 0;
+    const initial = {4:1, 5:2, 6:1}[id] || 0;
     const preview = key => `Assets/images/previews/view-${key}.webp`;
     const frames = views.map(([key, path]) => ({
         preview: preview(key === 'cover' ? (id === '6' ? 'recycle' : 'hero') : key),
         src: path ? 'Assets/images/' + path : cover,
         thumb: 'Assets/images/previews/' + (key === 'cover' && id === '6' ? 'recycle' : key) + '.webp',
-        label: path ? t(key + 'Note') : project.title,
-        choice: t(key),
+        label: key === 'cover' ? project.coverAlt : t(key + 'Note'),
+        choice: t(key === 'deformed' ? 'compare' : key),
         alt: path ? project.title + ' / ' + t(key) : project.coverAlt
     }));
     const links = frames.length ? (project.highlights || []).map(item => `<a href="${item.href}">${item.label}</a>`) : [];
     if (project.links?.fab) links.push(`<a href="${project.links.fab}" target="_blank" rel="noopener noreferrer">${t('fabLink')}</a>`);
+    if (id === '6') links.push('<a href="recycle.html#code">' + t('codeSamples') + '</a>');
     if (project.downloadLink) links.push(`<a href="${project.downloadLink}" target="_blank" rel="noopener noreferrer">${project.downloadLabel || getPortfolioText('global.downloadDemo')}</a>`);
     card.innerHTML = `
         <div class="work-visual">
             <a href="${href}" class="work-image" tabindex="-1" aria-label="${project.title}">
                 <img src="${frames[initial]?.preview || preview({1:'edge', 2:'mega', 3:'huntress'}[id])}" alt="${frames[initial]?.alt || project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
             </a>
+            ${id === '5' ? `<div class="pose-stage" data-pose="4">
+                <span class="pose-sample" aria-hidden="true"></span>
+                <span class="pose-sample original" aria-hidden="true"></span>
+                <span class="pose-divider" aria-hidden="true"></span>
+                <input type="range" min="0" max="100" value="50" aria-label="${t('originalShare')}">
+            </div>` : ''}
             ${frames.length ? `<button class="expand-shot" type="button" aria-label="${t('enlarge')}"></button>
             <div class="view-options" role="group" aria-label="${project.title} ${t('screens')}">
                 ${frames.map(({choice,thumb}, i) => `<button type="button" aria-pressed="${i === initial}">
                     <img src="${thumb}" width="64" height="36" alt="" loading="lazy">${choice}</button>`).join('')}
-            </div>` : ''}
+            </div>
+            <p class="work-caption" aria-live="polite">${frames[initial].label}</p>` : ''}
         </div>
         <div class="work-copy"${href.startsWith('#project-') ? ` id="${href.slice(1)}"` : ''}>
             <p class="work-context">${project.byline}</p>
             <h3><a href="${href}">${project.title}</a></h3>
-            ${id === '4' ? '<p class="timing"><span>6.62</span> → <strong>3.21</strong> ms</p>' : ''}
             <p class="work-summary">${project.cardSummary || project.description}</p>
-            ${frames.length ? `<p class="sr-only" aria-live="polite">${frames[initial].label}</p>` : ''}
+            ${id === '4' ? `<figure class="timing">
+                <figcaption>${t('timeScope')}</figcaption>
+                <div><span>${t('mesh')}</span><i aria-hidden="true"></i><b>6.62 ms</b></div>
+                <div><span>${t('impostor')}</span><i aria-hidden="true"></i><b>3.21 ms</b></div>
+            </figure>` : ''}
             <div class="work-links">
                 <a href="${destination}" aria-label="${project.title} — ${action}">${action}</a>
                 ${links.join('')}
@@ -835,14 +846,22 @@ function createProjectCard(id, project) {
         </div>`;
     const image = card.querySelector('.work-image img');
     const buttons = card.querySelectorAll('.view-options button');
+    const stage = card.querySelector('.pose-stage');
+    stage?.addEventListener('input', event => stage.style.setProperty('--split', event.target.value + '%'));
     let active = initial;
-    buttons.forEach((button, index) => button.addEventListener('click', () => {
+    function showFrame(index) {
+        if (stage) {
+            stage.hidden = views[index][0] !== 'deformed';
+            image.parentElement.hidden = !stage.hidden;
+        }
         active = index;
         image.src = frames[index].preview;
         image.alt = frames[index].alt;
-        card.querySelector('[aria-live]').textContent = frames[index].label;
-        buttons.forEach(other => other.setAttribute('aria-pressed', String(other === button)));
-    }));
+        card.querySelector('[aria-live]').textContent = stage && !stage.hidden ? t('swingHint') : frames[index].label;
+        buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
+    }
+    if (stage) showFrame(initial);
+    buttons.forEach((button, index) => button.addEventListener('click', () => showFrame(index)));
     card.querySelector('.expand-shot')?.addEventListener('click', () => openScreens(frames, active));
     return card;
 }

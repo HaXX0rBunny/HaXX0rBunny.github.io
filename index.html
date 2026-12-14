@@ -15,7 +15,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-2">
+    <link rel="stylesheet" href="brand.css?v=20261214-3">
     <script defer src="analytics.js"></script>
 </head>
 <body class="portfolio">
@@ -50,14 +50,14 @@
                     <p class="discipline" data-i18n="index.ctaText">Gameplay and rendering programmer</p>
                     <h1 aria-label="Cho Sanghyeon"><span id="typingText" aria-hidden="true">Cho
 Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
-                    <p class="intro" data-i18n="index.heroDescription">I started with mods for games I loved. Today I build character movement in C++ and Unreal Engine. I led a team of three to release our animation plug-in on Fab.</p>
+                    <p class="intro" data-i18n="index.heroDescription">I started by making mods for games I loved. Now I program character movement in C++ and Unreal Engine. I led the three-person team behind Dynamic OverAnimation, our plug-in on Fab.</p>
                     <div class="reel-links">
                         <a class="primary" href="#projects" data-i18n="index.viewProjects">Explore projects</a>
                         <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                     <div class="reel-controls" id="heroVideoControls" role="group" aria-label="Background video" hidden>
-                        <a href="#project-1" aria-label="Edge Drive">Edge Drive</a>
+                        <a href="#project-1">Edge Drive<span data-i18n="index.reelRole">Movement and time control</span></a>
                         <button id="heroVideoPlay" type="button" aria-controls="heroBackgroundVideo" aria-label="Play background video" title="Play background video" aria-pressed="false">
                             <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z"/></svg>
                         </button>
@@ -106,14 +106,14 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
                         <a href="overanimation.html#phase-analyzer" data-i18n="index.skillCoreLink">Motion Phase Analyzer</a>
                     </details>
                     <details>
-                        <summary data-i18n="index.renderSkills">Why 149 of 256 views came out wrong</summary>
-                        <p data-i18n="index.renderExperience">Of 256 views baked into the atlas, 149 were distorted or nearly empty. I checked coverage per tile, then corrected the bounds, camera axes and matrix conventions.</p>
-                        <a href="gametechlab.html#week05/implementation" data-i18n="index.skillRenderLink">Atlas generation</a>
+                        <summary data-i18n="index.renderSkills">Why 149 atlas tiles were nearly empty</summary>
+                        <p data-i18n="index.renderExperience">In 149 of the 256 tiles, non-black pixels covered less than 5% of the image. I corrected the mesh bounds, camera axes and matrix upload. After the fix, no tile fell below that threshold.</p>
+                        <a href="gametechlab.html#week05/troubleshooting" data-i18n="index.skillRenderLink">Atlas before and after</a>
                     </details>
                     <details>
                         <summary data-i18n="index.toolSkills">Clearing held input as a cutscene starts</summary>
                         <p data-i18n="index.toolExperience">During a cinematic, a held input could carry over from gameplay. I cleared pending input on the transition and gave control back when the sequence ended.</p>
-                        <a href="recycle.html#code" data-i18n="index.skillToolsLink">Recycle source code</a>
+                        <a href="recycle.html#menus" data-i18n="index.skillToolsLink">Input during cinematics</a>
                     </details>
                     <details>
                         <summary data-i18n="index.aiSkills">A build path tied to my PC</summary>
@@ -230,10 +230,10 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" data-i18n-attr-aria-label="index.contactBackToTop" aria-label="Back to top">↑</button>
 
-    <script src="locale.js?v=20261214-1"></script>
-    <script src="project-content.ko.js?v=20261214-1"></script>
+    <script src="locale.js?v=20261214-3"></script>
+    <script src="project-content.ko.js?v=20261214-3"></script>
     <script src="detail-shell.js?v=20261214-1"></script>
-    <script src="app.js?v=20261214-2"></script>
+    <script src="app.js?v=20261214-3"></script>
     <script type="module" src="Assets/moments/moments.js"></script>
 </body>
 </html>
