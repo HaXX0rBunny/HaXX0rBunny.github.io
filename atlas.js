@@ -4,16 +4,21 @@ customElements.define('atlas-inspector', class extends HTMLElement {
         if (this.childElementCount) return;
         this.innerHTML = `
             <div class="atlas-views" aria-live="polite" aria-atomic="true">
-                <div><div class="atlas-map"><img alt="" width="256" height="256"></div>
-                    <span data-i18n="index.atlasMap"></span></div>
-                ${['Before','After'].map(key => `<div><canvas width="128" height="128" aria-hidden="true"></canvas>
-                    <span data-i18n="index.atlas${key}"></span> <b></b></div>`).join('')}
+                ${['Before','After'].map(key => `<figure>
+                    <strong data-i18n="index.atlas${key}"></strong>
+                    <canvas width="128" height="128" aria-hidden="true"></canvas>
+                    <figcaption><span data-i18n="index.atlasOccupancy"></span> <b></b></figcaption>
+                </figure>`).join('')}
+                <p data-i18n="index.atlasCompare"></p>
             </div>
             <label><span data-i18n="index.atlasTile"></span>
                 <input type="range" min="1" max="256" value="54" disabled>
                 <span class="atlas-count">54 / 256</span>
             </label>
-            <p data-i18n="index.atlasRatio"></p>`;
+            <details>
+                <summary data-i18n="index.atlasMap"></summary>
+                <div class="atlas-map"><img alt="" width="320" height="320"></div>
+            </details>`;
         window.PortfolioI18n.applyStaticI18n(this);
         this.observer = new IntersectionObserver(([entry]) => {
             if (!entry.isIntersecting || !this.isConnected) return;
@@ -35,6 +40,7 @@ customElements.define('atlas-inspector', class extends HTMLElement {
         const links = document.querySelectorAll('#skills a[href*="week05/troubleshooting"]');
         const images = [new Image(), map.querySelector('img')];
         const labels = this.querySelectorAll('b');
+        const explanation = this.querySelector('.atlas-views p');
         const contexts = Array.from(this.querySelectorAll('canvas'), c => c.getContext('2d', { willReadFrequently: true }));
         const draw = () => {
             const n = range.valueAsNumber - 1;
@@ -50,7 +56,13 @@ customElements.define('atlas-inspector', class extends HTMLElement {
                 for (let i = 0; i < pixels.length; i += 4) {
                     if (pixels[i] || pixels[i + 1] || pixels[i + 2]) visible++;
                 }
-                labels[index].textContent = (100 * visible / (128 * 128)).toFixed(2) + '%';
+                const coverage = 100 * visible / (128 * 128);
+                labels[index].textContent = coverage.toFixed(2) + '%';
+                if (index === 0) {
+                    const key = !visible ? 'atlasEmpty' : coverage < 5 ? 'atlasSliver' : 'atlasCompare';
+                    explanation.dataset.i18n = 'index.' + key;
+                    explanation.textContent = window.PortfolioI18n.t(explanation.dataset.i18n);
+                }
             });
         };
         try {
@@ -65,11 +77,18 @@ customElements.define('atlas-inspector', class extends HTMLElement {
         }
         range.disabled = false;
         range.addEventListener('input', draw);
+        range.addEventListener('change', () => {
+            if (links.length) return;
+            const url = new URL(location.href);
+            url.searchParams.set('tile', range.value);
+            history.replaceState(history.state, '', url);
+        });
         map.addEventListener('click', event => {
             const rect = map.getBoundingClientRect();
             const cell = fraction => Math.min(15, Math.floor(fraction * 16));
             range.value = 1 + cell((event.clientX - rect.left) / rect.width) + 16 * cell((event.clientY - rect.top) / rect.height);
             draw();
+            range.dispatchEvent(new Event('change'));
         });
     }
 });

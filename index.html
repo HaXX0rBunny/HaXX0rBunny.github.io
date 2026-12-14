@@ -15,7 +15,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-6">
+    <link rel="stylesheet" href="brand.css?v=20261214-7">
     <script defer src="analytics.js"></script>
 </head>
 <body class="portfolio">
@@ -44,6 +44,7 @@
     <!-- Main Content -->
     <main id="main">
         <section class="reel" id="hero" data-enter>
+            <video aria-hidden="true" id="heroBackgroundVideo" muted loop playsinline preload="none" poster="Assets/images/edgedrive-gameplay.jpg" data-src="Assets/videos/edge-drive-720.mp4" data-mobile-src="Assets/videos/edge-drive-432.mp4"></video>
             <div class="wrap">
                 <div class="hero-text">
                     <p class="discipline" data-i18n="index.ctaText">Gameplay and rendering programmer</p>
@@ -56,18 +57,15 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
                         <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
                     </div>
                 </div>
-                <div class="reel-film">
-                    <video aria-hidden="true" id="heroBackgroundVideo" muted loop playsinline preload="none" poster="Assets/images/edgedrive-gameplay.jpg" data-src="Assets/videos/edge-drive-720.mp4" data-mobile-src="Assets/videos/edge-drive-432.mp4"></video>
-                    <div class="reel-controls" id="heroVideoControls" role="group" aria-label="Background video" hidden>
-                        <a href="#project-1">Edge Drive<span data-i18n="index.reelRole">Movement and time control</span></a>
-                        <input id="reelSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Video position in seconds" data-i18n-attr-aria-label="index.reelSeek" disabled>
-                        <button id="heroVideoPlay" type="button" aria-controls="heroBackgroundVideo" aria-label="Play background video" title="Play background video" aria-pressed="false">
-                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z"/></svg>
-                        </button>
-                        <button id="heroVideoStop" type="button" aria-controls="heroBackgroundVideo" aria-label="Stop background video" title="Stop background video" aria-pressed="true">
-                            <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4Z"/></svg>
-                        </button>
-                    </div>
+                <div class="reel-controls" id="heroVideoControls" role="group" aria-label="Background video" hidden>
+                    <a href="#project-1">Edge Drive<span data-i18n="index.reelRole">Movement and time control</span></a>
+                    <input id="reelSeek" type="range" min="0" max="1" step="0.1" value="0" aria-label="Video position in seconds" data-i18n-attr-aria-label="index.reelSeek" disabled>
+                    <button id="heroVideoPlay" type="button" aria-controls="heroBackgroundVideo" aria-label="Play background video" title="Play background video" aria-pressed="false">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.5 16 10 6 16.5Z"/></svg>
+                    </button>
+                    <button id="heroVideoStop" type="button" aria-controls="heroBackgroundVideo" aria-label="Stop background video" title="Stop background video" aria-pressed="true">
+                        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12v12H4Z"/></svg>
+                    </button>
                 </div>
             </div>
         </section>
@@ -100,7 +98,7 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
             <div class="bio">
                 <div id="atlas">
                     <h2 data-i18n="index.skillsExpertise">Programming notes</h2>
-                    <p class="motivation" data-i18n="index.motivation">I captured an apple from 256 angles. In 149 views, the camera caught only a sliver of it. Select a tile to compare the two captures.</p>
+                    <p class="motivation" data-i18n="index.motivation">To draw 50,000 apples, I captured one model from 256 angles and used those images in place of the mesh. The camera clipped the apple in many of the shots.</p>
                     <atlas-inspector></atlas-inspector>
                     <a class="atlas-source" href="gametechlab.html?tile=54#week05/troubleshooting" data-i18n="index.atlasSource">Camera fix in C++</a>
                 </div>
@@ -235,8 +233,8 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" data-i18n-attr-aria-label="index.contactBackToTop" aria-label="Back to top">↑</button>
 
-    <script src="locale.js?v=20261214-6"></script>
-    <script src="atlas.js?v=20261214-6"></script>
+    <script src="locale.js?v=20261214-7"></script>
+    <script src="atlas.js?v=20261214-7"></script>
     <script src="project-content.ko.js?v=20261214-4"></script>
     <script src="detail-shell.js?v=20261214-5"></script>
     <script src="app.js?v=20261214-6"></script>
