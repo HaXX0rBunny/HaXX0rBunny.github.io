@@ -162,6 +162,15 @@ window.addEventListener('hashchange', openLinkedCase);
 const sectionLinks = [...document.querySelectorAll('main > nav a[href^="#"]')];
 if (sectionLinks.length) {
     const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));
+    const rail = sectionLinks[0].parentElement;
+    function centerLink(link) {
+        if (rail.scrollWidth > rail.clientWidth) {
+            rail.scrollLeft += link.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - link.offsetWidth) / 2;
+        }
+    }
+    rail.addEventListener('focusin', event => {
+        if (event.target.matches('a:focus-visible')) centerLink(event.target);
+    });
     let previous = -1;
     function trackSection() {
         const bottom = window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
@@ -172,10 +181,7 @@ if (sectionLinks.length) {
         const link = sectionLinks[current];
         if (!link) return;
         link.setAttribute('aria-current', 'location');
-        const rail = link.parentElement;
-        if (rail.scrollWidth > rail.clientWidth) {
-            rail.scrollLeft += link.getBoundingClientRect().left - rail.getBoundingClientRect().left - (rail.clientWidth - link.offsetWidth) / 2;
-        }
+        centerLink(rail.querySelector('a:focus-visible') || link);
     }
     window.addEventListener('scroll', trackSection, {passive:true});
     window.addEventListener('load', trackSection);

@@ -864,7 +864,12 @@ function createProjectCard(id, project) {
         '<a href="recycle.html#code">' + t('codeSamples') + '</a>'
     );
     if (project.downloadLink) links.push(`<a href="${project.downloadLink}" target="_blank" rel="noopener noreferrer">${project.downloadLabel || getPortfolioText('global.downloadDemo')}</a>`);
+    const title = `<div class="work-title">
+            <p class="work-context">${project.byline}</p>
+            <h3><a href="${href}">${project.title}</a></h3>
+        </div>`;
     card.innerHTML = `
+        ${frames.length ? title : ''}
         <div class="work-visual">
             <a href="${href}" class="work-image" tabindex="-1" aria-label="${project.title}">
                 <img src="${frames[initial]?.preview || preview({1:'edge', 2:'mega', 3:'huntress'}[id])}" alt="${frames[initial]?.alt || project.coverAlt || project.title}" loading="lazy" width="1280" height="720">
@@ -883,8 +888,7 @@ function createProjectCard(id, project) {
             <p class="work-caption" aria-live="polite">${frames[initial].label}</p>` : ''}
         </div>
         <div class="work-copy"${href.startsWith('#project-') ? ` id="${href.slice(1)}"` : ''}>
-            <p class="work-context">${project.byline}</p>
-            <h3><a href="${href}">${project.title}</a></h3>
+            ${frames.length ? '' : title}
             <p class="work-summary">${project.cardSummary || project.description}</p>
             ${id === '4' ? `<figure class="timing">
                 <figcaption>${t('timeScope')}</figcaption>
@@ -1255,24 +1259,16 @@ function populateTimelineTab(project) {
 }
 
 function initializeScrollEffects() {
-    // Back to top button
-    if (backToTop) {
-        backToTop.addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+    if (!backToTop) return;
+    const footerLink = document.querySelector('.site-footer-content a[href="#hero"]');
+    function updateBackToTop() {
+        const footerVisible = footerLink && footerLink.getBoundingClientRect().top < innerHeight;
+        backToTop.classList.toggle('visible', scrollY > 300 && !footerVisible);
     }
-
-    window.addEventListener('scroll', () => {
-        // Show/hide back to top button
-        if (backToTop) {
-            if (window.scrollY > 300) {
-                backToTop.classList.add('visible');
-            } else {
-                backToTop.classList.remove('visible');
-            }
-        }
-
-    });
+    backToTop.addEventListener('click', () => window.scrollTo({ top: 0 }));
+    window.addEventListener('scroll', updateBackToTop, { passive: true });
+    window.addEventListener('resize', updateBackToTop);
+    updateBackToTop();
 }
 
 // Utility functions
