@@ -152,6 +152,13 @@ if (poses) {
     update();
 }
 
+function openLinkedCase() {
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.matches('details.reading-case')) target.open = true;
+}
+openLinkedCase();
+window.addEventListener('hashchange', openLinkedCase);
+
 const sectionLinks = [...document.querySelectorAll('main > nav a[href^="#"]')];
 if (sectionLinks.length) {
     const sections = sectionLinks.map(link => document.getElementById(link.hash.slice(1)));

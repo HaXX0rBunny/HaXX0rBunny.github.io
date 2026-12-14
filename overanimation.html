@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261214-5">
+    <link rel="stylesheet" href="brand.css?v=20261214-6">
     <script defer src="analytics.js"></script>
 </head>
 <body class="overanim-page">
@@ -400,15 +400,15 @@ return SampleAgeSeconds &gt;
                     </div>
                     </details>
 
-                    <details class="reading-case">
+                    <details class="reading-case" id="region-switch">
                         <summary><h3 data-oa-key="logic.case2Title">Stop repeated Region owner switching</h3></summary>
                         <div class="overanim-case">
                         <div class="overanim-case-copy">
                             <dl>
                                 <div><dt data-oa-key="logic.problem">Problem</dt><dd data-oa-key="logic.case2Problem">Regions with similar scores could exchange ownership on adjacent frames.</dd></div>
                                 <div><dt data-oa-key="logic.cause">Cause</dt><dd data-oa-key="logic.case2Cause">Selecting only the current maximum provided no hysteresis.</dd></div>
-                                <div><dt data-oa-key="logic.change">Change</dt><dd data-oa-key="logic.case2Change">Kept the active Region unless a challenger exceeded both the relative and absolute switching margin; the following phase signal then confirms the candidate.</dd></div>
-                                <div><dt data-oa-key="logic.result">Result</dt><dd data-oa-key="logic.case2Result">Small score changes preserve the active owner while decisive counter-motion can still take priority.</dd></div>
+                                <div><dt data-oa-key="logic.change">Change</dt><dd data-oa-key="logic.case2Change">Unless counter-motion takes priority, I require a lead of at least 15% of the active score or 0.02, whichever is larger.</dd></div>
+                                <div><dt data-oa-key="logic.result">Result</dt><dd data-oa-key="logic.case2Result">With an active score of 0.40, the threshold is 0.46. A candidate at 0.45 keeps the effect on the original limb. At 0.47 it clears this check.</dd></div>
                             </dl>
                         </div>
                         <div class="overanim-code-card">
@@ -680,10 +680,10 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
         </div>
     </footer>
 
-    <script src="locale.js?v=20261214-5"></script>
-    <script src="overanimation.ko.js?v=20261214-4"></script>
+    <script src="locale.js?v=20261214-6"></script>
+    <script src="overanimation.ko.js?v=20261214-6"></script>
     <script src="overanimation-localize.js"></script>
-    <script src="detail-shell.js?v=20261214-5"></script>
+    <script src="detail-shell.js?v=20261214-6"></script>
     <script src="code-view.js?v=20261017-theme16"></script>
 </body>
 </html>

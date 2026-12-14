@@ -730,11 +730,11 @@ return ComponentToWorld;`
             },
             {
                 id: 'impostor-bake-framing',
-                title: 'Bake camera transform clipped directional atlas captures',
-                symptom: 'In the albedo atlas committed at ec931251, 149 of the 256 cells contained less than 5% non-black pixels and showed narrow apple fragments instead of a complete object view.',
-                cause: 'The WIP bake path framed the mesh with mesh-provided bounds, a custom FMatrix::MakeLookAt transform, and an orthographic projection that did not produce stable full-object coverage across the octahedral directions.',
-                fix: 'In b3f0a6c, recomputed min/max bounds from mesh vertices, used the largest half-extent with 20% padding, derived a pole-safe up basis, and built the left-handed view and orthographic projection with DirectXMath.',
-                result: 'No tile fell below the 5% threshold after the fix. I used this atlas for the runtime impostor.',
+                title: 'Why the camera clipped the apple',
+                symptom: 'Only a sliver of the apple appeared in 149 of 256 views.',
+                cause: 'The original mesh bounds and camera axes did not keep the whole apple in frame at every angle.',
+                fix: 'I recalculated the bounds from the vertices, padded the largest half-extent by 20% and chose a safe up axis for views near the poles.',
+                result: 'I flagged tiles with less than 5% non-black pixels. After the fix, none fell below that threshold.',
                 code: {
                     file: 'PerformanceEngine/Source/Renderer/ImpostorBaker.cpp',
                     context: 'CalculateCameraTransform() and vertex-derived bake bounds',
@@ -3399,6 +3399,7 @@ function renderDetailPanel() {
                                         ${commit}
                                     </header>
                                     <div class="lab-trouble-grid">
+                                        ${item.id === 'impostor-bake-framing' ? '<atlas-inspector></atlas-inspector>' : ''}
                                         <section class="lab-trouble-field lab-trouble-field--symptom">
                                             <span>${getLabText('symptom', 'Symptom')}</span>
                                             <p>${item.symptom}</p>
@@ -3530,7 +3531,10 @@ function initializeLabExplorer() {
         updateWeek(Number(match[1]) - 1, false);
         setDetailTab(match[2]?.toLowerCase() || 'role');
         setView('weeks');
-        if (scroll) document.querySelector('.lab-week-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        if (!scroll) return;
+        const tile = new URLSearchParams(location.search).has('tile') && document.querySelector('atlas-inspector');
+        if (tile) tile.closest('.lab-trouble-card').scrollIntoView({ behavior: 'instant' });
+        else document.querySelector('.lab-week-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
     applyWeekLink();
     window.addEventListener('hashchange', () => applyWeekLink(true));
