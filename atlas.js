@@ -1,4 +1,4 @@
-// One-based cell in the original bake, shown face-on in both panels on reset.
+// Tile numbers are one-based and shared by both bakes.
 const referenceTile = 184;
 
 customElements.define('atlas-inspector', class extends HTMLElement {
@@ -57,27 +57,25 @@ customElements.define('atlas-inspector', class extends HTMLElement {
             return;
         }
         const panels = this.querySelectorAll('figure');
-        const paint = (index, n) => {
-            const x = (n - 1) % 16;
-            const y = Math.floor((n - 1) / 16);
-            maps[index].style.setProperty('--col', x);
-            maps[index].style.setProperty('--row', y);
-            const ctx = panels[index].querySelector('canvas').getContext('2d', { willReadFrequently: true });
-            ctx.drawImage(images[index], x * 128, y * 128, 128, 128, 0, 0, 128, 128);
-            const pixels = ctx.getImageData(0, 0, 128, 128).data;
-            let visible = 0;
-            for (let i = 0; i < pixels.length; i += 4) {
-                if (pixels[i] || pixels[i + 1] || pixels[i + 2]) visible++;
-            }
-            panels[index].querySelector('small').textContent = '#' + n;
-            panels[index].querySelector('b').textContent = (100 * visible / (128 * 128)).toFixed(2) + '%';
-        };
         const preview = n => {
             slider.value = n;
             output.value = n + ' / 256';
-            paint(1, n);
+            const x = (n - 1) % 16;
+            const y = Math.floor((n - 1) / 16);
+            this.style.setProperty('--col', x);
+            this.style.setProperty('--row', y);
+            panels.forEach((panel, index) => {
+                const ctx = panel.querySelector('canvas').getContext('2d', { willReadFrequently: true });
+                ctx.drawImage(images[index], x * 128, y * 128, 128, 128, 0, 0, 128, 128);
+                const pixels = ctx.getImageData(0, 0, 128, 128).data;
+                let visible = 0;
+                for (let i = 0; i < pixels.length; i += 4) {
+                    if (pixels[i] || pixels[i + 1] || pixels[i + 2]) visible++;
+                }
+                panel.querySelector('small').textContent = '#' + n;
+                panel.querySelector('b').textContent = (100 * visible / (128 * 128)).toFixed(2) + '%';
+            });
         };
-        paint(0, referenceTile);
         preview(initial);
         const save = () => {
             const url = new URL(location.href);
@@ -91,11 +89,11 @@ customElements.define('atlas-inspector', class extends HTMLElement {
             preview(referenceTile);
             save();
         });
-        maps[1].addEventListener('click', event => {
-            const rect = maps[1].getBoundingClientRect();
+        maps.forEach(map => map.addEventListener('click', event => {
+            const rect = map.getBoundingClientRect();
             const cell = fraction => Math.max(0, Math.min(15, Math.floor(fraction * 16)));
             preview(1 + cell((event.clientX - rect.left) / rect.width) + 16 * cell((event.clientY - rect.top) / rect.height));
             save();
-        });
+        }));
     }
 });
