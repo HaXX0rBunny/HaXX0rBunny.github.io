@@ -258,8 +258,8 @@ const PORTFOLIO_I18N = {
             skillCoreLink: "Region selection in C++",
             skillToolsLink: "Cutscene input",
 
-            pageTitle: "Cho Sanghyeon | Gameplay and Rendering Programmer",
-            pageDescription: "Cho Sanghyeon’s game programming portfolio. Animation tools for Unreal Engine, DirectX 11 rendering and gameplay in C++.",
+            pageTitle: "Jo sanghyeon | Gameplay and Rendering Programmer",
+            pageDescription: "Jo sanghyeon’s game programming portfolio. Animation tools for Unreal Engine, DirectX 11 rendering and gameplay in C++.",
             navHome: 'Home',
             navProjects: 'Projects',
             navContact: "Education and contact",
@@ -304,7 +304,7 @@ const PORTFOLIO_I18N = {
             standaloneSummary: "I converted the game scenes for the Windows build, fixed asset paths and initialized the viewport and back buffer. The game starts at the menu and loads the story scene outside the editor.",
             buildLink: "View runtime captures and implementation ↗",
 
-            pageTitle: "C++ rendering and engine development | Cho Sanghyeon",
+            pageTitle: "C++ rendering and engine development | Jo sanghyeon",
             pageDescription: "Over 14 weeks at KRAFTON Jungle, I worked on a C++ engine, from rendering 50,000 objects in DirectX 11 to packaging a Windows game.",
             heroKicker: 'KRAFTON Jungle, Game Tech Lab 3rd',
             heroTitle: "C++ rendering and engine development",

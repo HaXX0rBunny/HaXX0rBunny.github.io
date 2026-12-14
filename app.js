@@ -711,15 +711,24 @@ function updateActiveNavLink() {
 function initializeTypingEffect() {
     const name = document.getElementById('typingText');
     const cursor = document.getElementById('typingCursor');
-    if (!name || !cursor || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    const text = name.textContent;
-    name.textContent = '';
+    if (!name || !cursor) return;
+    const text = name.parentElement.getAttribute('aria-label').replace(' ', '\n');
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        name.textContent = text;
+        return;
+    }
+    const lineBreak = text.indexOf('\n');
     cursor.hidden = false;
     let index = 0;
     const type = () => {
+        if (index === lineBreak) index++;
         name.textContent = text.slice(0, ++index);
-        if (index < text.length) setTimeout(type, 63);
-        else setTimeout(() => { cursor.hidden = true; }, 1800);
+        if (index === text.length) {
+            setTimeout(() => { cursor.hidden = true; }, 1200);
+            return;
+        }
+        const delay = index === lineBreak ? 560 : index < lineBreak ? 145 : 88;
+        setTimeout(type, delay);
     };
     type();
 }
