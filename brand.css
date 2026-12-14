@@ -151,8 +151,8 @@ html:has(> .portfolio) { --nav-height: 68px; scroll-padding-top: var(--nav-heigh
 .reel video { z-index: -3; object-fit: cover; object-position: 38% center; }
 .reel::before {
     content: ""; z-index: -2;
-    background: linear-gradient(90deg, #051534f2, #081e48d9 34%, #0a23502e 67%, transparent),
-                linear-gradient(0deg,#061538f5,transparent 30%),
+    background: linear-gradient(0deg,#061538,transparent 22%),
+                linear-gradient(90deg, #051534f2, #081e48d9 34%, #0a23502e 67%, transparent),
                 radial-gradient(circle at 42% 35%, transparent 48vw, #398fff30 53vw, #abe3ff54 53.3vw, #467ac52b 54vw, #3b579241);
 }
 .reel::after {
@@ -204,7 +204,7 @@ html:has(> .portfolio) { --nav-height: 68px; scroll-padding-top: var(--nav-heigh
 #reelSeek:disabled { opacity: .55; cursor: default; }
 .reel-controls svg { width: 17px; height: 17px; fill: currentColor; }
 .work, .archive { display: grid; align-content: center; padding-block: clamp(56px,8svh,96px); }
-.work { overflow-x: clip; }
+.work { overflow-x: clip; isolation: isolate; }
 .archive { border-top: 1px solid var(--color-card-border); }
 .portfolio .wrap {
     --work-size: clamp(27px,2.75vw,40px);
@@ -215,22 +215,29 @@ html:has(> .portfolio) { --nav-height: 68px; scroll-padding-top: var(--nav-heigh
 }
 .wrap h2 { font: 700 clamp(32px,3.3vw,48px)/1.14 var(--display); letter-spacing: -.055em; margin: 0; }
 .study li { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px 24px; }
-[data-color-scheme="dark"] .work-heading { --sky-edge: #071d5447; }
 .work-heading {
     --color-primary: #fff;
-    --sky: radial-gradient(ellipse var(--shade, 26% 75%) at 50% 58%, #071d54a6 var(--core,50%), var(--sky-edge,transparent)),
-           url("Assets/images/sky.webp") center / cover no-repeat;
-    position: relative; isolation: isolate; color: #fff; text-align: center;
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    min-height: clamp(204px,17.5vw,310px); gap: 12px; padding-block: 26px 16px;
+    position: relative; display: flex; align-items: center; justify-content: center; flex-direction: column;
+    color: white; text-align: center; gap: 10px;
+    padding: clamp(70px,6.6vw,112px) 0 clamp(24px,2.6vw,50px);
 }
-.work-heading::before {
-    content: ""; position: absolute; inset: 0 calc((100% - 100vw) / 2); z-index: -1;
-    background: var(--sky) var(--midnight);
+.work-heading::before, .work-heading::after {
+    content: ""; position: absolute; inset: 0 calc((100% - 100vw) / 2) clamp(-228px,-15vw,-140px);
+    pointer-events: none; z-index: -1;
 }
+.work-heading::before { background: linear-gradient(#061538, #1b4f99 42%, var(--midnight) 88%); }
+.work-heading::after {
+    background: radial-gradient(ellipse 50% 43% at 10% 93%, var(--midnight) 18%, transparent),
+                radial-gradient(ellipse 29% 56% at 50% 36%, #061b54ac 42%, transparent),
+                url("Assets/images/sky.webp") center 44% / cover no-repeat;
+    mask-image: radial-gradient(ellipse 54% 44% at 82% 39%, black 6%,transparent 88%),
+                radial-gradient(ellipse 49% 45% at 21% 44%, black 3%,transparent 96%),
+                radial-gradient(ellipse 46% 51% at 50% 50%, black 34%,transparent 98%);
+}
+[data-color-scheme="dark"] .work-heading::after { opacity: .76; }
 .work-heading h2 { color: inherit; text-shadow: 0 2px 12px #051b4ca6; }
 .work-heading h2::before {
-    content: ""; display: block; width: 13px; height: 13px; margin: 0 auto 22px; transform: rotate(45deg);
+    content: ""; display: block; width: 13px; height: 13px; margin: 0 auto 20px; transform: rotate(45deg);
     border: 1px solid currentColor; box-shadow: -11px 11px 0 -3px #a3ddff, 11px -11px 0 -3px #a3ddff;
 }
 .work-heading nav { justify-content: center; gap: 0 clamp(18px,2.2vw,36px); text-shadow: 0 1px 5px #041739; }
@@ -241,13 +248,13 @@ html:has(> .portfolio) { --nav-height: 68px; scroll-padding-top: var(--nav-heigh
     align-items: center; min-width: 0; scroll-margin-top: 24px;
 }
 #work-overanimation {
-    isolation: isolate; background-color: var(--color-surface); padding-block: clamp(36px,4vw,60px);
+    padding-block: clamp(36px,4vw,60px);
     --color-surface: var(--midnight); --color-text: #f6f9ff; --color-text-secondary: #d4e6ff; --color-primary: #9adfff;
     --color-card-border: #36506e; color: var(--color-text);
 }
 #work-overanimation::before {
-    content: ""; position: absolute; inset: 0 calc((100% - 100vw) / 2); z-index: -1;
-    background: radial-gradient(ellipse 60% 150% at 85% -34%, #2358a0 0%,transparent 74%), var(--color-surface);
+    content: ""; position: absolute; inset: 0 calc((100% - 100vw) / 2); z-index: -2;
+    background: var(--midnight);
 }
 @media(min-width:901px) {
     #projectsGrid .work-entry { grid-template-columns: 38% 57%; gap: 5%; }
@@ -358,7 +365,8 @@ html:has(.image-reader[open]) { overflow: hidden; }
 .reading-case[id] { scroll-margin-top: 72px; }
 .lab-trouble-card:has(atlas-inspector) { scroll-margin-top: 12px; }
 .atlas-link { color: var(--color-primary); text-underline-offset: 4px; white-space: nowrap; font-weight: 600; font-size: .94em; }
-atlas-inspector { display: block; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--color-text); }
+#atlas { scroll-margin-top: 32px; }
+atlas-inspector { display: block; container-type: inline-size; font-size: 14px; font-variant-numeric: tabular-nums; color: var(--color-text); }
 .lab-trouble-grid atlas-inspector { width: min(560px, 90%); margin: 24px auto; align-self: center; }
 .lab-trouble-grid:has(atlas-inspector) .lab-trouble-field { border-left: 0; padding-block: 14px; }
 @media (min-width: 960px) {
@@ -371,10 +379,21 @@ atlas-inspector { display: block; font-size: 14px; font-variant-numeric: tabular
 .atlas-views { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 2px; }
 .atlas-views figure { margin: 0; background: var(--slide-row); text-align: center; }
 .atlas-views strong { display: block; line-height: 2.6; font-size: 15px; }
-.atlas-views canvas { display: block; width: 100%; height: clamp(132px,15vw,202px); object-fit: contain; background: black; }
+.atlas-frame {
+    position: relative; width: min(100%,clamp(132px,15vw,202px)); height: auto; aspect-ratio: 1;
+    margin: auto; background: black;
+}
+.atlas-frame canvas { display: block; width: 100%; height: auto; }
+.atlas-frame::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    --tick: linear-gradient(#cfeaffbd 0 0);
+    background: var(--tick) top / 1px 6px, var(--tick) bottom / 1px 6px,
+                var(--tick) left / 6px 1px, var(--tick) right / 6px 1px;
+    background-repeat: no-repeat;
+}
 .atlas-views figcaption { padding: 10px 3px; color: var(--color-text-secondary); line-height: 1.4; }
 .atlas-views b { display: block; font: 650 22px/1.4 var(--display); color: var(--color-primary); }
-.atlas-views p { grid-column: 1 / -1; margin: 0; font-size: 15px; line-height: 1.65; text-wrap: pretty; }
+atlas-inspector > p { margin: 14px 0; font-size: 15px; line-height: 1.65; text-wrap: pretty; }
 atlas-inspector summary { cursor: pointer; color: var(--color-primary); font-weight: 600; padding-block: 12px; }
 .atlas-map { width: min(100%,360px); margin: 6px auto 20px; position: relative; cursor: crosshair; }
 .atlas-map img { width: 100%; height: auto; display: block; }
@@ -382,9 +401,19 @@ atlas-inspector summary { cursor: pointer; color: var(--color-primary); font-wei
     content: ""; position: absolute; width: 6.25%; height: 6.25%; outline: 2px solid white; box-shadow: 0 0 0 4px #226bce;
     left: calc(var(--col) * 6.25%); top: calc(var(--row) * 6.25%); pointer-events: none;
 }
-atlas-inspector label { display: flex; align-items: center; gap: 14px; font-weight: 600; margin: 6px 0 0; }
-atlas-inspector input { flex: 1; min-width: 0; width: 0; height: 42px; margin: 0; accent-color: var(--color-primary); cursor: pointer; }
-.atlas-count { min-width: 5.2em; text-align: right; }
+.atlas-position, .atlas-position label { display: flex; align-items: center; gap: 6px; }
+.atlas-position { flex-wrap: wrap; gap: 6px 16px; font-weight: 600; }
+.atlas-position select, .atlas-position button {
+    min-height: 44px; padding-inline: 9px; background: var(--color-surface); font: inherit;
+    border: 1px solid var(--color-border); color: var(--color-text); cursor: pointer;
+}
+.atlas-position button { color: var(--color-primary); margin-left: auto; }
+.atlas-position :is(select,button):is(:hover,:focus-visible) { outline: 2px solid var(--color-primary); }
+@container (max-width: 310px) {
+    .atlas-position { align-items: end; gap: 8px; }
+    .atlas-position label { flex: 1; align-items: stretch; flex-direction: column; }
+    .atlas-position select, .atlas-position button { padding-inline: 6px; }
+}
 .education { padding-right: 10%; }
 .notes { border-top: 1px solid var(--color-card-border); }
 .notes details, .reading-case { border-bottom: 1px solid var(--color-card-border); }
@@ -754,20 +783,23 @@ main > nav:is(.rc-nav,.huntress-section-nav,.overanim-section-nav) a[aria-curren
     .reel h1 { font-size: min(15.7vw,82px); }
     .reel video { object-position: center; }
     .reel::before {
-        background: linear-gradient(180deg,#041535de 0%,#061c42bd 57%,#0a245431 76%,#071532ef 100%),
+        background: linear-gradient(180deg,#041535de 0%,#061c42bd 57%,#0a245431 76%,#061538 100%),
                     linear-gradient(90deg,#091d42ac,transparent);
     }
     .reel::after { top: 75%; right: -29%; width: 65%; }
-    .work-heading { --shade: 3.95em 48%; --core: 69%; padding: 0; gap: 0; min-height: 0; }
-    .work-heading::before { background: var(--midnight); }
-    .work-heading h2 {
-        display: grid; justify-items: center; align-content: center; width: 100vw; min-height: clamp(164px,32vw,206px);
-        font-size: clamp(25px,6.8vw,36px); padding: 22px 0;
-        background: var(--sky); background-position: center, min(0px, 50% + 12px) center;
+    .work-heading { padding: 48px 0 0; gap: 20px; }
+    .work-heading::before { bottom: -108px; background: linear-gradient(#061538, #123975 35%, var(--midnight) 92%); }
+    .work-heading::after {
+        bottom: -24px;
+        background: linear-gradient(transparent 51%, #071e50ba 74%, var(--midnight)),
+                    radial-gradient(ellipse 38% 64% at 50% 51%, #071d54a6 47%, transparent),
+                    url("Assets/images/sky.webp") center / cover no-repeat;
+        mask-image: radial-gradient(ellipse 72% 52% at 83% 41%,black 4%,transparent 78%),
+                    radial-gradient(ellipse 63% 54% at 21% 49%,black 8%,transparent 89%);
     }
-    .work-heading:lang(en) { --shade: 5.25em 48%; }
+    .work-heading h2 { font-size: clamp(26px,6vw,36px); }
     .work-heading h2:lang(en) { font-size: clamp(24px,5.1vw,36px); }
-    .work-heading nav { padding: 6px 0; width: 100%; border-bottom: 1px solid #36506e; }
+    .work-heading nav { width: 100%; }
     :is(.overanim-hero,.huntress-hero) h1 { font-family: var(--roman); font-weight: 400; letter-spacing: -.035em; }
     .reel-controls { bottom: 24px; }
     .reel-controls a { font-size: 14px; margin-right: 3px; }
