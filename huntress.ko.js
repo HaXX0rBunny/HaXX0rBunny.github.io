@@ -1152,24 +1152,6 @@ window.HUNTRESS_KO_TRANSLATIONS = [
         ]
     },
     {
-        "selector": ".site-footer-content > span",
-        "values": [
-            "Huntress, C++ UI 시스템 및 게임플레이 통합"
-        ]
-    },
-    {
-        "selector": ".site-footer-content > a",
-        "values": [
-            "포트폴리오"
-        ]
-    },
-    {
-        "selector": ".site-footer-content > strong",
-        "values": [
-            "HaXX0rBunny"
-        ]
-    },
-    {
         "selector": ".huntress-case-facts > div:nth-child(1) > span",
         "values": [
             "증상",

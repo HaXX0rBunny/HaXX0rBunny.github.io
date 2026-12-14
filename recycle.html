@@ -13,8 +13,8 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/recycle/recycle-cover.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-4">
-    <link rel="stylesheet" href="recycle.css?v=20261213-2">
+    <link rel="stylesheet" href="brand.css?v=20261214-5">
+    <link rel="stylesheet" href="recycle.css?v=20261214-5">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page huntress-page recycle-page">
@@ -168,10 +168,29 @@ return FVector2D(
                 </dl>
             </details>
             <p class="rc-note rc-disclosure" data-i18n="recycle.ai">Our jam submission lists AI assistance with code, graphics and text.</p>
-            <a class="rc-back" href="index.html#work-recycle" data-i18n="recycle.back">Back to selected projects</a>
         </section>
     </main>
-    <script src="locale.js?v=20261214-4"></script>
-    <script src="detail-shell.js?v=20261214-1"></script>
+
+    <footer class="more-work">
+        <div class="container">
+            <div class="more-heading">
+                <h2 id="related-title" data-i18n="index.related">Related projects</h2>
+                <a href="index.html#work-recycle" data-i18n="global.backToPortfolio">Back to portfolio</a>
+            </div>
+            <nav aria-labelledby="related-title">
+                <a class="scene-link" href="huntress.html#contribution">
+                    <img src="Assets/images/previews/view-huntress.webp" alt="" width="640" height="360" loading="lazy">
+                    <span><strong>Huntress</strong><span data-i18n="index.related_store">From store inventory to combat HUD</span></span>
+                </a>
+                <a class="scene-link" href="index.html#project-1">
+                    <img src="Assets/images/previews/view-edge.webp" alt="" width="640" height="360" loading="lazy">
+                    <span><strong>Edge Drive</strong><span data-i18n="index.related_edge">Movement and eight-way dodging</span></span>
+                </a>
+            </nav>
+        </div>
+    </footer>
+
+    <script src="locale.js?v=20261214-5"></script>
+    <script src="detail-shell.js?v=20261214-5"></script>
 </body>
 </html>

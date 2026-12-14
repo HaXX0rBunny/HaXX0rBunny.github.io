@@ -784,6 +784,18 @@ function initializeHeroVideo() {
     syncPlayback();
 }
 
+const previewChoices = {};
+function previewChoice(key, value) {
+    if (value !== undefined) previewChoices[key] = value;
+    try {
+        const name = 'portfolio-preview-' + key;
+        if (value !== undefined) sessionStorage.setItem(name, value);
+        return Number(previewChoices[key] ?? sessionStorage.getItem(name) ?? NaN);
+    } catch {
+        return Number(previewChoices[key]);
+    }
+}
+
 function initializeProjects() {
     const projectsGrid = document.getElementById('projectsGrid');
     if (!projectsGrid) return;
@@ -804,10 +816,11 @@ function createProjectCard(id, project) {
     const href = project.detailPage || project.links?.overview || `#project-${id}`;
     const cover = project.coverImage || project.poster || "Assets/images/huntress-gameplay.jpg";
     const t = key => getPortfolioText('index.' + key);
-    const destination = href + ({3:'#troubleshooting', 5:'#result', 6:'#hud'}[id] || '');
+    const section = {3:'#troubleshooting', 5:'#result', 6:'#hud'}[id] || '';
     const action = t({3:'fixes', 4:'weeks', 5:'comparison', 6:'hud'}[id] || 'videoDetails');
     const views = project.views || [];
-    const initial = {4:1, 5:2, 6:1}[id] || 0;
+    const saved = views.length ? previewChoice(id) : -1;
+    const initial = views[saved] ? saved : ({4:1, 5:2, 6:1}[id] || 0);
     const preview = key => `Assets/images/previews/view-${key}.webp`;
     const frames = views.map(([key, path]) => ({
         preview: preview(key === 'cover' ? (id === '6' ? 'recycle' : 'hero') : key),
@@ -849,14 +862,24 @@ function createProjectCard(id, project) {
                 <div><span>${t('impostor')}</span><i aria-hidden="true"></i><b>3.21 ms</b></div>
             </figure>` : ''}
             <div class="work-links">
-                <a href="${destination}" aria-label="${project.title} — ${action}">${action}</a>
+                <a href="${href}${section}" aria-label="${project.title} — ${action}">${action}</a>
                 ${links.join('')}
             </div>
         </div>`;
     const image = card.querySelector('.work-image img');
     const buttons = card.querySelectorAll('.view-options button');
     const stage = card.querySelector('.pose-stage');
-    stage?.addEventListener('input', event => stage.style.setProperty('--split', event.target.value + '%'));
+    const range = stage?.querySelector('input');
+    const primary = card.querySelector('.work-links a');
+    function updateLinks() {
+        const key = views[active][0];
+        const frame = { keyboard: 'keyHud', controller: 'padHud', editor: 'editor', impostor: 'impostor' }[key];
+        const split = key === 'original' ? '100' : key === 'deformed' ? range.value : '50';
+        const query = frame ? '?view=' + frame : split !== '50' ? '?split=' + split : '';
+        primary.href = href + query + section;
+        image.parentElement.href = key === 'cover' ? href : primary.getAttribute('href');
+        card.querySelector('h3 a').href = key === 'deformed' ? primary.href : href + query;
+    }
     let active = initial;
     function showFrame(index) {
         if (stage) {
@@ -864,13 +887,28 @@ function createProjectCard(id, project) {
             image.parentElement.hidden = !stage.hidden;
         }
         active = index;
+        updateLinks();
         image.src = frames[index].preview;
         image.alt = frames[index].alt;
         card.querySelector('[aria-live]').textContent = stage && !stage.hidden ? t('swingHint') : frames[index].label;
         buttons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     }
-    if (stage) showFrame(initial);
-    buttons.forEach((button, index) => button.addEventListener('click', () => showFrame(index)));
+    if (range) {
+        const position = previewChoice('split');
+        if (Number.isFinite(position)) range.value = position;
+        const setSplit = () => stage.style.setProperty('--split', range.value + '%');
+        setSplit();
+        range.addEventListener('input', () => {
+            setSplit();
+            updateLinks();
+        });
+        range.addEventListener('change', () => previewChoice('split', range.value));
+    }
+    if (views.length) showFrame(initial);
+    buttons.forEach((button, index) => button.addEventListener('click', () => {
+        previewChoice(id, index);
+        showFrame(index);
+    }));
     card.querySelector('.expand-shot')?.addEventListener('click', () => openScreens(frames, active));
     return card;
 }

@@ -105,6 +105,7 @@ function openScreens(frames, index) {
     viewer.showModal();
 }
 
+const previewParams = new URLSearchParams(location.search);
 for (const group of document.querySelectorAll('.frame-picks')) {
     const buttons = group.querySelectorAll('button');
     group.addEventListener('click', event => {
@@ -115,6 +116,10 @@ for (const group of document.querySelectorAll('.frame-picks')) {
             document.getElementById(button.getAttribute('aria-controls')).hidden = button !== selected;
         }
     });
+    const frame = previewParams.get('view');
+    for (const button of buttons) {
+        if (button.getAttribute('aria-controls') === frame) button.click();
+    }
 }
 
 const poses = document.querySelector('.pose-study');
@@ -139,6 +144,11 @@ if (poses) {
             update();
         }
     });
+    const split = previewParams.get('split');
+    if (location.hash === '#result' || split !== null) {
+        poses.querySelector('button[data-pose="4"]').click();
+        if (/^(?:100|[0-9]{1,2})$/.test(split)) slider.value = split;
+    }
     update();
 }
 

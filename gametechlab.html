@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/GameTechLab3rd-Engine-Editor.png">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261214-4">
+    <link rel="stylesheet" href="brand.css?v=20261214-5">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page">
@@ -161,15 +161,27 @@
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container site-footer-content">
-            <strong>HaXX0rBunny</strong>
-            <span data-i18n="lab.footerLabel">Game Tech Lab 3rd, Weekly Project Archive</span>
-            <a href="index.html#work-gametechlab" data-i18n="global.portfolio">Portfolio</a>
+    <footer class="more-work">
+        <div class="container">
+            <div class="more-heading">
+                <h2 id="related-title" data-i18n="index.related">Related projects</h2>
+                <a href="index.html#work-gametechlab" data-i18n="global.backToPortfolio">Back to portfolio</a>
+            </div>
+            <nav aria-labelledby="related-title">
+                <a class="scene-link" href="overanimation.html#result">
+                    <img src="Assets/images/previews/view-hero.webp" alt="" width="640" height="360" loading="lazy">
+                    <span><strong>Dynamic OverAnimation</strong><span data-i18n="index.related_motion">Compare four poses</span></span>
+                </a>
+                <a class="scene-link" href="recycle.html#code">
+                    <img src="Assets/images/previews/view-controller.webp" alt="" width="640" height="360" loading="lazy">
+                    <span><strong>Recycle</strong><span data-i18n="index.related_map">Minimap projection in C++</span></span>
+                </a>
+            </nav>
         </div>
     </footer>
-    <script src="locale.js?v=20261214-4"></script>
-    <script src="detail-shell.js?v=20261214-1"></script>
+
+    <script src="locale.js?v=20261214-5"></script>
+    <script src="detail-shell.js?v=20261214-5"></script>
     <script src="gametechlab.ko.js?v=20261214-4"></script>
     <script src="gametechlab.js?v=20261214-4"></script>
     <script src="code-view.js?v=20261017-theme16"></script>

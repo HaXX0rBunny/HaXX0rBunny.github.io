@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/huntress-gameplay.jpg">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261214-4">
+    <link rel="stylesheet" href="brand.css?v=20261214-5">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page huntress-page">
@@ -493,17 +493,29 @@ for (int i = 0; i &lt; 4; ++i)
         </section>
     </main>
 
-    <footer class="site-footer">
-        <div class="container site-footer-content">
-            <strong>HaXX0rBunny</strong>
-            <span>Huntress, C++ UI Systems &amp; Gameplay Integration</span>
-            <a href="index.html#work-huntress">Portfolio</a>
+    <footer class="more-work">
+        <div class="container">
+            <div class="more-heading">
+                <h2 id="related-title" data-i18n="index.related">Related projects</h2>
+                <a href="index.html#work-huntress" data-i18n="global.backToPortfolio">Back to portfolio</a>
+            </div>
+            <nav aria-labelledby="related-title">
+                <a class="scene-link" href="recycle.html?view=keyHud#hud">
+                    <img src="Assets/images/previews/view-keyboard.webp" alt="" width="640" height="360" loading="lazy">
+                    <span><strong>Recycle</strong><span data-i18n="index.related_hud">Keyboard and gamepad HUDs</span></span>
+                </a>
+                <a class="scene-link" href="index.html#project-2">
+                    <img src="Assets/images/previews/view-mega.webp" alt="" width="640" height="360" loading="lazy">
+                    <span><strong>MegaRogue</strong><span data-i18n="index.related_boss">Boss states and frame timing</span></span>
+                </a>
+            </nav>
         </div>
     </footer>
-    <script src="locale.js?v=20261214-4"></script>
-    <script src="huntress.ko.js?v=20261214-4"></script>
+
+    <script src="locale.js?v=20261214-5"></script>
+    <script src="huntress.ko.js?v=20261214-5"></script>
     <script src="huntress-localize.js"></script>
-    <script src="detail-shell.js?v=20261214-1"></script>
+    <script src="detail-shell.js?v=20261214-5"></script>
     <script src="code-view.js?v=20261017-theme16"></script>
 </body>
 </html>
