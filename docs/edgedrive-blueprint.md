@@ -1,12 +1,12 @@
 # Edge Drive 시간 제어와 비 파티클 구현
 
-Edge Drive에서 팀장을 맡아 스테이지와 플레이어 캐릭터, 시간 제어를 구현했습니다. 팀은 4명으로 시작했고 한 명이 빠진 뒤 3명이 작업했습니다. 다른 두 팀원은 각각 VFX, SFX, UI와 Enemy AI를 담당했습니다.
+2024년 12월부터 2025년 2월까지 Unreal Engine 5.4로 만든 액션 게임입니다. 네 명으로 시작해 세 명이 완성했습니다. 저는 팀장으로 스테이지와 플레이어 캐릭터를 맡았습니다. 한 팀원은 VFX와 사운드, UI를, 다른 팀원은 적 AI를 담당했습니다.
 
-개발 기간은 2024년 12월부터 2025년 2월까지입니다. Unreal Engine 5.4에서 캐릭터 조작은 C++로 구현하고 애니메이션과 콘텐츠는 Blueprint에 연결했습니다. 시간 배율과 비 연출은 별도의 Blueprint와 Niagara 파라미터로 제어했습니다.
+캐릭터가 움직이고 회피하는 코드는 C++로 작성했습니다. 애니메이션을 연결하고 시간 배율에 맞춰 비를 조절하는 작업에는 Blueprint와 Niagara를 썼습니다.
 
 ## C++ 캐릭터 조작
 
-`EDCharacter::SetupPlayerInputComponent`에서 Enhanced Input을 연결하고 Hero, Movement, Combat, Ability 컴포넌트에 입력 바인딩을 위임했습니다. `EDMovementComponent`는 이동과 입력 방향에 따른 회피 애니메이션 선택을, `EDHeroComponent`는 시점 입력을 처리합니다.
+`EDCharacter::SetupPlayerInputComponent`는 Enhanced Input을 설정한 뒤 Hero, Movement, Combat, Ability 컴포넌트에 입력 바인딩을 맡깁니다. `EDMovementComponent`에서 이동을 처리하고 입력 방향에 맞춰 회피 애니메이션을 고릅니다. 시점은 `EDHeroComponent`에서 제어합니다.
 
 [플레이 영상](https://www.youtube.com/watch?v=264Wfi25UOU), [포트폴리오](https://haxx0rbunny.github.io/index.html#project-1)
 
@@ -14,12 +14,12 @@ Edge Drive에서 팀장을 맡아 스테이지와 플레이어 캐릭터, 시간
 
 `Content/TimeManipulate/TimeManipulater_BP.uasset`에 시간 제어를 모았습니다. `ClockUp`, `Clock Over`에서 `SetGlobalTimeDilation`을 호출하고, 비 액터의 `Rain_Delation`을 호출하도록 연결했습니다.
 
-시간 진행은 `PlayTimeLineFunction`의 `GetRealTimeSeconds`를 기준으로 계산하고, 타이머는 `K2_ClearAndInvalidateTimerHandle`로 정리합니다. `CalculateAlphaUpdate`에서 진행 시간을 지속 시간으로 나눈 값을 0~1로 제한한 뒤 커브를 읽고, `Timeline`에서 `Lerp(A, B, Alpha)`로 보간합니다.
+`PlayTimeLineFunction`에서 `GetRealTimeSeconds`로 실제 경과 시간을 구합니다. `CalculateAlphaUpdate`는 경과 시간을 지속 시간으로 나누고 0~1로 제한해 커브를 읽습니다. `Timeline`에서 이 값을 `Lerp(A, B, Alpha)`에 넣어 시간 배율을 바꿉니다. 타이머는 `K2_ClearAndInvalidateTimerHandle`로 해제합니다.
 
 ## 비 파티클 조절
 
-`Content/Rain/Rain_BP.uasset`의 `Rain_Delation`에서 시간 조작 상태에 따라 비 연출을 조절했습니다. `VInterpTo`의 보간 결과를 Niagara 컴포넌트의 `SetVariableVec3`에 전달하고, `Max Scale Factor`를 갱신하는 구조입니다. 비 파티클의 스케일을 바꿔 시간 변화가 화면에서도 드러나도록 했습니다.
+시간을 늦추거나 되돌릴 때 빗방울의 크기도 서서히 바뀝니다. `Content/Rain/Rain_BP.uasset`의 `Rain_Delation`에서 `VInterpTo`로 크기를 보간합니다. 이 값을 Niagara 컴포넌트의 `SetVariableVec3`로 넘겨 `Max Scale Factor`를 갱신합니다.
 
-## 공개 자료
+## 코드와 영상
 
-[캐릭터 조작 C++](https://github.com/Team-Illegal-Design-Club/EdgeDrive/blob/Sanghyeon/Source/EdgeDrive/EDMovementComponent.cpp)와 [캐릭터 및 입력 에셋](https://github.com/Team-Illegal-Design-Club/EdgeDrive/tree/Sanghyeon/Content)을 공개하고 있습니다. 시간 제어와 비 파티클 Blueprint는 공개 범위에 포함되어 있지 않습니다. 플레이 영상과 포트폴리오에 연결된 빌드에서 시간 제어와 비 연출을 볼 수 있습니다.
+[캐릭터 조작 C++](https://github.com/Team-Illegal-Design-Club/EdgeDrive/blob/Sanghyeon/Source/EdgeDrive/EDMovementComponent.cpp)와 [캐릭터 및 입력 에셋](https://github.com/Team-Illegal-Design-Club/EdgeDrive/tree/Sanghyeon/Content)은 GitHub에서 볼 수 있습니다. 시간 제어와 비 연출에 쓴 Blueprint는 비공개입니다. 두 효과는 플레이 영상과 포트폴리오에 올린 빌드에서 확인할 수 있습니다.

@@ -108,7 +108,6 @@
 .recycle-page .rc-files dl > div { padding-block: 12px; }
 .recycle-page .rc-files dt { color: var(--color-text-secondary); margin-bottom: 4px; }
 .recycle-page .rc-files dd { margin-left: 0; overflow-wrap: anywhere; }
-.recycle-page .rc-disclosure { margin-top: 24px; }
 @media (min-width: 850px) {
     .recycle-page .rc-hud-details { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .recycle-page .rc-hud-details .rc-photo { max-width: 400px; }

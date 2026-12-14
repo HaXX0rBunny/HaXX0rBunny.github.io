@@ -9,19 +9,19 @@ const icons = {
 const projectsData = {
     "1": {
         "title": "Edge Drive",
-        "subtitle": "3D Action Game, Character Movement & Time Control",
+        "subtitle": "3D action game with time control",
         "project_type": "team",
         "is_team_project": true,
         "team_size": 3,
-        "my_role": "Team Lead, Stages, Character & Time Control",
+        "my_role": "Team lead, player controls and stages",
         "technologies": [
             "Unreal Engine 5.4",
             "C++",
             "Blueprint"
         ],
         "byline": "Team lead / 4 members, then 3",
-        "cardSummary": "I wrote movement, dodging and camera controls in C++. In Blueprint I linked Niagara raindrop scale to changes in game time.",
-        "description": "I built the stages and player character. C++ handles movement, dodging and camera input. I linked the character to Motion Matching and used Blueprint to pass the time scale to Niagara.",
+        "cardSummary": "I programmed movement, dodges and the camera in C++. As time slows down, a Blueprint changes the size of Niagara raindrops.",
+        "description": "I built the stages and the player character. C++ components handle movement, dodges and camera input. Motion Matching selects the animation, and a Blueprint controls time and rain.",
         "videoUrl": "https://www.youtube.com/embed/264Wfi25UOU",
         "poster": "Assets/images/edgedrive-gameplay.jpg",
         "links": {
@@ -30,39 +30,39 @@ const projectsData = {
         },
         "collaboration_details": {
             "team_size": "Started with 4; completed with 3",
-            "my_role": "Team Lead, Stages, Character & Time Control",
+            "my_role": "Team lead, player controls and stages",
             "team_roles": [
-                "Me: team lead, stages, C++ character controls, animation integration, and Blueprint time and rain controls",
-                "Teammate: VFX, SFX, and UI",
-                "Teammate: enemy AI"
+                "I led the team, built the stages and programmed the character, animation transitions, time control and rain.",
+                "One teammate handled the effects, sound and UI.",
+                "Another wrote the enemy AI."
             ],
             "collaboration_tools": [
                 "Git",
                 "GitHub",
                 "Google Drive"
             ],
-            "team_dynamics": "The project began with four members and continued with three after one member left. I coordinated task priorities and progress alongside my implementation work. After resolving a packaging failure caused by a renamed project file, I proposed shared Git rules for project configuration changes."
+            "team_dynamics": "We started with four people and finished with three. I set priorities with the team and tracked progress. When a project rename broke packaging, I restored the shared build and proposed Git rules for changes to project settings."
         },
         "technical_challenges": [
-            "Implemented character input, movement, dodge selection and camera look in C++ components, with animation and content connected through Blueprint.",
-            "Implemented time controls in TimeManipulater_BP using SetGlobalTimeDilation and separated time progression from Tick-dependent updates.",
-            "Connected time controls to Rain_Delation in Rain_BP, interpolating the Niagara Max Scale Factor parameter with VInterpTo.",
-            "Traced packaging logs and project references to restore the shared build."
+            "My C++ components read the input direction to pick a dodge and handle movement and camera controls. I connected these actions to animations in Blueprint.",
+            "TimeManipulater_BP changes the time scale with SetGlobalTimeDilation. I used GetRealTimeSeconds to track elapsed time independently of Tick.",
+            "In Rain_BP, Rain_Delation uses VInterpTo to ease the raindrops toward their new size. Niagara reads that value through Max Scale Factor.",
+            "I traced the packaging error from the build log to the project references."
         ],
         "troubleshooting": {
             "packaging_references": {
-                "title": "Restoring a failed team build",
-                "problem": "Packaging failed and the team could no longer produce a shared build.",
-                "root_cause": "Renaming the .uproject file outside the editor left project references inconsistent.",
-                "solution": "Traced build logs and reference paths, restored the project filename, and corrected the affected references.",
-                "result": "Packaging resumed. I proposed shared Git rules for project configuration changes to help prevent the same problem."
+                "title": "A project rename broke packaging",
+                "problem": "The team could no longer package a playable build.",
+                "root_cause": "We renamed the .uproject file outside the editor, leaving references to its old name.",
+                "solution": "I followed the file paths in the build log, restored the original name and repaired the references.",
+                "result": "Once the build worked again, I proposed a shared rule for tracking project settings in Git."
             }
         },
         "development_timeline": null,
         "downloadLink": "https://drive.google.com/file/d/1XqZQiWAvwnG1kajS_e9Vc4t5MeMhALR_/view?usp=sharing",
-        "team_label": "3 people at completion, Dec 2024 – Feb 2025",
+        "team_label": "Final team of 3, Dec 2024 – Feb 2025",
         "scope_label": "Gameplay",
-        "source_note": "Watch the rain as time changes. I interpolated the drop size so it would ease into the new scale. The video shows the effect and the repository contains the input code.",
+        "source_note": "When the player slows time, the raindrops gradually change size. I interpolated their scale in Blueprint and passed it to Niagara.",
         "highlights": [
             {
                 "label": "C++ character controls",
@@ -92,9 +92,9 @@ const projectsData = {
         "my_role": "Gameplay & Systems Programmer",
         "technologies": ["C", "CProcessing", "FMOD"],
         "byline": "Gameplay / Team of 2",
-        "cardSummary": "I wrote the boss states and projectile pool, then fixed a bug that stopped projectiles when frames took less than 10 ms.",
-        "description": "I programmed the boss attacks, hit reactions and death states. I also handled collisions and reused projectiles from a fixed pool.",
-        "source_note": "At 120 Hz, a frame lasts about 8.3 ms. Counting whole 10 ms steps gave zero updates. I split each frame into three smaller steps for movement and collision checks.",
+        "cardSummary": "I built the boss state machine and projectile pool. At 120 Hz, projectiles stopped moving. I traced the freeze to how we counted updates.",
+        "description": "I programmed the boss’s attacks, hit reactions and death, along with collision detection. Each projectile returns to a pool when its attack ends.",
+        "source_note": "At 120 Hz a frame takes about 8.3 ms. Our movement loop counted whole 10 ms steps, so it ran zero times. I split the frame into three equal steps and checked for collisions after each move.",
         "highlights": [
             {"label": "Boss state changes in C", "href": "https://github.com/HaXX0rBunny/APETI/commit/4a10d7fc5a4c4706954347e10d445597a5fc70b1"},
             {"label": "Frame timing fix", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
@@ -113,36 +113,36 @@ const projectsData = {
                 "Gameplay & Content Programmer"
             ],
             "collaboration_tools": ["Git", "Visual Studio"],
-            "team_dynamics": "Shared C codebase with feature branches for gameplay, bosses, editor integration, and final state wiring"
+            "team_dynamics": "We used separate Git branches for gameplay, the boss and the editor. We merged our work into the same C project and connected it to the game states."
         },
         "technical_challenges": [
-            "Fixing frame-rate-dependent projectile movement",
-            "Reusing fixed-capacity projectile and hazard pools",
-            "Coordinating menu, game, boss, clear, and game-over states",
-            "Serializing editable level data into text-based .lvl files",
-            "Matching sound-handle lifetime to each game state's init/exit cycle"
+            "I split each frame into three steps to keep projectiles moving at high refresh rates.",
+            "Projectiles and hazards return to fixed-size pools for reuse.",
+            "I handled transitions between the menu, play, boss fight, victory and game over.",
+            "The level editor saves and loads text files with the .lvl extension.",
+            "Each state acquires its sound handles on entry and releases them on exit."
         ],
         "troubleshooting": {
             "projectile_timestep": {
                 "title": "Projectile movement at different frame rates",
                 "problem": "Projectile movement could slow down at 60 Hz and stop updating at frame times below 0.01 seconds.",
                 "root_cause": "The integration count used floor(dt / 0.01), discarding the remainder and producing zero steps at 120 Hz.",
-                "solution": "Split each frame's full dt into three equal substeps and run movement plus collision for every substep.",
-                "result": "The updated loop integrates the complete frame delta across three substeps, eliminating zero-step updates at high refresh rates."
+                "solution": "I split the full frame time into three equal steps. Each step updates movement and checks for collisions.",
+                "result": "Projectiles now move even when a frame takes less than 10 ms."
             },
             "enemy_patrol_collision": {
                 "title": "Patrols moving into walls",
-                "problem": "A patrolling enemy could accumulate movement into a wall or platform edge before reversing.",
-                "root_cause": "The code reversed velocity after a tentative move without restoring the pre-move position.",
-                "solution": "Save originalPos, test the tentative move, restore on collision or missing ground, then flip direction.",
-                "result": "Rejected patrol moves no longer become the starting point of the next frame."
+                "problem": "Enemies stepped into a wall or over a ledge before turning around.",
+                "root_cause": "The patrol reversed direction but kept the position from the failed move.",
+                "solution": "I saved originalPos before moving. If the enemy hit a wall or ran out of ground, I restored that position and turned it around.",
+                "result": "The next frame starts at the last valid position."
             },
             "sound_lifetime": {
                 "title": "Audio cleanup on state changes",
-                "problem": "Player and menu audio handles had overlapping or missing cleanup paths across state transitions.",
-                "root_cause": "Cleanup was split between button callbacks, GameOver_exit, and state-exit functions.",
-                "solution": "Moved ownership to the corresponding game/menu exit paths and removed duplicate callback cleanup.",
-                "result": "Audio-handle ownership and cleanup now follow the corresponding game-state lifecycle."
+                "problem": "Some sound handles were released twice on a state change. Others stayed open.",
+                "root_cause": "Button callbacks, GameOver_exit and state exit functions all handled cleanup.",
+                "solution": "I moved cleanup to the exit function for each state and removed it from button callbacks.",
+                "result": "Each state now releases its own sounds when it ends."
             }
         },
         "development_timeline": {
@@ -165,7 +165,7 @@ const projectsData = {
         "my_role": "UI Systems & Gameplay Integration Programmer",
         "technologies": ["C++", "Alpha Engine", "FMOD"],
         "byline": "UI / Team of 4",
-        "description": "I built the shop and combat HUD. I fixed an input bug that let a single click activate both the menu and a combat action.",
+        "description": "I built the shop and combat HUD. A menu click could also trigger a combat action, so I separated the two input paths.",
         "videoUrl": "https://www.youtube.com/embed/I_cFyhu3i0E",
         "detailPage": "huntress.html",
         "links": {
@@ -219,7 +219,7 @@ const projectsData = {
             "FBX SDK"
         ],
         "byline": "Game Tech Lab / Teams of 3 to 4",
-        "cardSummary": "I built a tool to capture each apple from 256 directions. My HLSL shader blends nearby views as the camera moves.",
+        "cardSummary": "I built a tool to capture an apple mesh from 256 directions. My HLSL shader blends the views nearest to the camera angle.",
         "description": "We placed 25,000 instances of each of two apple meshes in one scene. The HUD showed 6.62 ms with full meshes and 3.21 ms with impostors.",
         "title": "C++ Rendering & Engine Development",
         "views": [["editor"], ["mesh", "gametechlab/evidence/week05-runtime-full-mesh.png"], ["impostor", "gametechlab/evidence/week05-runtime-impostor.png"]],
@@ -362,7 +362,7 @@ const projectsData = {
             "Perforce"
         ],
         "byline": "Team lead / 3 people / Released on Fab",
-        "description": "The plug-in stretches a limb as it swings. I wrote the motion analysis, GPU deformation and Slate editor, then connected them to my teammate’s rendering code.",
+        "description": "The plug-in stretches a character’s arm mid-swing without changing the original animation. I wrote the motion analysis, GPU deformation and Slate editor, then integrated my teammate’s rendering code.",
         "views": [["cover"], ["original", "overanimation/motion-phase-original-grid.png"], ["deformed", "overanimation/motion-phase-deformed-grid.png"]],
         "coverImage": "Assets/images/overanimation/dynamic-overanimation-hero.webp",
         "coverAlt": "Dynamic OverAnimation on Fab",
@@ -467,7 +467,7 @@ const projectsData = {
             "Diversion"
         ],
         "byline": "2026 Epic AI MegaJam / Team of 3",
-        "description": "Pick up a gamepad during combat and the HUD switches from keyboard hints to button prompts. I handled that switch, the menus and the hit reactions.",
+        "description": "Switching to a gamepad mid-fight changes the prompts on the HUD. I wrote the device detection, menus and hit reactions.",
         "views": [["cover"], ["keyboard", "recycle/hud-keyboard.webp"], ["controller", "recycle/hud-gamepad.webp"]],
         "coverImage": "Assets/images/recycle/recycle-cover.webp",
         "coverAlt": "The walking fortress in Recycle",

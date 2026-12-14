@@ -1,45 +1,44 @@
-// Korean narrative overrides. English project data remains canonical in app.js.
 window.PORTFOLIO_PROJECT_KO = {
     "1": {
         "team_label": "최종 3인 팀, 2024.12 – 2025.02",
         "scope_label": "게임플레이",
         "my_role": "팀장 겸 게임플레이 프로그래머",
         "byline": "팀장 / 4인으로 시작, 최종 3인",
-        "cardSummary": "C++로 이동과 회피, 시점 조작을 구현했습니다. Blueprint에서 시간 배율에 따라 Niagara의 빗방울 크기를 바꿨습니다.",
-        "description": "스테이지와 플레이어 캐릭터를 맡았습니다. 이동과 회피, 시점 조작은 C++로 구현하고 Motion Matching으로 동작을 연결했습니다. 시간 배율과 비 연출은 Blueprint에서 조정했습니다.",
+        "cardSummary": "이동과 회피, 시점 조작은 C++로 만들었습니다. 시간을 늦추면 빗방울 크기도 달라지도록 Blueprint에서 Niagara를 제어했습니다.",
+        "description": "스테이지와 플레이어 캐릭터를 맡았습니다. C++ 컴포넌트에서 이동과 회피, 시점 입력을 처리하고 Motion Matching으로 동작을 연결했습니다. 시간 배율과 비 연출은 Blueprint에서 제어했습니다.",
         "collaboration_details": {
             "team_size": "4명으로 시작, 최종 3명",
             "my_role": "팀장, 스테이지, 캐릭터, 시간 제어",
             "team_roles": [
-                "본인: 팀장, 스테이지, C++ 캐릭터 조작, 애니메이션 연결, Blueprint 시간 제어와 비 파티클 조절",
-                "팀원: VFX, SFX, UI",
-                "팀원: Enemy AI"
+                "저는 팀장을 맡아 스테이지와 캐릭터 조작, 애니메이션, 시간 제어와 비 연출을 개발했습니다.",
+                "한 팀원은 시각 효과와 사운드, UI를 맡았습니다.",
+                "다른 팀원은 적 AI를 개발했습니다."
             ],
             "collaboration_tools": [
                 "Git",
                 "GitHub",
                 "Google Drive"
             ],
-            "team_dynamics": "4명으로 시작했으나 한 명이 빠지면서 3명이 프로젝트를 이어갔습니다. 저는 담당 기능을 개발하면서 팀의 작업 우선순위와 진행 상황을 조율했습니다. 프로젝트 파일명 변경으로 패키징이 중단됐을 때는 로그와 참조 경로를 추적해 복구하고, 설정 파일을 Git으로 관리하는 규칙을 제안했습니다."
+            "team_dynamics": "네 명으로 시작해 한 명이 빠진 뒤 세 명이 완성했습니다. 팀장으로서 작업 순서를 정하고 진행 상황을 공유했습니다. 프로젝트 이름을 바꾼 뒤 빌드가 중단됐을 때는 참조 경로를 고치고 설정 파일을 Git으로 관리하는 규칙을 제안했습니다."
         },
         "technical_challenges": [
-            "캐릭터 입력과 이동, 회피 방향 선택, 시점 조작을 C++ 컴포넌트로 구현하고 Blueprint에서 애니메이션과 콘텐츠를 연결했습니다.",
-            "TimeManipulater_BP의 SetGlobalTimeDilation으로 시간 배율을 바꿨습니다. Tick에 의존하던 시간 진행 로직은 분리했습니다.",
-            "시간 배율을 바꿀 때 Rain_BP의 Rain_Delation도 갱신했습니다. VInterpTo로 값이 서서히 바뀌도록 하고, 이를 Niagara의 Max Scale Factor에 전달해 비 파티클의 크기를 조절했습니다.",
-            "패키징 로그와 프로젝트 참조 경로를 추적해 팀 공용 빌드를 복구했습니다."
+            "C++ 컴포넌트에서 이동과 시점 입력을 처리하고, 입력 방향에 맞는 회피 동작을 골라 Blueprint에서 애니메이션을 재생했습니다.",
+            "TimeManipulater_BP에서 SetGlobalTimeDilation으로 시간 배율을 바꿨습니다. 경과 시간은 Tick과 분리해 GetRealTimeSeconds로 계산했습니다.",
+            "Rain_BP의 Rain_Delation에서 VInterpTo로 빗방울 크기를 서서히 바꾸고 그 값을 Niagara의 Max Scale Factor에 전달했습니다.",
+            "패키징 로그에 나온 경로를 따라가 프로젝트 참조를 복구했습니다."
         ],
         "troubleshooting": {
             "packaging_references": {
-                "title": "프로젝트 파일명 변경으로 중단된 패키징 복구",
-                "problem": "패키징이 실패해 팀이 함께 확인할 실행 빌드를 만들 수 없었습니다.",
-                "root_cause": "에디터 밖에서 .uproject 파일명을 바꾸면서 프로젝트 참조가 일치하지 않게 됐습니다.",
-                "solution": "빌드 로그와 참조 경로를 역추적해 파일명을 복구하고 영향을 받은 참조를 수정했습니다.",
-                "result": "패키징을 다시 진행할 수 있게 됐습니다. 같은 문제가 반복되지 않도록 프로젝트 설정 파일의 Git 관리 규칙을 팀에 제안했습니다."
+                "title": "프로젝트 이름을 바꾼 뒤 빌드가 멈춘 이유",
+                "problem": "패키징이 실패해 팀원들이 함께 플레이할 빌드를 만들 수 없었습니다.",
+                "root_cause": "에디터 밖에서 .uproject 파일명을 바꿨는데 일부 경로가 이전 이름을 가리키고 있었습니다.",
+                "solution": "빌드 로그에 나온 경로를 확인하고 원래 파일명과 참조를 복구했습니다.",
+                "result": "다시 패키징할 수 있게 된 뒤 프로젝트 설정 파일을 Git으로 관리하는 규칙을 팀에 제안했습니다."
             }
         },
         "development_timeline": null,
         "subtitle": "3D 액션 게임, 캐릭터 이동과 시간 제어",
-        "source_note": "영상에서 시간이 바뀌는 순간을 보면 빗방울의 크기도 서서히 달라집니다. 시간 배율에 맞춰 크기를 보간한 뒤 Niagara에 전달했습니다.",
+        "source_note": "시간을 늦출 때 빗방울 크기도 서서히 바뀝니다. Blueprint에서 크기를 보간해 Niagara에 넘겼습니다.",
         "highlights": [
             {
                 "label": "C++ 캐릭터 조작",
@@ -64,9 +63,9 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "게임 프로젝트",
         "my_role": "게임플레이와 시스템 개발",
         "byline": "게임플레이 / 2인 팀",
-        "cardSummary": "보스의 상태 전환과 발사체 풀을 맡았습니다. 프레임 간격이 10ms보다 짧아지면 발사체가 멈추던 버그를 고쳤습니다.",
-        "description": "보스가 공격하다가 피격되거나 사망할 때의 상태 전환과 충돌 판정을 맡았습니다. 발사체는 사용이 끝나면 풀에 돌려보내 다음 공격에 다시 썼습니다.",
-        "source_note": "120Hz에서는 한 프레임이 약 8.3ms입니다. 10ms 단위로 잘라 계산하니 이동 횟수가 0이 됐습니다. 매 프레임을 세 구간으로 나눠 이동과 충돌을 계산하도록 고쳤습니다.",
+        "cardSummary": "보스의 상태 전환과 발사체 풀을 맡았습니다. 120Hz에서 발사체가 멈추던 문제를 프레임별 이동 횟수를 바꿔 해결했습니다.",
+        "description": "보스가 공격하다가 맞거나 쓰러질 때의 상태 전환과 충돌 판정을 구현했습니다. 공격이 끝나면 발사체를 풀에 돌려보내 다음 공격에 다시 썼습니다.",
+        "source_note": "120Hz에서 한 프레임은 약 8.3ms입니다. 10ms 단위로 이동 횟수를 세면 0회가 됩니다. 한 프레임을 세 구간으로 나눠 매번 이동과 충돌을 계산하도록 고쳤습니다.",
         "highlights": [
             {"label": "보스 상태 전환 코드", "href": "https://github.com/HaXX0rBunny/APETI/commit/4a10d7fc5a4c4706954347e10d445597a5fc70b1"},
             {"label": "프레임 시간 계산 수정", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
@@ -82,36 +81,36 @@ window.PORTFOLIO_PROJECT_KO = {
                 "Git",
                 "Visual Studio"
             ],
-            "team_dynamics": "기능별 Git 브랜치에서 게임플레이와 보스, 에디터를 나누어 작업하고 각 게임 상태에서 함께 동작하도록 연결했습니다."
+            "team_dynamics": "게임플레이와 보스, 에디터 작업을 Git 브랜치로 나눴습니다. 각자 만든 기능을 C 코드에 합치고 게임 상태에 따라 동작하도록 연결했습니다."
         },
         "technical_challenges": [
-            "프레임레이트에 따른 발사체 이동 오차 수정",
-            "발사체와 함정을 고정 용량 풀에 보관하고 재사용하도록 구성",
-            "메뉴에서 게임, 보스전, 클리어와 게임 오버로 이어지는 상태 전환 처리",
-            "레벨 데이터를 텍스트 형식의 .lvl 파일로 저장하고 불러오기",
-            "게임 상태가 시작하고 끝나는 시점에 맞춰 사운드 핸들을 생성하고 해제"
+            "프레임 시간을 세 구간으로 나눠 발사체 이동과 충돌을 계산했습니다.",
+            "발사체와 함정은 개수가 정해진 풀에 돌려보내 재사용했습니다.",
+            "메뉴에서 플레이와 보스전으로 넘어가고, 결과에 따라 클리어나 게임 오버로 전환하도록 했습니다.",
+            "레벨 에디터가 맵을 .lvl 텍스트 파일로 저장하고 읽어 들입니다.",
+            "게임 상태에 진입할 때 사운드 핸들을 만들고 상태가 끝날 때 해제했습니다."
         ],
         "troubleshooting": {
             "projectile_timestep": {
-                "problem": "60Hz에서 발사체가 느려지거나, 프레임 간격이 0.01초 미만이면 업데이트가 멈추는 현상",
+                "problem": "60Hz에서 발사체가 느려졌고 한 프레임이 10ms보다 짧아지면 아예 멈췄습니다.",
                 "root_cause": "프레임 시간을 0.01초로 나눈 뒤 소수점을 버렸습니다. 120Hz에서는 한 프레임이 약 0.008초여서 업데이트 횟수가 0이 됐습니다.",
                 "solution": "한 프레임의 시간을 셋으로 나누고 각 구간마다 이동과 충돌을 계산했습니다.",
-                "result": "한 프레임이 0.01초보다 짧아도 발사체가 멈추지 않게 됐습니다.",
-                "title": "프레임레이트에 따른 발사체 이동 오차"
+                "result": "프레임 간격이 10ms보다 짧을 때도 발사체가 움직입니다.",
+                "title": "120Hz에서 멈추던 발사체"
             },
             "enemy_patrol_collision": {
-                "problem": "순찰 적이 벽이나 플랫폼 가장자리에 먼저 스며든 후 방향 전환하는 버그",
-                "root_cause": "임시 이동 후 복구 없이 속도를 반전해 다음 프레임의 시작점이 충돌 지점이 됨",
-                "solution": "이동 전 위치를 저장했다가 충돌/낙하 조건에서 복구 후 방향 전환",
-                "result": "충돌한 위치가 다음 프레임의 이동 기준으로 남지 않도록 수정",
-                "title": "순찰 적의 충돌 위치 누적"
+                "problem": "순찰하던 적이 벽에 파고들거나 발판 끝을 넘어선 뒤에야 방향을 바꿨습니다.",
+                "root_cause": "이동할 수 없는 위치에서 속도만 반대로 바꿔 다음 프레임도 잘못된 위치에서 시작했습니다.",
+                "solution": "이동 전 위치를 저장해 두고, 벽에 닿거나 발밑에 지면이 없으면 그 위치로 돌아간 다음 방향을 바꿨습니다.",
+                "result": "이제 적은 마지막으로 발을 디딜 수 있던 지점에서 돌아섭니다.",
+                "title": "벽과 발판 끝에서 적이 돌아서는 위치"
             },
             "sound_lifetime": {
-                "problem": "상태 전환 시 플레이어/메뉴 오디오 핸들의 정리 경로가 중복되거나 누락됨",
-                "root_cause": "버튼 콜백, GameOver_exit, 상태 종료 함수로 정리 로직이 분산",
-                "solution": "게임/메뉴 종료 경로로 소유권을 통합하고 중복 콜백 정리를 제거",
-                "result": "게임 상태가 끝날 때 해당 사운드 자원을 한 곳에서 해제하도록 정리",
-                "title": "게임 상태 전환 시 사운드 수명 불일치"
+                "problem": "화면이 바뀔 때 같은 사운드 핸들을 두 번 해제하거나 해제하지 않고 넘어가는 경우가 있었습니다.",
+                "root_cause": "버튼 콜백과 GameOver_exit, 각 상태의 종료 함수에 해제 코드가 흩어져 있었습니다.",
+                "solution": "버튼 콜백에서 중복 코드를 빼고 각 상태의 종료 함수에 해제 코드를 모았습니다.",
+                "result": "이제 메뉴와 플레이 화면은 각각 종료될 때 자신이 사용한 사운드만 해제합니다.",
+                "title": "화면 전환 때 사운드를 두 번 해제하던 문제"
             }
         },
         "development_timeline": {
@@ -142,7 +141,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "게임 프로젝트",
         "my_role": "UI 개발과 게임 상태 연동",
         "byline": "UI 개발 / 4인 팀",
-        "description": "상점과 전투 HUD를 맡아 메뉴 클릭이 전투 입력으로도 처리되는 문제를 고쳤습니다.",
+        "description": "상점과 전투 HUD를 개발했습니다. 메뉴를 클릭할 때 전투 조작까지 실행되던 문제를 고쳤습니다.",
         "collaboration_details": {
             "team_size": 4,
             "my_role": "UI 개발과 게임 상태 연동",
@@ -194,7 +193,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "렌더링, 독립 실행 빌드",
         "my_role": "렌더링과 엔진 개발",
         "byline": "크래프톤 정글 게임테크랩 3기 / 3~4인 팀",
-        "cardSummary": "사과 모델을 256개 방향에서 촬영하는 도구를 만들었습니다. 카메라가 움직일 때 시점에 맞는 이미지를 섞도록 HLSL 셰이더를 작성했습니다.",
+        "cardSummary": "사과 모델을 256개 방향에서 촬영하는 도구를 만들었습니다. 카메라가 움직이면 HLSL 셰이더가 시점에 가까운 이미지를 골라 섞습니다.",
         "description": "사과 두 종류를 각각 2만 5천 개씩 배치했습니다. 원본 메시와 임포스터를 그린 두 화면에서 프레임 시간은 각각 6.62ms와 3.21ms였습니다.",
         "title": "C++ 렌더링과 엔진 개발",
         "coverAlt": "Game Tech Lab 과정에서 개발한 커스텀 C++ 엔진 파티클 에디터",
@@ -322,7 +321,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "my_role": "팀장, 동작 분석, GPU 변형, 편집 도구",
         "subtitle": "애니메이션 과장 변형 플러그인",
         "byline": "팀장 / 3인 팀 / Fab 출시",
-        "description": "원본 애니메이션을 그대로 두고 팔을 휘두르는 순간에 과장 효과를 더합니다. 저는 동작 분석과 GPU 변형, Slate 편집기를 맡았고 팀원이 만든 렌더링 코드와 연결했습니다.",
+        "description": "캐릭터가 팔을 휘두를 때 원본 애니메이션을 바꾸지 않고 팔을 늘리는 플러그인입니다. 동작 분석과 GPU 변형, Slate 편집기를 만들고 팀원의 렌더링 코드와 연결했습니다.",
         "coverAlt": "Fab에 공개한 Dynamic OverAnimation의 대표 이미지",
         "coverLabel": "Dynamic OverAnimation",
         "collaboration_details": {
@@ -409,7 +408,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "itch.io Windows 빌드 공개",
         "my_role": "전투 피드백, HUD와 메뉴, 입력",
         "byline": "2026 Epic AI MegaJam / 3인 팀",
-        "description": "전투 중 게임패드를 들면 키보드 안내가 패드 버튼으로 바뀝니다. 저는 입력 장치에 따라 HUD를 갱신하는 코드와 메뉴, 피격 반응을 만들었습니다.",
+        "description": "전투 중 게임패드로 조작하면 HUD의 키보드 안내가 패드 버튼으로 바뀝니다. 이 전환을 처리하는 코드와 메뉴, 피격 반응을 만들었습니다.",
         "coverAlt": "사막의 보행 요새와 Recycle 게임플레이",
         "downloadLabel": "itch.io"
     }

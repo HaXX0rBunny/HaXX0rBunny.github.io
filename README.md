@@ -2,17 +2,21 @@
 
 [포트폴리오 열기](https://haxx0rbunny.github.io/)
 
-C++ 게임플레이, 렌더링, 자체 엔진과 Unreal Engine 도구 개발 작업을 정리한 정적 웹사이트입니다. 한국어와 영어를 지원합니다.
+게임 프로그래머 조상현의 포트폴리오입니다. 한국어와 영어로 프로젝트별 플레이 영상, 담당 작업과 코드를 볼 수 있습니다.
 
 ## 대표 프로젝트
 
-- [Dynamic OverAnimation](https://haxx0rbunny.github.io/overanimation.html): 3인 팀으로 제작해 Fab에 출시한 애니메이션 변형 플러그인
-- [GameTechLab3rd](https://haxx0rbunny.github.io/gametechlab.html): C++/DirectX 11 자체 엔진, 임포스터 최적화, 독립 실행 빌드
-- [Recycle](https://haxx0rbunny.github.io/recycle.html): 3인 팀의 2026 Epic AI MegaJam 출품작, 전투 피드백과 게임 UI
-- [Edge Drive](https://haxx0rbunny.github.io/index.html#project-1): 최종 3인 팀의 액션 게임, C++ 캐릭터 조작과 Blueprint 시간 제어
+- [Dynamic OverAnimation](https://haxx0rbunny.github.io/overanimation.html)
+  세 명이 함께 만든 Unreal Engine 플러그인입니다. 팀장을 맡아 동작 분석과 GPU 변형, Slate 편집기를 개발했고 팀과 함께 Fab에 출시했습니다.
+- [GameTechLab3rd](https://haxx0rbunny.github.io/gametechlab.html)
+  C++과 DirectX 11로 임포스터를 구현했습니다. 사과 5만 개를 그린 장면의 프레임 시간과 Windows 빌드 과정을 실었습니다.
+- [Recycle](https://haxx0rbunny.github.io/recycle.html)
+  2026 Epic AI MegaJam에 세 명이 함께 출품한 요새 호위 게임입니다. HUD와 메뉴, 입력 처리와 피격 반응을 맡았습니다.
+- [Edge Drive](https://haxx0rbunny.github.io/index.html#project-1)
+  세 명이 완성한 액션 게임입니다. 팀장을 맡아 캐릭터 조작은 C++로, 시간 제어와 비 연출은 Blueprint로 구현했습니다.
 
 
-## 콘텐츠 위치
+## 파일 구성
 
 | 파일 | 역할 |
 |---|---|
@@ -20,6 +24,8 @@ C++ 게임플레이, 렌더링, 자체 엔진과 Unreal Engine 도구 개발 작
 | `locale.js`, `project-content.ko.js` | 공통 UI와 메인 프로젝트의 한국어 내용 |
 | `overanimation.html`, `overanimation.ko.js` | 플러그인 설명과 한국어 내용 |
 | `gametechlab.html`, `gametechlab.js`, `gametechlab.ko.js` | 자체 엔진의 주차별 구현과 실행 기록 |
-| `style.css` | 공통 스타일과 반응형 배치 |
+| `recycle.html`, `code/recycle/` | 게임잼 출품작과 C++ 예제 |
+| `huntress.html`, `huntress.ko.js` | 상점과 전투 HUD |
+| `style.css`, `brand.css` | 공통 스타일과 반응형 배치 |
 
 자체 엔진 링크는 `#week05/evidence`, `#week09/implementation`처럼 주차와 탭을 함께 지정할 수 있습니다. 기존 `#week05` 링크도 지원합니다.

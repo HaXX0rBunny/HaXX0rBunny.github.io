@@ -1,24 +1,15 @@
-/**
- * Korean narrative overrides for labWeeks[0..6] (Week01..Week07).
- *
- * Integration contract:
- * - Deep-merge objects and merge arrays by index.
- * - Omitted fields intentionally retain the English source value.
- * - Project names, technologies, file/function identifiers, code snippets,
- *   commit hashes, and URLs are not overridden.
- * - Numeric/technical fact values repeated for merge coverage are unchanged.
- */
+// Arrays merge by index with the English entries in gametechlab.js.
 window.GAME_TECH_LAB_KO_PART_01_07 = {
     '01': {
         title: 'Jungle Brick Break',
-        summary: '벽돌 깨기 게임의 스테이지와 충돌 처리를 맡았습니다. 게임패드 입력, 파티클과 점수 저장을 연결하고 게임 재시작 중 발생한 메모리 오류를 수정했습니다.',
+        summary: '벽돌 깨기 게임에서 스테이지와 충돌 처리를 맡았습니다. 게임패드로 패들을 움직이고 벽돌을 깰 때 파티클이 튀도록 했습니다. 점수 저장 기능을 추가하고 재시작할 때 생기던 메모리 오류도 고쳤습니다.',
         topic: '벽돌 깨기',
         role: '스테이지 구성과 충돌 처리',
         objective: '공이 벽돌과 부딪힐 때 점수와 효과를 갱신하고, 마지막 벽돌이 깨지면 다음 스테이지로 넘어가야 합니다.',
         contributions: [
-            '블록을 UGameObject 중심으로 리팩터링하고 사각형 렌더링을 추가했으며, 스테이지, 블록 로직과 충돌 처리를 개선했습니다.',
-            'Windows Runtime 게임패드 지원을 추가하고 게임패드, 입력 처리를 캡슐화했습니다.',
-            '파티클, 최고 점수 흐름, 플래시, 조명 피드백, 공 렌더링 갱신을 구현하고 double-free 및 메모리 문제를 수정했습니다.'
+            'UGameObject를 기준으로 블록 구조를 바꾸고 사각형을 그리는 기능을 추가했습니다. 스테이지별 블록 관리 방식과 충돌 처리도 손봤습니다.',
+            'Windows Runtime으로 게임패드 입력을 받고 관련 처리를 별도 클래스로 묶었습니다.',
+            '공을 그리는 코드를 수정하고 파티클과 플래시, 조명 효과, 최고 점수 저장을 추가했습니다. 같은 메모리를 두 번 해제하는 오류도 고쳤습니다.'
         ],
         implementation: [
             'UGameObject/UBlock 구조, 스테이지 데이터, 블록 피해, 충돌 응답',
@@ -30,27 +21,27 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             '첫 게임잼에서 플레이 가능한 벽돌 깨기 게임을 완성했습니다.',
             '이후 3D 엔진 개발에 활용할 오브젝트와 입력 처리 구조를 마련했습니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: '게임잼에서 UGameObject/UBlock 구조, 스테이지, 충돌 루프, 게임패드 수명 주기, 파티클, 점수 피드백을 구현했습니다.',
+        evidenceStatus: '벽돌이 깨지는 순간',
+        evidenceNote: '공이 UBlock에 닿으면 충돌 처리 루프에서 점수를 갱신하고 벽돌과 같은 색의 파티클을 띄웁니다.',
         troubleshootingEvidence: [
             {
-                title: '색상 규칙에서 시작해 완성된 플레이 루프까지 발전시켰습니다.',
-                summary: '벽돌 색상과 점수 규칙을 정한 뒤 첫 플레이 화면을 구성하고, 충돌 파티클과 공 궤적을 추가해 스테이지 패턴, 점수, 최고 점수, 피드백이 함께 동작하는 게임 화면으로 완성했습니다.',
+                title: '벽돌 색에 따라 달라지는 점수와 파티클',
+                summary: '먼저 벽돌 색마다 점수를 정했습니다. 공과 패들이 움직이기 시작한 뒤에는 공에 잔상을 넣고 부딪힌 자리에 파티클을 더했습니다.',
                 figures: [
                     {
-                        stage: '통합 결과',
+                        stage: '완성한 게임 화면',
                         alt: '여러 벽돌 패턴, 점수, 최고 점수, 충돌 파티클, 공 궤적이 함께 표시되는 Jungle Brick Break 완성 화면',
-                        caption: '네 가지 벽돌 패턴과 현재 점수, 최고 점수, 충돌 파티클, 공 궤적을 하나의 플레이 루프로 통합했습니다.'
+                        caption: '벽돌 배치는 네 가지입니다. 화면에는 현재 점수와 최고 점수, 공의 궤적과 충돌 지점이 보입니다.'
                     },
                     {
                         stage: '색상과 점수 규칙',
                         alt: '각 벽돌 색상에 점수 값을 연결한 Jungle Brick Break 초기 색상표',
-                        caption: '벽돌 색상에 점수 값을 연결해 스테이지 데이터와 화면 피드백이 같은 규칙을 사용하도록 구성했습니다.'
+                        caption: '스테이지에 설정한 벽돌 색에 따라 얻는 점수가 달라집니다.'
                     },
                     {
                         stage: '첫 플레이 화면',
                         alt: '계단형 벽돌, 공, 패들, 점수, 남은 목숨이 표시된 Jungle Brick Break 초기 플레이 화면',
-                        caption: '공, 패들, 벽돌 충돌, 점수, 남은 목숨을 연결해 첫 플레이 루프를 만들었습니다.'
+                        caption: '공이 패들과 벽돌에 부딪혀 튕기고, 화면에는 점수와 남은 목숨이 표시됩니다.'
                     },
                     {
                         stage: '벽돌 충돌 피드백',
@@ -69,7 +60,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             {
                 title: '씬 해제 중 double free 발생',
                 symptom: '게임 씬을 해제하거나 재시작할 때 블록 오브젝트가 두 번 해제되어 heap 오류로 종료될 수 있었습니다.',
-                cause: '같은 블록 포인터를 UGameObjectList와 별도의 stageblocks 컬렉션이 모두 소유하는 것으로 취급했습니다. UGameObjectList가 이미 블록을 소멸시킨 뒤 UGameScene::Release()가 stageblocks를 순회하며 다시 delete했습니다.',
+                cause: 'UGameObjectList와 stageblocks가 같은 블록을 각자 해제했습니다. UGameObjectList에서 이미 삭제한 블록을 UGameScene::Release()가 stageblocks에서 찾아 다시 삭제했습니다.',
                 fix: 'UGameObjectList를 단일 소유자로 유지했습니다. 씬 해제 시 stageblocks는 비소유 조회 컬렉션으로서 clear만 수행하고 내부 포인터를 delete하지 않도록 변경했습니다.',
                 result: '블록 해제를 UGameObjectList에서만 처리해 중복 해제를 막았습니다.',
                 code: { context: 'UGameScene::Release()' }
@@ -100,14 +91,14 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     },
     '02': {
         title: 'DirectX 11로 첫 3D 장면 그리기',
-        summary: 'DirectX 11로 3D 장면을 그리는 렌더러를 만들었습니다. CPU에서 MVP 변환을 처리하고, 에디터의 입력과 카메라 제어, SkySphere를 연결했습니다.',
+        summary: '기존 게임 루프에 DirectX 11 렌더러를 추가하고 CPU에서 MVP 변환을 계산했습니다. 에디터에서 카메라를 움직일 수 있게 하고 장면 뒤에 SkySphere를 그렸습니다.',
         topic: '3D 기초',
         role: '3D 장면 출력과 카메라 조작',
         objective: '기존 게임 루프에서 3D 장면을 그리고, 키보드와 마우스로 카메라를 조작할 수 있어야 합니다.',
         contributions: [
             'D3D11 디바이스와 Flip-discard 스왑 체인, 렌더 타깃, 깊이 뷰를 초기화했습니다. 프레임 Clear/Present, 셰이더, 파이프라인 상수 설정도 구현했습니다.',
             'CPU에서 MVP 변환과 역행렬, 화면 비율을 처리하고, ImGui 콘솔, 속성, 통계 패널을 구현했습니다. 창 크기가 바뀌어도 투영 비율을 유지하도록 했습니다.',
-            'Enhanced Input의 Action, Modifier, Trigger를 구현하고 에디터 카메라의 Pawn과 Controller를 분리했습니다. SkySphere 렌더링과 깊이 상태도 구현했습니다.'
+            'Enhanced Input의 Action, Modifier, Trigger를 구현했습니다. 편집기 카메라의 Pawn과 Controller를 분리하고 하늘을 그릴 때 쓸 깊이 상태를 설정했습니다.'
         ],
         implementation: [
             'D3D11 디바이스와 스왑 체인, RTV/DSV, 셰이더 바인딩, 프레임 시작, 종료, MVP 파이프라인',
@@ -116,25 +107,25 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
         ],
         flow: '입력 Action → 에디터 카메라 → World/View/Projection 상수 → D3D11 렌더링 → SkySphere와 에디터 뷰포트',
         results: [
-            '엔진의 초기 3D 렌더링 경로를 구축했습니다.',
+            '엔진에서 처음으로 3D 장면을 그렸습니다.',
             'SkySphere 구현 코드를 프로젝트 저장소에 공개했습니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: 'Week02에서 D3D11 렌더러 기반, 입력과 에디터 카메라 흐름, SkySphere 렌더링 경로를 구현했습니다.',
+        evidenceStatus: '카메라와 하늘',
+        evidenceNote: '창 크기를 바꿔도 원근 비율을 유지하고, 카메라를 움직여도 SkySphere가 앞쪽 물체를 가리지 않도록 했습니다.',
         troubleshootingEvidence: [
             {
                 title: '3D 에디터',
-                summary: '팀에서 개발한 2주차 엔진의 실행 화면입니다.',
+                summary: '팀이 만든 2주차 엔진에서 기본 도형을 선택했습니다.',
                 figures: [
                     {
                         stage: '기본 도형 선택',
                         alt: '기본 3D 도형, 선택한 오브젝트의 Transform Gizmo와 속성 패널이 표시된 팀 엔진 화면',
-                        caption: '기본 도형과 선택 Gizmo, 선택한 오브젝트의 속성을 함께 확인할 수 있습니다.'
+                        caption: '선택한 도형 위에는 기즈모가, 옆 패널에는 속성이 보입니다.'
                     }
                 ]
             }
         ],
-        sourceLabel: 'Week02 작성 커밋 열기',
+        sourceLabel: '2주차에 작성한 커밋',
         troubleshooting: [
             {
                 title: '창 크기를 바꾸면 3D 화면이 늘어나는 문제',
@@ -177,14 +168,14 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     },
     '03': {
         title: '에디터에서 장면을 저장하고 복원하기',
-        summary: '에디터에서 오브젝트를 선택하고 표시 여부를 바꾸며 Scene을 저장할 수 있도록 했습니다. FName과 UUID로 오브젝트를 식별하고 World, Level과 카메라의 관리 구조를 정리했습니다.',
+        summary: '에디터에서 오브젝트를 고르고 표시 여부를 바꾼 뒤 장면을 저장할 수 있게 했습니다. 이름은 FName으로 관리하고, 이름이 같을 때는 UUID로 구분했습니다. 카메라 관리는 장면에서 분리했습니다.',
         topic: '에디터',
         role: '오브젝트 선택과 장면 저장',
         objective: '같은 이름의 오브젝트를 구분하고, 장면을 다시 열어도 각 오브젝트의 상태가 유지돼야 합니다.',
         contributions: [
-            'FName/FNameTable과 Outliner를 구현하고, Show Flag와 Actor, Billboard 표시 제어, 선택, 하이라이트 시 유효성 검사를 추가했습니다.',
+            'FName과 FNameTable로 이름을 관리하고 아웃라이너를 만들었습니다. Show Flag에 따라 액터와 빌보드를 표시하고 선택하거나 강조하기 전에 대상이 유효한지 검사했습니다.',
             'UUID 관리와 피킹을 수정하고, 픽셀 중심에 맞춘 NDC 보정과 Scene 재로딩 후 Billboard 복원을 처리했습니다.',
-            'JSON을 직접 다루던 Actor 직렬화를 FArchive로 교체하고, Scene을 World/PersistentLevel/StreamingLevel 구조로 정리했습니다. 카메라 관리도 Scene에서 분리했습니다.'
+            '액터마다 JSON을 직접 읽고 쓰던 코드를 FArchive로 옮겼습니다. 장면은 World, PersistentLevel, StreamingLevel로 나누고 카메라 관리는 따로 분리했습니다.'
         ],
         implementation: [
             'FName pool/table과 범용 UUID 관리',
@@ -193,15 +184,15 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
         ],
         flow: 'World, Level 오브젝트 → FName, UUID 식별 → Outliner 표시, 피킹 → Scene 직렬화와 렌더링 목록',
         results: [
-            '여러 Scene에서 재사용할 수 있는 렌더링 유틸리티를 구현했습니다.',
-            'Scene과 렌더링 상태를 에디터에서 확인할 수 있도록 했습니다.'
+            '여러 장면에서 같은 렌더링 도구를 쓸 수 있습니다.',
+            '에디터에서 선택한 오브젝트의 식별자와 렌더링 상태를 볼 수 있습니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: 'Week03에서 Atlas, Billboard, Batch Line, Bounds, 이름, 타입, Gizmo Guide, MetaObject 기능을 구현했습니다.',
+        evidenceStatus: '에디터 표시 도구',
+        evidenceNote: '아틀라스와 빌보드, Batch Line을 구현하고 경계 상자와 기즈모 안내선을 그렸습니다. 오브젝트의 이름과 타입을 관리하는 코드와 MetaObject도 맡았습니다.',
         troubleshootingEvidence: [
             {
-                title: 'Scene 오브젝트 확인',
-                summary: '팀에서 개발한 DinoEngine 에디터 화면입니다.',
+                title: '에디터에서 오브젝트 구분하기',
+                summary: '팀이 만든 DinoEngine 에디터에서 OBJ 모델을 열었습니다.',
                 figures: [
                     {
                         stage: '오브젝트 식별과 경계상자',
@@ -211,7 +202,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 ]
             }
         ],
-        sourceLabel: 'Week03 작성 커밋 열기',
+        sourceLabel: '3주차에 작성한 커밋',
         troubleshooting: [
             {
                 title: 'Scene 재로딩 후 Billboard가 사라지는 문제',
@@ -220,7 +211,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 fix: '컴포넌트의 UUID를 저장, 복원하고, 복원 후 소유자를 다시 할당했습니다. 삭제 대기 중인 UUID 맵 항목을 제거하고 발급 UUID가 이전 값보다 커지도록 관리했습니다.',
                 result: '저장, 로딩 후에도 Actor와 컴포넌트의 식별자가 유지되고, Billboard가 올바른 소유자에 연결됩니다.',
                 code: { context: 'UScene::LoadSceneFromFile()' },
-                commit: { label: '근거 연결' }
+                commit: { label: '관련 커밋' }
             },
             {
                 title: '콘솔 변수 목록을 읽는 중 힙 손상',
@@ -271,7 +262,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     },
     '04': {
         title: 'OBJ 모델을 엔진 파일로 변환하기',
-        summary: 'OBJ/MTL 파일을 엔진에서 사용할 수 있는 UStaticMesh Asset으로 가져왔습니다. Registry와 에디터에 연결하고 .dasset으로 저장해 다시 불러오도록 했습니다.',
+        summary: 'OBJ와 MTL 파일을 읽어 UStaticMesh로 변환하고 에셋 레지스트리에 등록했습니다. 에디터에서 장면을 다시 열 때는 저장해 둔 .dasset 파일을 읽습니다.',
         topic: 'OBJ 로딩',
         role: '메시 변환과 파일 저장',
         objective: '모델 파일이 바뀌지 않았다면 장면을 열 때마다 같은 OBJ를 다시 해석할 필요가 없습니다.',
@@ -279,7 +270,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             'OBJ/MTL 파싱을 FObjImporter로 분리하고, 가져온 메시 데이터를 FObjInfo, FStaticMeshRenderData, UStaticMesh로 구성했습니다.',
             'TObjectIterator, FObjManager, FAssetManager/FAssetRegistry 연동과 Material Section 구성을 구현하고, 텍스처 경로를 처리했습니다.',
             '원본 수정 시각과 FNV-1a 해시, 포맷 버전을 확인하는 .dasset 저장, 로딩을 구현했습니다. 컴포넌트와 Material, Texture, UV 상태의 직렬화도 연결했습니다.',
-            '팀 구현: ObjViewerPanel과 다중 뷰포트용 SWindow 기반, 개인 구현: OBJ/MTL Importer, UStaticMesh 연동, Binary Cooking, 직렬화'
+            '팀은 ObjViewerPanel과 여러 뷰포트를 띄우는 SWindow 기반을 만들었습니다. 저는 OBJ와 MTL을 읽어 UStaticMesh로 변환하고 바이너리로 저장하는 작업과 직렬화를 맡았습니다.'
         ],
         implementation: [
             'OBJ/MTL 토큰 파싱, Material Section 분리, 인덱스 정점 구성, Static Mesh 경계 계산',
@@ -289,20 +280,20 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
         ],
         flow: 'OBJ + MTL → FObjInfo → 인덱스 메시 생성 → UStaticMesh, Asset Registry → .dasset 저장 → 유효성 확인 후 바이너리 로딩',
         results: [
-            '외부 Geometry를 엔진에서 관리하고 재사용할 수 있는 Static Mesh Asset으로 전환했습니다.',
-            '유효한 Cook 데이터를 재사용하고, 원본이나 포맷 버전이 바뀌면 다시 Cook하도록 했습니다.',
+            '가져온 모델을 엔진에서 관리하는 정적 메시로 다시 쓸 수 있습니다.',
+            '원본이나 파일 형식의 버전이 달라질 때만 캐시를 다시 만듭니다.',
         ],
-        evidenceStatus: 'OBJ Importer와 Binary Asset',
-        evidenceNote: 'OBJ/MTL Importer, UStaticMesh 통합, 버전형 .dasset Cook, 직렬화를 구현했습니다.',
+        evidenceStatus: '.dasset 캐시',
+        evidenceNote: '원본 수정 시각과 FNV-1a 해시, 파일 형식 버전을 비교해 저장해 둔 메시를 다시 쓸 수 있는지 판단합니다.',
         troubleshootingEvidence: [
             {
                 title: '저장한 OBJ 장면',
-                summary: '팀에서 개발한 4주차 엔진의 실행 화면입니다.',
+                summary: '팀이 만든 4주차 엔진에서 저장한 로봇 장면을 다시 열었습니다.',
                 figures: [
                     {
-                        stage: 'Scene 다시 불러오기',
+                        stage: '장면 불러오기',
                         alt: '저장한 로봇 장면을 OBJ 지오메트리와 머티리얼과 함께 다시 불러온 팀 엔진 화면',
-                        caption: '저장한 로봇 장면의 OBJ 지오메트리와 머티리얼을 다시 불러온 상태입니다.'
+                        caption: '로봇의 형태와 머티리얼이 함께 복원됐습니다.'
                     }
                 ]
             }
@@ -313,7 +304,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 title: '한글이 포함된 자산 경로를 열지 못하는 문제',
                 symptom: '프로젝트나 자산 경로에 한글이 포함되면 OBJ, MTL, 텍스처, Cook 파일을 열지 못할 수 있었습니다.',
                 cause: '파일을 열 때 UTF-8 문자열, std::filesystem의 좁은 문자열 변환, .string() 재구성을 혼용해 Windows 경로 인코딩이 어긋났습니다.',
-                fix: 'Importer, Cooker, 속성, Primitive의 파일 접근에 FPaths::ToWide를 사용해 UTF-8을 UTF-16으로 변환했습니다. OBJ/MTL 상대 경로는 좁은 문자열로 다시 변환하지 않도록 했습니다.',
+                fix: '임포터와 쿠커, 속성, 프리미티브에서 파일을 열 때 FPaths::ToWide로 경로를 UTF-8에서 UTF-16으로 바꿨습니다. OBJ와 MTL의 상대 경로도 변환한 문자열을 그대로 씁니다.',
                 result: '엔진 내부 경로 형식은 유지하면서, Import, Cook, 속성 비교, Primitive 로딩 시 Windows 파일 API에 와이드 문자열 경로를 전달하도록 했습니다.',
                 code: { context: 'FObjImporter::ParseObj()' }
             },
@@ -373,14 +364,14 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     '05': {
         theme: "2차 게임잼, It's Pie Time",
         title: 'Octahedral Impostor 최적화',
-        summary: '오브젝트 5만 개를 그리는 장면에서 모델을 카메라 방향에 맞는 이미지로 바꿔 그렸습니다. 방향별 이미지를 굽는 도구와 화면에 표시할 이미지를 고르는 셰이더를 맡았습니다.',
+        summary: '사과 5만 개를 그리기 위해 모델을 256개 방향에서 찍어 한 장의 이미지로 묶었습니다. 촬영 도구와 카메라 방향에 따라 이미지를 골라 섞는 셰이더를 맡았습니다.',
         topic: '임포스터',
         role: '카메라 방향별 이미지 생성과 렌더링',
-        objective: '오브젝트가 많아져도 카메라 방향에 맞는 실루엣을 유지하면서 렌더링 비용을 줄이는 것이 목표였습니다.',
+        objective: '카메라를 돌려도 사과의 윤곽을 유지하면서 CPU와 GPU가 그리기에 쓰는 시간을 줄여야 했습니다.',
         contributions: [
-            '오브젝트 5만 개 비교용 장면의 최적화 전략으로 Octahedral Impostor를 제안했습니다.',
+            '오브젝트 5만 개를 그리는 장면에 Octahedral Impostor를 써 보자고 제안했습니다.',
             '임포스터를 적용하기 전에 렌더 상태 캐시, 정렬, 프록시 충돌 피킹, sub-mesh BVH, StructuredBuffer 기반 인스턴싱 경로를 구현했습니다.',
-            'dirty flag 기반의 계층형 FSceneComponent transform과 AABB 갱신을 정리한 뒤, 방향별 atlas baking, billboard 재구성, parallax, 실행 시 프록시 렌더링을 연결했습니다.'
+            'FSceneComponent의 계층 변환과 AABB를 변경 표시가 있을 때 갱신하도록 했습니다. 이후 방향별 아틀라스를 만들고 시차를 반영해 빌보드를 복원한 뒤 런타임에 프록시를 그렸습니다.'
         ],
         implementation: [
             '렌더 상태 캐시, 정렬, Proxy 충돌, Sub-mesh BVH, 데이터 지향 Structured Buffer 조회',
@@ -392,9 +383,9 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             '팀 엔진에서 반복 오브젝트를 Impostor로 렌더링할 수 있도록 했습니다.',
             '반복 측정에 사용할 5만 개, 6만 4천 개 오브젝트 장면을 구성했습니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: '서브메시 BVH, StructuredBuffer 인스턴싱, 계층 변환, Atlas Baker, 런타임 Impostor 경로를 구현하고 팀 게임잼 엔진에 통합했습니다.',
-        sourceLabel: '통합된 게임잼 저장소 열기',
+        evidenceStatus: '팀 엔진에 적용한 임포스터',
+        evidenceNote: '서브메시 BVH와 StructuredBuffer 인스턴싱, 계층 변환을 팀 엔진에 추가했습니다. 방향별 이미지를 만드는 Atlas Baker와 이를 이용해 임포스터를 그리는 셰이더도 연결했습니다.',
+        sourceLabel: '게임잼 저장소',
         troubleshootingEvidence: [
             {
                 kicker: 'Atlas 생성 오류 수정',
@@ -402,12 +393,12 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 summary: '일부 방향에서 카메라가 사과의 가장자리만 담았습니다. 정점 위치로 경계 상자를 다시 계산하고 촬영 범위에 여유를 뒀습니다. 위아래에서 찍을 때 쓰는 기준축과 행렬 전달 방식도 고쳤습니다.',
                 figures: [
                     {
-                        stage: '수정 전, 잘린 방향 캡처',
+                        stage: '수정 전',
                         alt: '방향별 칸 대부분에 사과의 가느다란 일부만 담긴 Octahedral Impostor atlas',
                         caption: '가운데 몇 줄을 제외하면 사과가 가느다란 선처럼 보입니다.'
                     },
                     {
-                        stage: '수정 후, 촬영 범위와 기준축 보정',
+                        stage: '촬영 범위와 기준축 수정 후',
                         alt: '수정 후 16행 16열로 배치된 방향별 사과 이미지',
                         caption: '수정 후에는 검은 배경을 제외한 픽셀이 5% 미만인 칸이 없었습니다.'
                     }
@@ -424,14 +415,14 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 tags: null,
                 figures: [
                     {
-                        stage: '전체 Mesh 캡처',
+                        stage: '전체 메시',
                         alt: '실행 HUD와 함께 사과 메시 5만 개를 렌더링하는 PerformanceEngine',
-                        caption: '오브젝트 5만 개 장면을 Full Mesh 경로로 렌더링한 화면입니다.'
+                        caption: '사과 5만 개의 메시를 그대로 그렸습니다.'
                     },
                     {
-                        stage: 'Impostor 캡처',
+                        stage: '임포스터',
                         alt: '실행 HUD와 함께 사과 Impostor 5만 개를 렌더링하는 PerformanceEngine',
-                        caption: '같은 장면을 Impostor 경로로 렌더링한 화면입니다.'
+                        caption: '같은 장면을 방향별로 미리 찍은 이미지로 그렸습니다.'
                     }
                 ],
                 facts: [
@@ -505,7 +496,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     },
     '06': {
         title: '안개와 데칼을 겹쳐 그릴 때의 투명도',
-        summary: 'Height Fog와 Linear Fog, 깊이 기반 Spotlight 투영을 구현했습니다. 안개가 뷰포트를 검게 만드는 문제를 추적해 RGB만 혼합하고 기존 Alpha는 유지하도록 수정했습니다.',
+        summary: '높이와 거리에 따라 안개가 달라지도록 하고 깊이 값으로 스포트라이트를 투영했습니다. 안개를 켜면 뷰포트가 검게 변해 혼합식을 확인한 뒤, 알파는 그대로 두고 RGB만 섞도록 고쳤습니다.',
         topic: '안개와 데칼',
         role: '안개와 투영 조명의 색상 혼합',
         objective: '안개가 짙어져도 에디터 화면이 검게 변하지 않도록 색상과 투명도를 따로 처리해야 했습니다.',
@@ -527,14 +518,14 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             'Fog와 Decal의 색상 혼합이 ImGui에서 사용하는 뷰포트 Alpha를 덮어쓰지 않도록 했습니다.',
             'Fog 구현 코드를 프로젝트 브랜치에 공개했습니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: '깊이 복원, 알파를 보존하는 Fog Blending, Spotlight Decal, 렌더 채널 수정을 구현해 Fog와 Decal Artifact를 해결했습니다.',
-        sourceLabel: 'Fog 구현 브랜치',
+        evidenceStatus: '안개와 데칼의 알파 값',
+        evidenceNote: '깊이 값으로 위치를 복원해 스포트라이트를 투영했습니다. 안개와 데칼을 그릴 때 화면이 검어지는 원인은 색상 채널을 하나씩 살펴보며 찾았습니다.',
+        sourceLabel: '안개 구현 브랜치',
         troubleshootingEvidence: [
             {
-                kicker: '초기 Fog 렌더링 문제',
-                title: '첫 Fog Pass에서 오브젝트는 Fog 색상으로 물들고 뷰포트 대부분은 검게 표시됐습니다.',
-                summary: 'Geometry에는 Fog 색상이 반영됐지만 에디터 뷰포트가 검게 표시됐습니다. Alpha Blending이 Render Target의 Alpha를 Fog Opacity로 덮어써 ImGui 배경이 드러난 것이 원인이었습니다. 기존 Scene Alpha를 보존하도록 Blend State를 수정하고, 원거리와 Sky 계산에서 비정상적인 수치가 나오지 않도록 처리했습니다.',
+                kicker: '안개 합성',
+                title: '안개를 켜면 뷰포트가 검게 변했습니다',
+                summary: '큐브에 안개색은 제대로 입혀졌습니다. 문제는 안개의 불투명도가 렌더 타깃의 알파 값을 덮어써 ImGui의 검은 배경이 비치는 것이었습니다. 기존 알파 값을 유지하도록 혼합식을 고치고 하늘과 먼 물체를 그릴 때 계산 결과가 유한한지도 검사했습니다.',
                 tags: ['Fog 렌더링 문제', '초기 fog pass', 'Viewport Alpha 문제', 'Far-depth 방어'],
                 figures: [
                     {
@@ -543,7 +534,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                         caption: '지평선과 하늘이 검게 표시됐습니다. 나중에 그리는 에디터 격자는 그대로 보입니다.'
                     },
                     {
-                        stage: 'Geometry 반영 확인',
+                        stage: '큐브에 적용된 안개',
                         alt: '주변 뷰포트는 검고 큐브에만 청회색 안개가 적용된 초기 Fog 화면',
                         caption: '큐브에는 안개 색상이 적용됐지만 주변 장면은 여전히 검게 표시됐습니다.'
                     }
@@ -557,18 +548,18 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 method: 'Fog Pass에서 RGB를 혼합하되 Destination Alpha는 보존하고, 원거리와 Sky 계산에는 유한값 검사를 추가했습니다.'
             },
             {
-                kicker: 'Fog 적용에 따른 가시성 변화',
-                title: 'Fog가 적용된 장면에서 메시가 가려지고 FogActor 아이콘만 남는 현상이 있었습니다.',
-                summary: 'Exponential Fog를 개발하는 과정에서 Scene Mesh가 가려지고 에디터의 FogActor Billboard만 남는 현상이 있었습니다. 두 화면은 Fog가 적용된 상태에서 메시의 가시성이 달라지는 모습을 보여 줍니다.',
+                kicker: '안개 농도',
+                title: '메시가 사라지고 FogActor 아이콘만 남은 화면',
+                summary: '지수 안개를 적용하는 도중 큐브와 구체가 완전히 가려졌습니다. 에디터에서 따로 그리는 FogActor 빌보드는 계속 보였습니다.',
                 tags: ['에디터 화면', 'Height Fog 적용', '가시성 변화', 'Week06'],
                 figures: [
                     {
-                        stage: 'Fog 적용, mesh 보임',
+                        stage: '메시가 보일 때',
                         alt: 'blue height fog가 적용된 상태에서 큰 cube와 sphere가 보이는 Week06 editor viewport',
                         caption: '안개로 장면의 색상과 대비가 약해졌지만 큐브와 구체는 보입니다.'
                     },
                     {
-                        stage: 'Fog 활성, mesh 보이지 않음',
+                        stage: '메시가 가려질 때',
                         alt: 'scene mesh는 보이지 않고 fog actor icon만 남은 blue height fog 상태의 Week06 editor viewport',
                         caption: '장면의 메시는 가려지고 에디터 표시용 FogActor Billboard만 남아 있습니다.'
                     }
@@ -577,9 +568,9 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 method: 'HeightFog는 거리에 따른 가시성을 불투명도로 변환하고, FogMaxOpacity로 최대값을 제한합니다.'
             },
             {
-                kicker: '지평선 Fog 경계 보정',
-                title: '하늘과 Geometry의 Fog 계산 방식이 달라 지평선에 뚜렷한 경계가 생겼습니다.',
-                summary: '파란 Fog Layer 위로 어두운 하늘이 남아 지평선 경계가 뚜렷하게 보였습니다. Sky에서 상수 색상을 반환하던 코드를 바꾸고, 복원한 Sky Ray에도 Geometry와 같은 Fog 함수를 적용했습니다. 이미지는 조정 과정에서 하늘의 Fog 반응이 달라지는 모습입니다.',
+                kicker: '지평선의 경계',
+                title: '하늘과 물체에 같은 안개 함수 적용하기',
+                summary: '지평선을 따라 파란 안개와 어두운 하늘이 갈라졌습니다. 하늘에 고정된 색을 쓰던 부분을 고쳐, 복원한 시선 방향에도 물체와 같은 안개 함수를 적용했습니다.',
                 tags: ['에디터 화면', '지평선 경계', 'Sky Ray 보정', '5ccad72'],
                 figures: [
                     {
@@ -593,7 +584,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                         caption: '카메라 위치와 화면 범위를 바꿔도 같은 경계가 보입니다.'
                     },
                     {
-                        stage: 'Sky 반응 조정 과정',
+                        stage: '하늘에 안개 적용',
                         alt: 'Grid 지평선 위 하늘까지 파란 Fog가 적용된 Week06 조정 화면',
                         caption: '하늘에도 Fog를 적용해 위쪽의 검은 영역을 없앴습니다.'
                     }
@@ -607,18 +598,18 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 method: 'InvViewProj로 Sky Ray를 복원하고, 선택된 Linear 또는 Exponential Fog 함수에 전달합니다.'
             },
             {
-                kicker: 'Decal Alpha 디버깅',
-                title: '색상 채널을 나눠 확인하며 Decal 주변이 검게 보이는 원인을 Render Target의 Alpha에서 찾았습니다.',
-                summary: 'Decal 주변이 검게 표시되는 문제를 R, G, B, A 채널별로 확인했습니다. 두 번째 화면은 RGB 출력을 확인하기 위해 적색을 더한 상태입니다. 기존 Alpha가 바뀌는 것을 확인하고 Blend State를 수정했습니다.',
+                kicker: '데칼의 알파 값',
+                title: '투영한 데칼 주변에 검은 영역이 생긴 이유',
+                summary: '데칼 주변이 검게 보여 R, G, B, A 채널을 차례로 확인했습니다. 두 번째 화면에서는 빨간색을 더해 빛이 닿는 범위를 확인했습니다. 렌더 타깃의 알파 값이 바뀌는 것을 보고 혼합식을 고쳤습니다.',
                 tags: ['에디터 화면', 'Alpha 오염', 'Blend State 수정', 'SpotLightDecal'],
                 figures: [
                     {
-                        stage: '검은 바깥 영역 증상',
+                        stage: '데칼 주변의 검은 영역',
                         alt: 'test surface에서 흰 projected response 주변에 dark ring이 보이는 Week06 spotlight decal 진단',
                         caption: 'Decal 주변의 검은 영역을 확인하고 렌더 타깃의 색상과 Alpha를 나눠 검사했습니다.'
                     },
                     {
-                        stage: 'Additive 색상 범위 확인',
+                        stage: '빨간색으로 표시한 투영 범위',
                         alt: 'floor 전반의 넓은 red additive contribution과 포화된 white cube가 보이는 Week06 spotlight decal 진단',
                         caption: '적색으로 표시해 바닥과 큐브 표면에 투영되는 RGB 범위를 확인했습니다.'
                     }
@@ -629,7 +620,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                     { label: '기록된 Git 상태', value: 'decfa685 이후', detail: '이 capture 사이와 이후에 추가 commit 없음' }
                 ],
                 trace: { label: 'RGB blending과 destination-alpha 보존 분리' },
-                method: 'Alpha를 보존하는 Blend State와 SpotLightDecal의 Additive 경로를 구현했습니다. Projection Decal에 해당 Blend State를 연결하는 작업은 팀원이 담당했습니다.'
+                method: '저는 기존 알파 값을 유지하는 혼합 설정을 만들고 SpotLightDecal에 색을 더하는 방식을 적용했습니다. 팀원은 이 설정을 투영 데칼에 연결했습니다.'
             }
         ],
         troubleshooting: [
@@ -644,8 +635,8 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             {
                 title: 'decal RGB는 유효하지만 blend 경로가 viewport alpha를 오염시킴',
                 symptom: 'projected response는 보였지만 viewport texture를 합성할 때 바깥 영역이 검게 변했습니다. output channel을 하나씩 확인한 결과 RGB lighting calculation이 아닌 alpha가 원인으로 격리됐습니다.',
-                cause: '일반 alpha blend equation이 destination alpha를 1 × SrcAlpha + 0 × DstAlpha로 기록했습니다. 따라서 fog 또는 decal pass가 RGB result는 올바르더라도 scene render target의 alpha를 교체할 수 있었고, 이후 ImGui가 손상된 alpha를 viewport composition에 사용했습니다.',
-                fix: '일반 translucent color용 AlphaBlendKeepAlpha state와 spotlight contribution용 Additive state를 만들었습니다. 둘 다 0 × SrcAlpha + 1 × DstAlpha로 destination alpha를 유지합니다. projection decal pass는 팀원이 재사용 state에 연결했으며 SpotLightDecal 경로에는 개인 additive integration을 사용했습니다.',
+                cause: '기존 식은 알파를 1 × SrcAlpha + 0 × DstAlpha로 계산했습니다. 안개와 데칼의 색이 제대로 보여도 장면의 알파는 덮어써졌고, ImGui는 이 값을 그대로 써서 화면을 합성했습니다.',
+                fix: '반투명 색상에는 AlphaBlendKeepAlpha를, 스포트라이트에는 Additive를 만들었습니다. 두 방식 모두 0 × SrcAlpha + 1 × DstAlpha로 기존 알파를 보존합니다. 팀원은 투영 데칼에 이 상태를 연결했고 저는 SpotLightDecal에 가산 혼합을 적용했습니다.',
                 result: '안개와 스포트라이트를 합성해도 뷰포트의 투명도가 유지됩니다. 제가 만든 혼합 설정을 팀원이 투영 데칼에도 연결했습니다.',
                 code: { context: 'FBlendStateManager::Create(), alpha-preserving state' }
             },
@@ -668,7 +659,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             {
                 title: 'fog pass가 가까운 geometry를 editor에서 투명하게 만듦',
                 symptom: 'fog pass 이후 camera 가까이의 pixel이 RGB lighting result는 유효한데도 검은 editor background로 보였습니다.',
-                cause: '기존 alpha blend state가 target alpha를 1 × SrcAlpha + 0 × DstAlpha로 계산했습니다. 따라서 fog가 render-target alpha를 fogOpacity로 교체했고, fogOpacity가 0에 가까운 near pixel을 ImGui가 투명하게 합성했습니다.',
+                cause: '알파 혼합식이 1 × SrcAlpha + 0 × DstAlpha여서 기존 알파가 fogOpacity로 바뀌었습니다. 가까운 곳에서는 이 값이 0에 가까워 ImGui가 해당 픽셀을 투명하게 그렸습니다.',
                 fix: 'fog color는 blend하면서 destination alpha를 보존하는 fog 전용 blend state를 추가하고 fog pass에만 연결했습니다.',
                 result: 'fog가 viewport opacity를 지우지 않고 scene color를 변경하므로 ImGui가 render target을 표시할 때 가까운 geometry가 계속 보입니다.',
                 code: { context: 'FBlendStateManager::Create()' }
@@ -699,8 +690,8 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             {
                 title: 'far-depth reconstruction이 fog blending에 non-finite 값을 전달할 수 있음',
                 symptom: '최초 full-screen fog prototype을 안정화하는 동안 depth-boundary code path가 sky 또는 far pixel에 정의되지 않은 world position과 opacity input을 만들 수 있었습니다.',
-                cause: 'ReconstructWorldPos가 near-zero 값을 guard하지 않고 homogeneous worldH.w로 나눴습니다. 이후 ray length, normalized direction, height exponent, accumulated density가 blend stage에 도달하기 전에 zero-length, infinite, NaN, negative, overflowed 값이 될 수 있었습니다.',
-                fix: 'homogeneous W와 유효하지 않은 ray length를 guard하고 exponential input을 clamp했습니다. fog integral을 0 이상이며 제한된 값으로 만들고 opacity를 saturate했으며, 최종 component에 NaN 또는 infinite가 남으면 discard했습니다.',
+                cause: 'ReconstructWorldPos가 동차 좌표의 worldH.w가 0에 가까울 때도 나눗셈을 했습니다. 그 결과 광선의 길이가 0이 되거나 방향과 안개 밀도를 구할 때 음수, 무한대, NaN이 생겼습니다. 높이에 따른 지수 계산에서는 오버플로도 발생했습니다.',
+                fix: '광선의 길이와 동차 좌표의 W를 먼저 검사했습니다. 지수 함수에 넣을 값과 안개 적분값의 범위를 제한하고 불투명도는 0에서 1 사이로 맞췄습니다. 그래도 무한대나 NaN이 남은 픽셀은 버렸습니다.',
                 result: '잘못된 far/sky reconstruction이 non-finite opacity 또는 color를 fog pass로 전달하지 않습니다.',
                 code: { context: 'ReconstructWorldPos() + GetExponentialHeightFog()' }
             }
@@ -711,7 +702,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             { label: 'far-depth 및 수치 fog guard' },
             { label: '재사용 가능한 alpha-preserving blend state' },
             { label: '스포트라이트 수정 브랜치 병합' },
-            { label: '개인 branch: spotlight cone 조건 및 additive-state binding' },
+            { label: '내 브랜치의 스포트라이트 범위 판정과 가산 혼합 설정' },
             { label: '팀원이 투영 데칼에 알파 보존 설정 적용' },
             { label: 'scene-depth 분리' },
             { label: 'fog 제거 시 mesh proxy list 유지' },
@@ -720,12 +711,12 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     },
     '07': {
         title: '에디터에서 조명 조절하기',
-        summary: '에디터에 배치한 조명이 실제 장면에 반영되도록 Light Component와 Scene Proxy를 Forward Renderer에 연결했습니다. Shader Hot Reload와 시간에 따라 바뀌는 태양광도 구현했습니다.',
+        summary: '에디터에서 조명을 옮기면 장면의 빛도 따라 움직이도록 Light Component와 Scene Proxy를 포워드 렌더러에 연결했습니다. 셰이더를 편집하는 즉시 다시 불러오는 기능과 시간에 따른 햇빛 변화도 구현했습니다.',
         topic: '조명',
         role: '편집기 조명과 렌더러 연결',
         objective: '에디터에서 빛의 위치와 색을 조절하면 결과가 장면에 바로 보여야 합니다.',
         contributions: [
-            'LightComponentBase와 LightSceneProxy를 Forward Renderer의 상수 버퍼에 연결했습니다. Light Actor, Billboard, 주변광과 디버그 표시도 구현했습니다.',
+            'LightComponentBase와 LightSceneProxy의 값을 포워드 렌더러의 상수 버퍼에 전달했습니다. 조명 액터와 빌보드, 주변광, 디버그 표시도 만들었습니다.',
             '공유 조명 함수와 Toon 셰이더의 Hot Reload를 추가하고, 렌더 상태와 GPU 리소스 누수를 수정했습니다.',
             '태양 궤도와 24시간 주광 변화, 고도에 따른 주변광, 하늘 색상을 구현했습니다. 캐시된 조명을 삭제할 때 남는 참조도 정리했습니다.'
         ],
@@ -736,11 +727,11 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
         ],
         flow: '에디터 Light Actor → Component, Scene Proxy → Forward Light Buffer → Material Lighting, Daylight 갱신',
         results: [
-            '다음 그림자 과제에서 사용할 조명 시스템을 구현했습니다.',
-            '조명 기능을 엔진의 Scene과 렌더링 경로에 통합했습니다.'
+            '이 조명 시스템을 바탕으로 다음 주에 그림자를 추가했습니다.',
+            '에디터에서 조명의 위치와 색을 조절하면 렌더러가 바로 반영합니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: 'Light Component/Proxy 경계, Forward Buffer Binding, Shader Hot Reload, 주광 제어, Light Resource 정리를 구현했습니다.',
+        evidenceStatus: '시간에 따른 햇빛 변화',
+        evidenceNote: '24시간 동안 태양이 움직이는 궤도를 계산하고, 태양의 고도에 맞춰 주변광과 하늘색을 바꿨습니다.',
         troubleshootingEvidence: [
             {
                 "title": "조명 적용",
@@ -758,8 +749,8 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             {
                 title: 'shader hot reload가 dependency를 누락하고 cached data를 무효화함',
                 symptom: '공유 lighting 또는 toon function 수정이 안정적으로 반영되지 않았고, reload 실패 시 shader state가 불안정해지거나 cache된 GPU resource가 leak될 수 있었습니다.',
-                cause: 'hot-reload dependency 경로가 모든 공유 lighting function을 포함하지 않았습니다. recompile 중 macro pointer가 CachedDefines 내부 string을 참조했지만 Create()가 해당 cache를 clear했고, renderer shutdown 시 UberShaderCache도 clear되지 않았습니다.',
-                fix: '공유 function/lighting dependency를 포함하고, recompile 전에 cache된 path, entry point, define string을 로컬 owned storage로 복사했습니다. 실패 시 이전 shader를 유지하고 shutdown 순서에서 uber-shader cache를 release했습니다.',
+                cause: '공유 조명 함수 일부가 변경 감지 대상에서 빠졌습니다. 재컴파일할 때는 매크로 포인터가 참조하던 CachedDefines의 문자열을 Create()에서 지웠습니다. 렌더러 종료 후에도 UberShaderCache가 남았습니다.',
+                fix: '공유 조명 함수를 감지 대상에 넣고 재컴파일 전에 경로와 진입점, 매크로 문자열을 복사했습니다. 컴파일에 실패하면 이전 셰이더를 계속 쓰고, 종료할 때 UberShaderCache를 해제했습니다.',
                 result: 'lighting variant가 유효한 input으로 reload되고 compile 실패가 working shader를 버리지 않은 채 보고되며 shader cache resource가 회수됩니다.',
                 code: { context: 'FShader::Recompile()' }
             },
@@ -796,23 +787,19 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     }
 };
 
-// Korean content overrides for gametechlab.js.
-// Source array mapping: Week08..Week14 === indices 7..13.
-// Merge nested arrays by index so URLs, hashes, file paths, snippets, and technology names
-// continue to fall back to the untouched English source data.
 window.GAME_TECH_LAB_KO_PART_08_14 = {
     '08': {
         sourceIndex: 7,
         week: '08',
         theme: 'Where There Is Light, There Is Also Shadow',
         title: '그림자 렌더링',
-        summary: '방향광과 스포트라이트, 포인트 라이트에 실시간 그림자를 추가했습니다. PCF/VSM 필터링을 적용하고 조명이 움직일 때 그림자 캐시를 갱신하도록 했습니다.',
+        summary: '방향광과 스포트라이트, 포인트 라이트에 실시간 그림자를 추가했습니다. PCF와 VSM 필터로 경계를 부드럽게 하고 조명이 움직이면 그림자 캐시를 갱신하도록 했습니다.',
         topic: '그림자',
         role: '그림자 필터와 캐시 갱신',
         objective: '조명이 움직일 때 그림자의 위치를 갱신하고, 경계가 계단처럼 보이는 현상을 줄여야 했습니다.',
         contributions: [
             '스포트라이트, 방향광의 그림자 깊이 렌더링을 구현했습니다. D3D11 리소스 상태와 상수 버퍼, Shadow Map 누수를 수정하고 그림자가 물체에서 떨어져 보이는 Peter-panning을 보정했습니다.',
-            '포인트 라이트의 Cube Shadow Map과 셰이더, VSM/PCF 필터를 구현했습니다. Cube Map 생성 설정과 샘플링 왜곡도 수정했습니다.',
+            '포인트 라이트 그림자를 큐브 맵에 그리는 셰이더와 VSM, PCF 필터를 구현했습니다. 큐브 맵을 생성할 때 쓰는 설정과 경계에서 생기는 왜곡도 고쳤습니다.',
             '그림자 후보의 우선순위와 컬링을 적용하고, 조명의 Mobility, Dirty Flag로 이동 시 캐시를 갱신하도록 했습니다. 에디터에서 이를 조절하는 기능도 추가했습니다.'
         ],
         implementation: [
@@ -822,11 +809,11 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         ],
         flow: '라이트별 후보 수집 → depth / cube shadow pass → PCF 또는 VSM 샘플링 → 캐시된 조명 결과',
         results: [
-            'Week07 조명 파이프라인에 실시간 그림자를 추가했습니다.',
+            '7주차에 만든 조명 아래에서 물체가 실시간으로 그림자를 드리웁니다.',
             '통합 프로젝트를 저장소에 공개했습니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: '방향광, Spotlight, Point Light Shadow Pass와 Cube Map, PCF/VSM Filtering, Culling, Cache 제어를 구현했습니다.',
+        evidenceStatus: '포인트 라이트의 그림자',
+        evidenceNote: '큐브 맵의 면이 바뀌는 곳에서 그림자가 끊겼습니다. 빛이 표면에 닿는 방향을 기준으로 PCF 샘플을 배치해 경계를 이었습니다.',
         troubleshootingEvidence: [
             {
                 "title": "방향광 그림자",
@@ -840,7 +827,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
                 ]
             }
         ],
-        sourceLabel: 'Week08 작성 커밋 열기',
+        sourceLabel: '8주차에 작성한 커밋',
         troubleshooting: [
             {
                 title: '포인트 라이트 그림자용 Cube SRV 설정 오류',
@@ -901,8 +888,8 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         sourceIndex: 8,
         week: '09',
         theme: '3rd Game Jam, Light, Camera, Action!',
-        title: 'Engine Dive의 Windows 실행 빌드',
-        summary: '에디터에서 실행하던 팀 게임을 별도 실행 파일로 옮기면서 장면과 에셋 경로를 정리했습니다. 빌드한 게임이 메뉴에서 스토리 장면까지 넘어가는지 확인했습니다.',
+        title: 'Engine Dive의 Windows 빌드',
+        summary: '팀 게임 Engine Dive를 에디터 없이 실행할 수 있도록 장면과 에셋 경로를 정리했습니다. Windows에서 실행 파일을 열고 메인 메뉴에서 스토리 장면까지 넘어가는지 확인했습니다.',
         topic: '실행 빌드',
         role: '에디터 없이 실행하는 게임 빌드',
         objective: '개발 도구가 없는 환경에서도 실행 파일이 필요한 장면과 에셋을 찾아 게임을 시작해야 합니다.',
@@ -918,41 +905,41 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         ],
         flow: '에디터 World → 바이너리 직렬화, Cook → 자산 복사, Stage → Shipping 실행 파일 → 런타임 카메라, 후처리',
         results: [
-            'Windows에서 패키징 실행 파일을 직접 실행하고 START에서 Story Scene으로 진입했습니다.',
-            'Cook된 Gameplay Level에서 Score, Distance, Log, Trace, Dump, Stability UI가 함께 동작했습니다.'
+            'Windows 실행 파일을 열고 메인 메뉴에서 START를 누르면 스토리 장면으로 넘어갑니다.',
+            '미리 변환한 레벨에서 점수와 이동 거리가 갱신됐고 로그, 트레이스, 덤프, 안정성 표시도 동작했습니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: 'Codex로 벤치마크와 빌드 도구의 초안을 만들었습니다. 실행 중 제 PC에만 맞는 경로를 찾아 수정했고, 배포용 빌드에 필요한 파일이 있는지와 프로그램 종료 코드를 검사하도록 했습니다.',
-        sourceLabel: 'Week09 작성 커밋 열기',
+        evidenceStatus: '제 PC에서만 동작하던 빌드 경로',
+        evidenceNote: '벤치마크와 빌드 도구를 실행하다가 제 PC의 폴더를 가리키는 경로를 찾아 고쳤습니다. 배포용 빌드에 필요한 파일이 있는지, 프로그램이 어떤 코드로 종료됐는지도 검사하도록 했습니다.',
+        sourceLabel: '9주차에 작성한 커밋',
         troubleshootingEvidence: [
             {
                 kicker: 'Shipping 빌드 실행',
-                title: '패키징 실행 파일이 Main Menu에서 Story와 Gameplay까지 이어집니다.',
-                summary: 'Stage된 Build를 Visual Studio 없이 실행하고 START에서 Story Scene을 거쳐 Cook된 Runner Level을 로드했습니다. Gameplay HUD와 Crash Dump 저장 경로도 같은 실행 흐름 안에서 동작합니다.',
+                title: '메인 메뉴에서 스토리와 플레이 장면까지',
+                summary: 'Visual Studio를 열지 않고 실행 파일을 시작했습니다. START를 누르면 스토리 장면을 거쳐 미리 변환해 둔 러너 레벨이 열립니다. 플레이 중에는 HUD를 확인하고 크래시 덤프를 저장할 수 있습니다.',
                 tags: ['실제 runtime 캡처', 'Shipping x64 빌드', 'Runtime 로그'],
                 figures: [
                     {
-                        stage: 'Checkpoint 01, 직접 실행',
+                        stage: '게임 실행',
                         alt: 'LunaticEngine standalone Shipping executable에서 Engine Dive main menu를 표시한 화면',
                         caption: '패키징한 실행 파일을 Visual Studio 밖에서 실행해 렌더러 초기화와 메인 메뉴 표시를 확인했습니다.'
                     },
                     {
-                        stage: 'Checkpoint 02, START 전환',
+                        stage: 'START 선택',
                         alt: 'START 선택 후 loading 전환을 표시하는 LunaticEngine standalone executable',
                         caption: 'START를 선택하면 로딩 화면으로 전환합니다.'
                     },
                     {
-                        stage: 'Checkpoint 03, Story Scene',
+                        stage: '스토리 장면',
                         alt: '대화와 진단 패널이 표시되는 패키징된 Engine Dive Story Scene',
-                        caption: 'START 경로가 Cook된 Story Scene으로 진입하고 Lua 기반 대화 흐름을 실행합니다.'
+                        caption: '스토리 장면을 불러오면 Lua 스크립트가 대화를 진행합니다.'
                     },
                     {
-                        stage: 'Checkpoint 04, Cooked Gameplay',
+                        stage: '러너 레벨',
                         alt: 'Player Ship, 장애물 코스, 대화, 점수 Telemetry가 표시되는 Engine Dive 패키징 Runner Level',
-                        caption: 'Player 조작, 장애물, 수집물, 대화와 Score, Distance, Log, Trace, Dump, Stability HUD가 함께 동작합니다.'
+                        caption: '러너 레벨의 조작과 장애물, 수집물, 대화를 확인했습니다. HUD에는 점수와 거리, 로그, 트레이스, 덤프, 안정성 정보가 표시됩니다.'
                     },
                     {
-                        stage: 'Checkpoint 05, Crash Dump',
+                        stage: '크래시 덤프',
                         alt: 'Crash Dump 파일 저장을 알리는 Windows Dialog와 Engine Dive Gameplay 화면',
                         caption: '게임 실행 중 패키징 빌드의 Saves/Dump 폴더에 .dmp 파일을 저장합니다.'
                     }
@@ -962,7 +949,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
                     { label: 'Crash 출력', value: 'Saves/Dump/*.dmp', detail: 'Runtime 진단 경로' }
                 ],
                 trace: { label: 'Shipping 실행 로그' },
-                method: '패키징한 Engine Dive에서 메뉴의 START를 거쳐 StoryScene으로 진입하며, Scene 로딩과 초기화 과정은 Shipping Log에 기록합니다.'
+                method: 'Shipping 로그에는 메인 메뉴에서 START를 누른 뒤 StoryScene을 불러오고 초기화한 과정이 남습니다.'
             }
         ],
         troubleshooting: [
@@ -1027,14 +1014,14 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         week: '10',
         theme: 'More Than Just Weight',
         title: '뼈의 움직임에 맞춘 캐릭터 스키닝',
-        summary: 'FBX 캐릭터를 엔진에서 렌더링하고 본을 선택할 수 있도록 Skeletal Mesh Component와 CPU Skinning을 구현했습니다. Bind Pose를 보정하고 Morph Target 갱신도 추가했습니다.',
+        summary: 'FBX 캐릭터를 그리는 Skeletal Mesh Component와 CPU 스키닝을 구현하고 뼈를 선택하는 기능을 추가했습니다. 기본 자세를 보정하고 Morph Target 값이 바뀌면 메시도 갱신하도록 했습니다.',
         topic: '스키닝',
         role: '캐릭터 메시 변형과 뼈 선택',
         objective: '캐릭터를 그린 상태에서 뼈를 선택하고 자세를 바꾸면 메시도 함께 움직여야 합니다.',
         contributions: [
             'USkeletalMeshComponent와 Scene Proxy, FSkeletalMesh 래퍼를 만들고 CPU Skinning을 연결했습니다.',
             'Rigid Bind와 비계층 Bone 처리, 동적 메시, 경계 상자 갱신, Show Flag와 경계 상자 피킹을 추가했습니다.',
-            'FBX Cluster의 Bind Pose 정렬을 보정했습니다. Bone 래스터화, 피킹과 Morph Target, 텍스처 SRV 복구도 구현했습니다.'
+            'FBX 클러스터를 기준으로 바인드 포즈를 맞췄습니다. 본을 화면에 그리고 선택하는 기능과 모프 타깃을 구현하고, 텍스처의 SRV도 복구했습니다.'
         ],
         implementation: [
             'Skeletal Mesh Component, Scene Proxy, FSkeletalMesh 리소스, CPU Skinning',
@@ -1046,12 +1033,12 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             '가져온 Skeletal Asset을 컴포넌트와 렌더러에 연결했습니다.',
             'Blender/FBX의 Bind 데이터 불일치로 자세가 90도 돌아가는 문제를 해결했습니다.'
         ],
-        evidenceStatus: '구현 내용',
+        evidenceStatus: '캐릭터의 기본 자세',
         evidenceNote: '캐릭터의 기본 자세를 맞춘 뒤 뼈를 선택하고 표정에 따른 메시 변화를 확인했습니다.',
         troubleshootingEvidence: [
             {
                 title: 'Skeletal Mesh 에디터',
-                summary: '팀에서 개발한 10주차 엔진의 실행 화면입니다.',
+                summary: '팀이 만든 10주차 엔진에서 FBX 캐릭터를 열었습니다.',
                 figures: [
                     {
                         stage: 'Bone 계층과 Transform',
@@ -1061,13 +1048,13 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
                 ]
             }
         ],
-        sourceLabel: 'Week10 작성 커밋 열기',
+        sourceLabel: '10주차에 작성한 커밋',
         troubleshooting: [
             {
                 title: 'Blender FBX의 Skeleton이 90도 돌아가는 문제',
-                symptom: '일부 Blender/FBX 6.x Skeletal Mesh에서 Bone과 스키닝 정점이 메시 기준으로 약 90도 돌아가 표시됐습니다.',
-                cause: 'Importer가 Skin Cluster의 Transform, TransformLink 행렬과 값이 달라도 Scene의 BindPose 데이터를 사용했습니다. 실제 스키닝에 필요한 메시, Bone의 바인드 변환은 두 Cluster 행렬을 기준으로 해야 했습니다.',
-                fix: '메시의 바인드 행렬을 구할 때 Cluster의 Transform/TransformLink를 우선했습니다. Blender Armature Root 제거를 처리하고, 기존 .skm 캐시가 재생성되도록 Skeletal Bake 버전을 올렸습니다.',
+                symptom: 'Blender에서 만든 일부 FBX 6.x 메시를 불러오면 본과 스키닝한 정점이 메시 기준으로 약 90도 돌아가 있었습니다.',
+                cause: '임포터는 장면의 BindPose 값을 사용했습니다. 이 값이 스킨 클러스터의 Transform, TransformLink와 다른 경우 메시와 본의 기준 자세가 어긋났습니다.',
+                fix: '바인드 행렬을 구할 때 클러스터의 Transform과 TransformLink를 우선하고 Blender의 Armature 루트를 제거하는 경우도 처리했습니다. 기존 .skm 캐시를 다시 만들도록 Skeletal Bake 버전도 올렸습니다.',
                 result: '가져온 Reference Skeleton과 스키닝 행렬이 원본 메시의 바인드 자세에 맞도록 수정했습니다.',
                 code: { context: 'FFbxSkeletonImporter::TryGetFirstMeshBindMatrix()의 cluster bind transform 해석' }
             },
@@ -1123,7 +1110,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         week: '11',
         theme: "Let's Go, Move!",
         title: 'FBX 애니메이션 불러오기',
-        summary: '메시를 다시 가져오지 않고도 다른 애니메이션을 재생하는 과제였습니다. FBX에서 동작을 읽고 대상 캐릭터의 뼈와 연결할 때 호환성을 검사하는 작업을 맡았습니다.',
+        summary: '메시를 다시 가져오지 않고 애니메이션만 바꿔 재생할 수 있게 했습니다. 저는 FBX에서 동작을 읽고 캐릭터의 뼈대와 맞는지 검사하는 부분을 맡았습니다.',
         topic: '애니메이션',
         role: '애니메이션 로딩과 뼈 대응 검사',
         objective: '같은 캐릭터에 여러 애니메이션을 연결할 때 뼈의 순서와 계층이 맞는지 먼저 검사해야 합니다.',
@@ -1141,8 +1128,8 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             '캐릭터의 메시를 다시 불러오지 않고 애니메이션만 교체할 수 있습니다.',
             '한 번 저장한 동작을 편집기와 게임에서 같은 파일로 재생합니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: '가져온 애니메이션을 편집기에서 열고 같은 에셋을 게임에서 재생하는 과정입니다.',
+        evidenceStatus: '애니메이션 호환성',
+        evidenceNote: '이름이 같은 뼈는 잘못 연결될 수 있어 파일에서 읽은 뼈와 캐릭터의 뼈가 어떻게 짝지어졌는지 로그로 남겼습니다.',
         troubleshootingEvidence: [
             {
                 title: '애니메이션 에디터',
@@ -1217,7 +1204,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         week: '12',
         theme: 'Dance of the Dust',
         title: '파티클 편집기와 재생 시스템',
-        summary: '파티클 효과를 복제하면 두 효과가 내부 데이터를 공유하는 문제가 있었습니다. 복사할 때 별도 데이터를 만들고 저장한 효과를 다시 열 때 참조를 복원하도록 수정했습니다.',
+        summary: '파티클 효과를 복제한 뒤 설정을 바꾸면 원본까지 달라졌습니다. 복사본이 별도 데이터를 쓰게 하고 저장한 효과를 다시 열면 에셋 참조를 복원하도록 고쳤습니다.',
         topic: '파티클',
         role: '파티클 편집과 게임 내 재생',
         objective: '파티클 효과를 복제한 뒤 복사본을 수정해도 원본은 그대로 남아야 합니다.',
@@ -1236,8 +1223,8 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             '파티클 효과를 복제한 뒤 복사본의 설정을 독립적으로 편집할 수 있습니다.',
             '편집 가능한 설정과 게임에서 재생할 데이터를 분리했습니다.'
         ],
-        evidenceStatus: '구현 내용',
-        evidenceNote: '편집기에서 파티클 효과를 복제하고 설정을 수정해 재생하는 과정입니다.',
+        evidenceStatus: '편집 중인 파티클 미리 보기',
+        evidenceNote: '설정을 바꾸면 재생 중인 효과에도 새 LOD 데이터를 적용합니다.',
         troubleshootingEvidence: [
             {
                 title: '파티클 에디터',
@@ -1312,7 +1299,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         week: '13',
         theme: 'Understanding Focus and Force in 3D World, Two DOF Techniques',
         title: '물리 충돌체 편집기',
-        summary: '캐릭터 메시에서 충돌체를 생성하고 뷰포트에서 선택해 수정하는 Physics Asset 편집 도구를 만들었습니다.',
+        summary: '캐릭터 메시에서 충돌체를 자동으로 만드는 Physics Asset 편집기를 개발했습니다. 뷰포트에서 충돌체를 선택해 크기와 위치를 바꿀 수 있습니다.',
         topic: '충돌체',
         role: '충돌체 생성과 뷰포트 편집',
         objective: '캐릭터 위에서 충돌체를 선택하고 위치와 크기를 조절할 수 있어야 합니다.',
@@ -1328,17 +1315,17 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         ],
         flow: 'Skeletal Mesh → Physics Body 생성 → 뷰포트 선택, Gizmo 편집 → Physics Asset 저장',
         results: [
-            'Physics Asset을 생성하고 편집하는 기능을 하나의 도구로 구현했습니다.',
-            'Body 생성부터 Transform 편집, 충돌 동작과 Physical Material 설정까지 연결했습니다.'
+            '편집기에서 캐릭터의 뼈를 기준으로 충돌체를 생성합니다.',
+            '생성한 충돌체의 위치와 크기를 조정하고 충돌 규칙과 물리 머티리얼을 지정할 수 있습니다.'
         ],
-        evidenceStatus: '구현 내용',
+        evidenceStatus: '캐릭터와 충돌체 맞추기',
         evidenceNote: '충돌체를 선택해 크기와 위치를 바꾸고, 변경한 범위가 캐릭터와 맞는지 확인했습니다.',
-        sourceLabel: 'Week13 작성 커밋 열기',
+        sourceLabel: '13주차에 작성한 커밋',
         troubleshootingEvidence: [
             {
-                kicker: 'Physics Preview 실행 데이터',
-                title: 'Physics Preview의 Body 크기와 Bone Scale을 로그로 확인할 수 있도록 했습니다.',
-                summary: 'Physics Preview에서 생성된 Sphyl Body 6개를 반지름, 길이, Bone Scale에 맞춰 그립니다. 크기 문제를 추적할 수 있도록 해당 값을 로그에도 남겼습니다.',
+                kicker: '물리 미리보기',
+                title: '충돌체 크기를 계산할 때 쓴 값',
+                summary: '미리보기에서 Sphyl 충돌체 6개를 그렸습니다. 크기가 맞지 않을 때 원인을 찾을 수 있도록 반지름과 길이, 뼈의 배율을 로그에 남겼습니다.',
                 tags: ['실행 로그', 'Physics Body 구성', '사례 01'],
                 facts: [
                     { label: '기록된 body', value: '6개', detail: 'Pelvis 및 좌우 leg chain' },
@@ -1397,7 +1384,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         week: '14',
         theme: 'Final Game Jam, The Stage Is Set. Let the Game Begin!',
         title: '최종 게임 통합과 제작 도구',
-        summary: '장면이 바뀔 때 점수와 UI가 이어지도록 했습니다. 처음 플레이할 때는 도입 연출을 보여 주고 재시작할 때는 바로 플레이할 수 있게 건너뛰었습니다.',
+        summary: '팀 게임 Cyber Runner에서 장면이 바뀌어도 점수와 전투 UI가 이어지도록 했습니다. 첫 플레이 때는 도입 연출을 보여 주고 재시작할 때는 건너뛰게 했습니다.',
         topic: '게임 통합',
         role: '장면 전환과 전투 UI 연동',
         objective: '도입 연출이 먼저 끝나도 다음 장면의 로딩이 끝날 때까지 화면이 비지 않아야 합니다.',
@@ -1413,62 +1400,62 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         ],
         flow: 'Unreal Scene, UI 자산 → 자체 Import, 런타임 연결 → 게임 진행, 점수 집계 → Cutscene, Audio, 엔딩',
         results: [
-            '에디터에서 제작한 콘텐츠와 엔진 시스템을 연결해 플레이 가능한 게임으로 완성했습니다.',
-            '전투, 점수, Scene 전환, 재시작, Cutscene에 필요한 UI와 피드백을 구현했습니다.'
+            'Unreal에서 가져온 도쿄 장면과 보스전을 메뉴에서 엔딩 크레딧까지 연결했습니다.',
+            '전투 중 점수와 체력을 표시하고 장면 전환과 재시작에 맞춰 UI와 연출을 바꿨습니다.'
         ],
-        evidenceStatus: '구현 내용',
+        evidenceStatus: '로딩과 도입 연출',
         evidenceNote: '도입 연출과 로딩이 끝나면 전투 화면으로 넘어갑니다. 재시작할 때는 도입부를 건너뜁니다.',
-        sourceLabel: 'Week14 작성 커밋 열기',
+        sourceLabel: '14주차에 작성한 커밋',
         troubleshootingEvidence: [
             {
-                title: 'Final Game Jam에서 메뉴부터 보스전과 엔딩 크레딧까지 완성했습니다.',
-                summary: 'Cyber Runner는 자체 엔진으로 제작한 게임입니다. 모드 선택과 필름 카운트다운에서 Tokyo 레벨의 Ascendant 보스전, HP, Core, Chain, Burst 표시, 4인 팀의 엔딩 크레딧까지 이어집니다.',
+                title: 'Cyber Runner의 메뉴와 보스전',
+                summary: '네 명이 자체 엔진으로 만든 게임입니다. 모드를 선택하면 필름 카운트다운 뒤에 도쿄에서 Ascendant 보스전이 시작됩니다. 화면에는 HP와 Core, Chain, Burst가 표시되고 게임을 마치면 팀원 네 명의 크레딧이 나옵니다.',
                 figures: [
                     {
-                        stage: 'Main Menu',
+                        stage: '메인 메뉴',
                         alt: 'Start Game, Training Map, Credits, Exit 항목이 있는 Cyber Runner Main Menu',
-                        caption: '최종 RmlUi 흐름에서 본 게임, Training Map, Credits, Exit 경로를 선택할 수 있습니다.'
+                        caption: 'RmlUi로 만든 메뉴에서 본 게임과 Training Map을 시작하거나 크레딧을 보고 종료할 수 있습니다.'
                     },
                     {
-                        stage: 'Film Countdown',
+                        stage: '필름 카운트다운',
                         alt: 'Gameplay 진입 전 숫자 2를 표시하는 Cyber Runner Film Countdown',
-                        caption: 'Film Leader 전환이 비동기 Scene 준비 구간을 덮은 뒤 Gameplay로 제어권을 넘깁니다.'
+                        caption: '장면을 비동기로 불러오는 동안 필름 카운트다운을 보여 주고, 준비가 끝나면 플레이어에게 조작을 넘깁니다.'
                     },
                     {
-                        stage: 'Boss Encounter',
+                        stage: '보스전 시작',
                         alt: '완성된 Tokyo Level에서 Ascendant Boss와 마주한 Cyber Runner Player Character',
                         caption: '전투 시작 화면에 가져온 도시 배경과 보스, 플레이어 HP, Boss Core, Chain, Burst UI를 함께 표시합니다.'
                     },
                     {
-                        stage: 'Combat Feedback',
+                        stage: '전투 중 표시',
                         alt: 'Attack Telegraph, Enemy, Chain Counter, HP, Core, Burst UI가 표시되는 Cyber Runner Boss Combat',
                         caption: '전투 중 공격 예고와 피해, 적 무리, Chain, Boss Core, 플레이어 HP, Burst Charge 표시를 갱신합니다.'
                     },
                     {
-                        stage: '4인 팀 Ending Credits',
+                        stage: '엔딩 크레딧',
                         alt: 'Team Member 04 조상현을 포함한 Cyber Runner Ending Credits',
-                        caption: '엔딩에서 4인 팀의 크레딧을 표시하며, 조상현은 Team Member 04로 기재돼 있습니다.'
+                        caption: '팀원 네 명의 이름이 나옵니다. Team Member 04에 제 이름인 조상현이 적혀 있습니다.'
                     }
                 ]
             },
             {
                 kicker: '필름 카운트다운 UI',
-                title: '게임 흐름에 맞는 다층 전환 화면으로 카운트다운을 완성했습니다.',
-                summary: 'RmlUi와 Lua로 필름 영사기 형태의 카운트다운을 만들었습니다. 숫자와 회전 부채꼴, 필름 구멍, 그레인, 비네트 효과를 조합했습니다. 아래는 초기 구현부터 배치 조정을 거친 최종 화면입니다.',
+                title: '로딩 화면에 필름 영사기 효과 넣기',
+                summary: 'RmlUi와 Lua로 카운트다운을 만들었습니다. 숫자 위로 부채꼴이 회전하고 양쪽 필름 구멍이 움직입니다. 화면에는 그레인과 비네트 효과를 더했습니다.',
                 tags: ['RmlUi + Lua', '필름 카운트다운', '런타임 UI'],
                 figures: [
                     {
-                        stage: '초기 Countdown 구현',
-                        alt: 'sepia film strip, sprocket hole, ring, crosshair, single sweep line, Picture Start label, 숫자 3이 표시된 Week14 초기 in-engine film countdown prototype',
-                        caption: '첫 3→2→1 구현은 회전 Sweep Line과 초기 Film Frame 처리를 사용했습니다.'
+                        stage: '첫 카운트다운',
+                        alt: '세피아색 필름과 톱니 구멍, 원, 십자선, 회전하는 선 위에 Picture Start와 숫자 3을 표시한 초기 카운트다운 화면',
+                        caption: '처음에는 필름 테두리 안에서 선이 회전하며 숫자가 3에서 1까지 줄어들었습니다.'
                     },
                     {
-                        stage: 'Layout 분리 진단',
+                        stage: '화면 크기에 따른 배치',
                         alt: 'responsive outer circle, inner circle, crosshair guide만 표시한 Week14 film countdown UI layout 진단 화면',
                         caption: '중심점과 안쪽, 바깥쪽 원, 십자선을 따로 표시하며 화면 크기에 따른 배치를 조정했습니다.'
                     },
                     {
-                        stage: '최종 Runtime 상태',
+                        stage: '게임에 적용한 카운트다운',
                         alt: 'sepia film gate, sprocket hole, grain, sweep arm, Picture Start label, 숫자 5가 표시된 Week14 완성 film countdown UI',
                         caption: '숫자 5부터 시작하는 최종 화면에 부채꼴 회전과 움직이는 필름 구멍, 그레인, 비네트 효과를 적용했습니다.'
                     }
@@ -1478,48 +1465,48 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
                     { label: 'Sweep 우회 구현', value: '33 frames', detail: 'fdaa6f7의 raster sector sequence' }
                 ],
                 trace: { label: 'RmlUi sector-animation 우회 구현' },
-                method: '세 화면은 초기 Countdown, 반응형 Guide Layout, 최종 Layered Runtime 상태를 순서대로 보여 줍니다.'
+                method: '초기 화면과 배치를 확인하던 화면, 게임에 적용한 화면을 차례로 비교했습니다.'
             },
             {
-                kicker: 'Week14 씬 배치 완료',
-                title: 'Tokyo 레벨의 씬 배치를 완료했습니다.',
-                summary: '건물과 교통 구조물을 하나의 Scene에 배치해 Tokyo 레벨을 구성했습니다. 아래 트러블슈팅에는 Import 과정에서 배치와 방향을 바로잡은 내용을 정리했습니다.',
+                kicker: '14주차 레벨 작업',
+                title: '도쿄의 건물과 도로 배치',
+                summary: '건물과 교통 시설, 도로를 한 장면에 모았습니다. 가져올 때 기울어진 구조물은 위치와 방향을 다시 맞췄습니다.',
                 figures: [
                     {
-                        stage: '씬 배치 완료',
+                        stage: '완성한 도쿄 장면',
                         alt: '건물과 교통 구조물, 거리 규모 구조가 정렬된 Week14 Tokyo 최종 씬 배치',
-                        caption: '건물 볼륨, 교통 구조물, 거리 규모 구조가 최종 배치된 상태입니다.'
+                        caption: '도로를 따라 건물과 교통 시설이 들어선 모습입니다.'
                     }
                 ]
             },
             {
-                kicker: '사례 02 첨부, Import 과정과 결과',
-                title: 'Import 배치와 방향을 점검한 과정과 정상 결과입니다.',
-                summary: '흩어진 Import를 하나의 Level로 조립하고 구조물 배치와 방향을 점검했습니다. 마지막 Unreal Editor 화면은 Tokyo 레벨이 정상 배치되고 선택한 Static Mesh의 Rotation 0°, Scale 1.0이 유지된 결과입니다.',
+                kicker: '도쿄 레벨 가져오기',
+                title: '기울어진 건물과 도로 바로잡기',
+                summary: '처음에는 불러온 구조물들이 흩어지고 일부는 기울어져 있었습니다. 위치와 방향을 맞춘 뒤 Unreal Editor에서 선택한 정적 메시의 회전이 0°, 배율이 1.0인지 확인했습니다.',
                 tags: ['작업 과정', 'Scene Import', 'Transform 검증'],
                 figures: [
                     {
-                        stage: '과정 01, 흩어진 초기 배치',
+                        stage: '처음 불러온 장면',
                         alt: '배치 완료 전 scene mesh가 에디터 화면 전체에 흩어져 있는 Week14 Tokyo import 과정',
-                        caption: 'Import된 건물 모듈과 표면을 하나의 레벨로 조립하는 중인 상태입니다.'
+                        caption: '건물 모듈과 표면이 아직 흩어져 있습니다.'
                     },
                     {
-                        stage: '과정 02, 구조물 배치 점검',
+                        stage: '구조물 배치 확인',
                         alt: 'Tokyo 씬 조립 중 교통 구조물과 건물 표면의 배치 및 방향을 확인한 Week14 에디터 화면',
-                        caption: '교통 모듈과 건물 표면을 가까이 확인하며 배치 위치와 방향을 점검한 상태입니다.'
+                        caption: '교통 시설과 건물 표면을 가까이에서 보며 위치와 방향을 맞췄습니다.'
                     },
                     {
-                        stage: '과정 03, 방향 문제 진단',
+                        stage: '기울어진 화면',
                         alt: 'transform 검사 중 import된 Tokyo scene이 옆으로 기울어진 모습을 보여 주는 custom engine editor',
-                        caption: '기울어진 Tokyo_Current viewport에서 import 방향 문제를 확인했습니다.'
+                        caption: 'Tokyo_Current 뷰포트에서 거리가 기울어져 보였습니다.'
                     },
                     {
-                        stage: '과정 04, 방향 검증',
+                        stage: '방향 확인',
                         alt: 'Tokyo Verify Train scene에서 바로 선 Tokyo 거리를 보여 주는 custom engine editor',
-                        caption: '전용 Tokyo_Verify_Train scene에서 import된 거리 구조가 바로 서는지 확인했습니다.'
+                        caption: 'Tokyo_Verify_Train 장면에서 불러온 거리가 바로 섰는지 확인했습니다.'
                     },
                     {
-                        stage: '정상 Import 결과, Unreal Editor',
+                        stage: 'Unreal Editor에서 확인한 결과',
                         alt: '건물과 도로, 식생이 올바른 방향으로 배치되고 Static Mesh가 선택된 Tokyo 레벨의 Unreal Editor 화면',
                         caption: 'Tokyo 레벨의 건물, 도로, 식생이 올바른 방향으로 배치되고, 선택한 Static Mesh의 Rotation 0°, Scale 1.0을 확인했습니다.'
                     }
@@ -1527,27 +1514,27 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             },
             {
                 kicker: 'Decal, Foliage 렌더링 수정',
-                title: 'Mask Sampling과 Pre-depth Routing을 고쳐 Decal과 나뭇잎 주변의 사각형 배경을 제거했습니다.',
-                summary: 'Masked Foliage는 투명도를 반영하지 않는 Pre-depth Pass에 들어가 있었고, Grayscale Decal Texture는 항상 불투명한 합성 Alpha를 읽고 있었습니다. Masked Foliage를 해당 Pass에서 제외하고 Decal Coverage를 실제 Grayscale Channel에서 계산하도록 수정했습니다.',
+                title: '데칼과 나뭇잎 주변에 남던 사각형',
+                summary: '나뭇잎은 투명도를 무시하는 깊이 패스에 들어갔고 흑백 데칼은 항상 불투명한 알파 값을 읽고 있었습니다. 마스크가 있는 나뭇잎은 이 패스에서 빼고, 데칼은 텍스처에 저장된 회색조 값으로 표시 범위를 정했습니다.',
                 tags: ['Alpha Mask', 'Pre-depth', 'Decal Coverage'],
                 figures: [
                     {
-                        stage: 'Foliage 결함',
+                        stage: '나뭇잎',
                         alt: 'green leaf 주변에 옅은 card 배경이 보이는 masked foliage 수정 전 import된 Tokyo tree',
-                        caption: '서로 교차하는 leaf card의 투명 부분이 깨끗한 foliage cutout으로 처리되지 않고 그대로 보입니다.'
+                        caption: '잎사귀를 그린 두 평면이 교차하는 곳에 투명해야 할 부분까지 보입니다.'
                     },
                     {
-                        stage: 'Decal 결함',
+                        stage: '데칼',
                         alt: 'pink marking 주변에 사각형 배경이 보이는 grayscale coverage 수정 전 선택된 Tokyo ground decal',
-                        caption: '분홍색 사각형 배경이 렌더링 결함이며 흰 Outline은 Editor Selection 표시입니다.'
+                        caption: '분홍색 사각형이 잘못 그려진 부분입니다. 흰 테두리는 에디터에서 선택했다는 표시입니다.'
                     }
                 ],
                 trace: { label: '수정 후 Coverage, Depth Routing' }
             },
             {
                 kicker: 'Blocking Volume 단위 보정',
-                title: '충돌 볼륨의 Scale Field와 World Matrix가 같은 Meter 단위를 사용하도록 수정했습니다.',
-                summary: 'Exporter가 Centimeter 기반 Bounds와 Meter 기반 배치 데이터를 섞어 사용해 충돌 볼륨이 100배 커졌습니다. Matrix Override에도 Meter로 변환한 Scale을 전달해 크기를 바로잡았습니다.',
+                title: '충돌 볼륨이 100배 커진 이유',
+                summary: '내보내기 도구에서 경계 상자는 센티미터로, 배치는 미터로 계산했습니다. 월드 행렬을 덮어쓸 때도 배율을 미터로 변환해 크기를 바로잡았습니다.',
                 tags: ['Scene Import', '단위 변환', 'World Matrix'],
                 facts: [
                     { label: '단위 보정', value: 'cm → m', detail: 'World Matrix Scale을 100분의 1로 변환' }
@@ -1556,8 +1543,8 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             },
             {
                 kicker: '비동기 Scene 전환',
-                title: 'Cutscene 이후 로딩을 기다린 뒤 Tokyo_Current로 전환합니다.',
-                summary: 'Cutscene이 끝나도 Scene 로딩이 완료될 때까지 기다린 뒤 전환합니다. Tokyo_Current가 준비되기 전에 플레이가 시작되는 것을 막았습니다.',
+                title: '도입 연출이 로딩보다 먼저 끝날 때',
+                summary: '연출이 끝나도 Tokyo_Current를 불러오는 동안은 전환을 보류했습니다. 장면이 준비됐다는 신호를 받으면 플레이를 시작합니다.',
                 tags: ['패키징 빌드', '비동기 로딩', '사례 01'],
                 facts: [
                     { label: 'Transition 순서', value: 'Wait → Ready → Commit', detail: 'Tokyo_Current Packaged 실행' }
@@ -1567,14 +1554,14 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             },
             {
                 kicker: 'Clear Time 저장',
-                title: '플레이 완료 시간을 Clear Score와 Scoreboard에 함께 저장했습니다.',
-                summary: '완료한 플레이의 85.688초 기록을 Clear Score 파일과 Scoreboard에 각각 저장했습니다. Scene이 전환된 뒤에도 같은 기록을 사용할 수 있습니다.',
+                title: '장면 전환 뒤에도 남는 클리어 시간',
+                summary: '이번 플레이에서 걸린 시간은 85.688초였습니다. 점수 파일과 순위표에 같은 기록을 남겨 다음 장면에서도 불러올 수 있게 했습니다.',
                 tags: ['Clear Time 저장', '점수 저장', '사례 01'],
                 facts: [
                     { label: '저장된 값', value: '85.688 sec', detail: 'LastClearScore.txt = GameFlowScoreboard.tsv' }
                 ],
                 trace: { label: '저장된 Clear Time' },
-                method: '이번 플레이의 85.688초 기록이 LastClearScore.txt와 GameFlowScoreboard.tsv에 각각 저장됐습니다.'
+                method: 'LastClearScore.txt와 GameFlowScoreboard.tsv에 저장된 시간을 대조했습니다.'
             },
         ],
         troubleshooting: [
@@ -1666,7 +1653,7 @@ window.GAME_TECH_LAB_KO = {
 window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     '02': {
         0: {
-            title: 'SkySphere의 렌더링 순서와 깊이, 노멀 처리 오류',
+            title: '하늘이 장면을 가리거나 사라지던 이유',
             symptom: 'SkySphere가 장면을 가리거나 깊이 쓰기를 끄면 사라졌고, 크기에 따라 그라데이션이 일그러졌습니다.',
             cause: '일반 불투명 메시와 같은 순서로 정렬했고, 깊이 쓰기 옵션이 깊이 검사까지 껐습니다. 셰이더에는 크기 변환이 적용된 안쪽 방향 노멀이 전달됐습니다.',
             fix: '깊이 검사는 유지하고 쓰기만 끈 배경용 메시로 분리했습니다. 그라데이션은 정규화된 월드 방향으로 계산하도록 바꿨습니다.',
@@ -1675,7 +1662,7 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '03': {
         1: {
-            title: '피킹 좌표와 선택 하이라이트의 깊이 비교 오류',
+            title: '커서로 선택하기 어려웠던 얇은 메시와 사라진 강조 표시',
             symptom: '커서가 얇은 메시를 선택하지 못하고, Gizmo가 Base Pass와 같은 깊이에 있을 때 하이라이트가 사라졌습니다.',
             cause: '피킹 Ray가 픽셀 모서리에서 시작했고, 하이라이트 Pass의 깊이 비교가 같은 깊이를 허용하지 않았습니다.',
             fix: 'Half-pixel Offset으로 픽셀 중심을 사용하고, 하이라이트 Pass가 같은 깊이도 허용하도록 변경했습니다.',
@@ -1684,14 +1671,14 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '04': {
         1: {
-            title: 'OBJ 반복 파싱과 중복 정점, Material 탐색',
+            title: 'OBJ를 열 때마다 반복되던 파싱과 정점 생성',
             symptom: '처음 로드할 때마다 OBJ 텍스트를 다시 파싱했고, 면의 꼭짓점을 확장하면서 정점과 Material 탐색이 중복됐습니다.',
             cause: '유효성을 검사할 Binary 포맷이 없었고, Importer가 모든 꼭짓점을 다시 만들면서 Material을 선형 탐색했습니다.',
             fix: '버전 정보가 있는 .dasset 헤더와 바이너리 읽기, 쓰기를 추가했습니다. 같은 정점은 인덱스를 공유하고, Material 검색은 한 번의 순회로 줄였습니다.',
             result: '저장된 Binary Asset은 텍스트 파싱을 건너뛰고, 메시 생성 과정의 중복 작업도 줄였습니다.'
         },
         2: {
-            title: 'Scene 재로드 후 메시 상태 손실과 GPU 리소스 누수',
+            title: '장면을 다시 열면 사라지는 메시와 종료 후에도 남는 GPU 리소스',
             symptom: 'Scene을 다시 불러오면 메시와 UV Scroll 상태가 사라질 수 있었고, 종료 후에도 SRV와 캐시된 Asset이 남았습니다.',
             cause: '직렬화된 Component가 필요한 Asset을 모두 복원하지 않았고, 캐시 항목을 지우기 전에 GPU 참조를 해제하지 않았습니다.',
             fix: '로드할 때 메시 의존성과 UV 상태를 복원하고, 종료 과정에서 SRV와 Asset Cache를 정리했습니다.',
@@ -1700,23 +1687,23 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '05': {
         0: {
-            title: '고밀도 장면 검색의 확장성과 말단 노드 데이터 유실',
+            title: '오브젝트 5만 개 중 일부를 선택할 수 없었던 이유',
             symptom: '오브젝트 5만 개 배치에서 피킹 비용이 커졌고, SceneGraph가 최대 깊이에 도달하면 일부 오브젝트가 검색 결과에서 빠질 수 있었습니다.',
             cause: '삼각형과 오브젝트를 전수 검사하는 검색 경로가 있었고, 말단 노드가 남은 오브젝트를 모두 보관하지 않았습니다.',
             fix: '공간 분할의 Broad Phase로 검색 범위를 먼저 줄이고, 말단 노드에 남은 오브젝트를 모두 저장했습니다.',
-            result: 'SceneGraph의 깊이 제한에서 오브젝트를 누락하지 않으면서 고밀도 장면의 상호작용 검색 비용을 줄였습니다.'
+            result: '선택할 때 검사하는 대상이 줄고 SceneGraph가 최대 깊이에 이르러도 오브젝트가 검색에서 빠지지 않습니다.'
         }
     },
     '06': {
         0: {
-            title: '하늘과 Geometry 사이의 Fog 경계 및 원거리 수치 오류',
+            title: '지평선에서 끊기던 안개와 검게 보이던 배경',
             symptom: '하늘과 Geometry 사이에 수평 경계가 생겼고, 원거리 픽셀이 불안정하게 표시되거나 검게 변했습니다.',
             cause: '하늘에는 상수 Fog 값을 사용했습니다. 동차 좌표 복원 과정에서는 유효하지 않은 W로 나누거나 무한대, NaN을 전달할 수 있었습니다.',
             fix: 'InvViewProj로 Sky Ray를 복원해 Geometry와 같은 Fog 함수를 적용했습니다. W와 Ray, 지수 계산, 최종 출력의 유효성도 검사했습니다.',
             result: '하늘과 Geometry에 Fog가 연속적으로 적용되고, 원거리 계산의 비정상 값이 화면으로 전달되지 않습니다.'
         },
         1: {
-            title: 'Fog, Decal의 Alpha 혼합으로 메시가 투명해지는 문제',
+            title: '안개와 데칼을 그린 뒤 메시가 투명해진 이유',
             symptom: '투영된 색상은 정상이지만, 공유 Render Target의 Alpha가 바뀌어 가까운 메시가 에디터에서 투명해졌습니다.',
             cause: 'Blend State가 기존 Scene Alpha를 입력 불투명도로 덮어썼습니다.',
             fix: 'Fog, Decal의 RGB만 혼합하고 Destination Alpha는 유지하도록 변경했습니다.',
@@ -1725,7 +1712,7 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '07': {
         0: {
-            title: 'Shader 변경 누락과 캐시 해제 시 GPU 리소스 누수',
+            title: '셰이더 변경 감지와 GPU 리소스 해제',
             symptom: 'Include Shader의 변경이 반영되지 않거나, 캐시 항목만 지우고 GPU 리소스가 남는 문제가 있었습니다.',
             cause: '의존성 변경을 캐시에 충분히 반영하지 못했고, 항목 삭제와 리소스 해제가 연결되지 않았습니다.',
             fix: 'Include 의존성을 추적해 영향받은 Shader Variant를 다시 빌드하고, 캐시 항목 삭제 전에 소유한 GPU 리소스를 해제했습니다.',
@@ -1734,7 +1721,7 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '08': {
         2: {
-            title: 'Point Shadow PCF 우회와 Cube Face 경계 불연속',
+            title: '큐브 맵 경계에서 끊기던 포인트 라이트 그림자',
             symptom: 'Point Light가 지정한 필터를 건너뛰었고, Cube Map 면 경계에서 그림자가 끊겼습니다.',
             cause: '조명 경로가 PCF를 건너뛰었고, 필터 기준축이 Cube 면 경계에서 바뀌어 샘플 방향도 급격히 달라졌습니다.',
             fix: 'Point Shadow를 PCF 경로에 연결했습니다. 빛에서 표면으로 향하는 방향을 기준으로 접선, 종법선을 구하고, 그 평면에서 8-tap Poisson 샘플을 배치했습니다.',
@@ -1743,7 +1730,7 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '09': {
         2: {
-            title: '파괴된 Component가 Overlap, Tick Queue에 남는 문제',
+            title: '삭제한 컴포넌트가 충돌 목록과 Tick 큐에 남은 이유',
             symptom: '프레임 도중 파괴된 Component를 Overlap 상대나 대기 중인 Tick이 다시 참조할 수 있었습니다.',
             cause: '포인터 목록이 소유 객체보다 오래 남았고, 해제 과정에서 양방향 참조를 모두 정리하지 않았습니다.',
             fix: '해제 시 Overlap 양쪽의 참조를 정리하고, 대기 중인 Tick을 실행하기 전에 소유 객체의 수명을 검사했습니다.',
@@ -1752,14 +1739,14 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '11': {
         1: {
-            title: 'Animation Cache에서 Stack과 Skeleton을 구분하지 못하는 문제',
+            title: '다른 애니메이션을 불러와도 같은 캐시를 읽던 이유',
             symptom: '포맷이 유효한 캐시라도 다른 Animation Stack이나 Skeleton의 데이터를 반환할 수 있었습니다.',
             cause: '캐시를 식별하는 정보에 Stack과 대상 Skeleton이 포함되지 않았습니다.',
             fix: '원본 Stack, Importer 버전, Skeleton 식별자를 검증 정보에 포함하고 일치하지 않는 캐시는 거부했습니다.',
             result: 'Clip과 대상 Skeleton이 모두 일치할 때만 캐시된 애니메이션을 재사용합니다.'
         },
         3: {
-            title: 'FBX 좌표계 변환과 Scale Channel 처리 오류',
+            title: 'FBX를 불러오면 바뀌는 본의 자세와 크기',
             symptom: '가져온 Bone이 원본 Pose에서 벗어나고, Scale Curve가 없는 Bone에도 크기 변화가 생겼습니다.',
             cause: 'Local Transform이 서로 다른 부모 좌표계를 사용했고, 누락된 Scale Key를 애니메이션 값처럼 처리했습니다.',
             fix: '부모와 자식 Transform을 같은 런타임 좌표계로 변환하고, Scale Channel이 없으면 바인드 자세의 Scale을 유지했습니다.',
@@ -1768,23 +1755,23 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '12': {
         0: {
-            title: 'Particle Asset 편집, 복제 시 소유권이 겹치는 문제',
+            title: '파티클 복사본을 편집하면 원본도 바뀌던 이유',
             symptom: 'Asset을 편집하거나 복제하면 오래된 컴파일 데이터의 포인터가 남거나, 공유한 자식 객체를 통해 다른 Asset까지 바뀔 수 있었습니다.',
             cause: 'Asset 구조와 에디터 캐시, 런타임 데이터의 소유권이 겹쳤고 Module을 얕은 복사했습니다.',
-            fix: 'Asset이 깊은 복사한 자식 구조를 소유하도록 하고, 런타임 Component는 별도로 컴파일된 LOD 데이터를 사용하도록 분리했습니다.',
+            fix: '에셋을 복제할 때 하위 객체까지 새로 만들었습니다. 런타임 컴포넌트는 따로 컴파일한 LOD 데이터를 사용합니다.',
             result: '복제한 Asset이 독립적으로 동작하고, 편집 후 런타임 포인터를 갱신할 수 있습니다.'
         }
     },
     '14': {
         0: {
-            title: '비동기 Scene 전환에서 점수 저장과 재시작 처리가 섞이는 문제',
+            title: '장면을 바꿀 때 사라진 점수와 재시작 때 반복되던 연출',
             symptom: '완료 점수가 사라지거나, 다음 Scene이 준비되기 전에 Cutscene이 끝났습니다. 재시작할 때 첫 진입 연출이 반복되는 문제도 있었습니다.',
             cause: 'Scene 전환과 점수 저장, 로딩 대기, 첫 진입, 재시작을 한 흐름에서 처리했습니다.',
             fix: '전환 전에 점수를 저장하고 Wait → Ready → Commit 상태를 도입했습니다. 첫 진입과 재시작은 별도로 분기했습니다.',
             result: 'Scene 전환 후에도 점수를 유지하며, 로딩이 완료된 뒤에만 전환합니다. 재시작할 때는 처음의 도입 연출을 건너뜁니다.'
         },
         1: {
-            title: 'Unreal Scene을 가져올 때 크기 단위와 방향을 혼용한 문제',
+            title: '언리얼 장면을 옮기자 100배로 커진 충돌 영역과 틀어진 조명 방향',
             symptom: 'Blocking Volume의 행렬 Scale이 100배로 내보내졌고, 환경, 조명 Actor가 잘못된 방향으로 배치됐습니다.',
             cause: 'Scale 값은 미터인데 World Matrix는 센티미터 단위를 유지했습니다. Actor를 가져올 때 Unreal 좌표계 변환도 일부 빠져 있었습니다.',
             fix: '내보내는 행렬을 미터 단위로 통일하고, 환경, 조명 Transform에 좌표계와 회전 변환을 적용했습니다.',

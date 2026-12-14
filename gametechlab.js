@@ -3,10 +3,10 @@ const labWeeks = [
         week: '01',
         theme: '1st Game Jam',
         title: 'Jungle Brick Break',
-        summary: 'I built the brick-breaker stages and collision handling, then connected gamepad input, particles and score saving. I also fixed memory errors during game restarts.',
+        summary: 'I built the stages and handled collisions in Jungle Brick Break. I added gamepad support, hit particles and saved scores, then fixed a memory error that could occur on restart.',
         topic: 'Brick game',
         role: 'Stages and collisions',
-        objective: 'Complete a playable brick-breaker by connecting game objects and stage progression to input, collisions, effects and persistent scores.',
+        objective: 'Each brick hit should update the score and trigger an effect. Breaking the last brick advances the player to the next stage.',
         contributions: [
             'Refactored blocks around UGameObject, added rectangle rendering, and improved stage/block logic and collision handling.',
             'Added Windows Runtime gamepad support and encapsulated gamepad/input processing.',
@@ -20,43 +20,43 @@ const labWeeks = [
         flow: 'Gamepad / keyboard input → stage and object update → collision / damage → effects, score, and frame render',
         technologies: ['C++', 'Windows Runtime', 'Gamepad', 'Collision', 'Particles'],
         results: [
-            'Completed the first playable game-jam milestone.',
-            'Created a practical baseline for the following 3D engine work.'
+            'We finished a playable brick breaker for our first game jam.',
+            'The object and input code gave us a starting point for the 3D engine.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented the UGameObject/UBlock structure, stage and collision loop, gamepad lifecycle, particles, and score feedback for the game jam.',
+        evidenceStatus: 'When a brick breaks',
+        evidenceNote: 'When the ball hits a UBlock, the collision loop updates the score and spawns particles in the color of the brick.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
-                title: 'The first game jam grew from color rules into a complete playable loop.',
-                summary: 'The development captures show the work in sequence: defining brick values, assembling the first playable layout, adding hit particles and ball trails, then combining stage patterns, score, high score, and feedback into the completed game screen.',
+                title: 'How brick colors set the score',
+                summary: 'I assigned points to each brick color. Once the ball and paddle worked, I added a trail behind the ball and particles at each impact.',
                 figures: [
                     {
-                        stage: 'Integrated result',
+                        stage: 'Game screen',
                         src: 'Assets/images/gametechlab/evidence/week01-brick-break-final.png',
                         alt: 'Completed Jungle Brick Break game screen with multiple brick formations, score, high score, hit particles, and ball trail',
-                        caption: 'The completed screen combines four brick formations, current and high score, collision particles, and the ball trail in one playable loop.',
+                        caption: 'The screen shows four brick formations, the current and high scores, hit particles and the ball trail.',
                         fit: 'focus'
                     },
                     {
                         stage: 'Color and score values',
                         src: 'Assets/images/gametechlab/evidence/week01-brick-break-color-values.png',
                         alt: 'Early Jungle Brick Break color palette with score values assigned to each brick color',
-                        caption: 'Brick colors were first tied to visible score values so stage data and feedback shared the same rule set.',
+                        caption: 'The color in the stage data determines how many points a brick is worth.',
                         fit: 'contain'
                     },
                     {
                         stage: 'First playable layout',
                         src: 'Assets/images/gametechlab/evidence/week01-brick-break-base-loop.png',
                         alt: 'Early Jungle Brick Break playfield with a brick staircase, ball, paddle, score, and remaining lives',
-                        caption: 'Ball, paddle, brick collision, score, and remaining lives were connected into the initial playable loop.',
+                        caption: 'The ball bounces off the paddle and bricks. The screen shows the score and remaining lives.',
                         fit: 'contain'
                     },
                     {
                         stage: 'Brick-hit feedback',
                         src: 'Assets/images/gametechlab/evidence/week01-brick-break-hit-particles.png',
                         alt: 'Close-up of a ball striking magenta bricks and producing square hit particles',
-                        caption: 'Block damage gained color-matched particles that make each collision and destruction event easier to read.',
+                        caption: 'Particles match the color of the brick the ball hits.',
                         fit: 'contain'
                     },
                     {
@@ -143,11 +143,11 @@ if (CurCol < 0 || CurCol >= CurrentStageCol)
     {
         week: '02',
         theme: 'Break Into 3D',
-        title: '3D Engine Foundations',
-        summary: 'I built a DirectX 11 renderer with CPU-side MVP transforms, then connected editor input, camera controls and SkySphere rendering.',
+        title: 'A first 3D scene in DirectX 11',
+        summary: 'I added a DirectX 11 renderer to the game loop and calculated MVP transforms on the CPU. I set up camera controls in the editor and drew the SkySphere behind the scene.',
         topic: '3D basics',
         role: 'Rendering and camera controls',
-        objective: 'Extend the Week01 game loop with graphics resource management, camera transforms and input actions to build a 3D renderer and editor.',
+        objective: 'The renderer had to manage graphics resources in the existing game loop and let the player move the camera with the keyboard and mouse.',
         contributions: [
             'Initialized the D3D11 device, flip-discard swap chain, render-target/depth views, frame clear/present path, shaders, and pipeline constants.',
             'Implemented CPU-side MVP math, inverse/aspect handling, ImGui console/property/stat panels, and resize-safe perspective behavior.',
@@ -161,16 +161,16 @@ if (CurCol < 0 || CurCol >= CurrentStageCol)
         flow: 'Input action → editor camera → world/view/projection constants → D3D11 draw → SkySphere and editor viewport',
         technologies: ['C++', 'DirectX 11', 'ImGui', '3D Math', 'Enhanced Input'],
         results: [
-            'Established the engine’s initial 3D rendering path.',
+            'The engine could render its first 3D scene.',
             'Published the SkySphere implementation in the project repository.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented the D3D11 renderer foundation, input and editor-camera flow, and SkySphere rendering.',
+        evidenceStatus: 'Camera and sky',
+        evidenceNote: 'The scene keeps its proportions when the window changes size. As the camera moves, the SkySphere stays behind the objects.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
                 title: '3D editor',
-                summary: 'Captured from the team’s Week02 engine.',
+                summary: 'I selected a primitive in the editor our team built in week 2.',
                 figures: [
                     {
                         stage: 'Primitive selection',
@@ -183,7 +183,7 @@ if (CurCol < 0 || CurCol >= CurrentStageCol)
             }
         ],
         sourceUrl: 'https://github.com/DDing-Ho/Jungle3_Week2_Team1/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week02 commits',
+        sourceLabel: 'My week 2 commits',
         troubleshooting: [
             {
                 title: 'Projection distortion after resizing the editor window',
@@ -261,11 +261,11 @@ else
     {
         week: '03',
         theme: 'Atlas, Billboard, Batch Line, Bounding Box',
-        title: 'Editor & Scene Infrastructure',
-        summary: 'I added object selection, visibility controls and scene saving to the editor. FName and UUID identify objects, while World, Level and camera ownership define how they are managed.',
+        title: 'Saving and restoring scenes',
+        summary: 'I added selection, visibility controls and scene saving to the editor. FName tracks object names and UUIDs distinguish objects with the same name. I also separated camera management from the scene.',
         topic: 'Editor',
         role: 'Object selection and scene files',
-        objective: 'Support the rendering utilities with object naming, visibility, selection and serialization, plus scene ownership and editor camera management.',
+        objective: 'The editor had to distinguish objects with the same name and restore their state when reopening a scene.',
         contributions: [
             'Implemented FName/FNameTable and an Outliner with show flags, actor visibility, billboard visibility, and selection/highlight safeguards.',
             'Added UUID management and picking fixes, including half-pixel NDC correction and billboard behavior across scene reloads.',
@@ -279,11 +279,11 @@ else
         flow: 'World / level objects → FName + UUID identity → Outliner visibility / picking → serialized scene and renderer collection',
         technologies: ['C++', 'ImGui', 'FName', 'FArchive', 'Outliner', 'Picking'],
         results: [
-            'Created renderer utilities for use across scenes.',
-            'Improved the ability to inspect later scene and rendering systems.'
+            'The same rendering tools work across scenes.',
+            'The editor shows object identities and rendering state.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented the atlas, billboard, batch-line, bounds, name/type, gizmo-guide, and meta-object work added during Week03.',
+        evidenceStatus: 'Editor overlays',
+        evidenceNote: 'I added an atlas, billboards, batched lines, bounds and gizmo guides, along with name, type and MetaObject support.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
@@ -301,7 +301,7 @@ else
             }
         ],
         sourceUrl: 'https://github.com/HaXX0rBunny/Week3_Team5_DinoEngine/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week03 commits',
+        sourceLabel: 'My week 3 commits',
         troubleshooting: [
             {
                 title: 'Billboard components disappeared after scene reload',
@@ -323,7 +323,7 @@ else
 ++ActorIndex;`
                 },
                 commit: {
-                    label: 'Evidence chain',
+                    label: 'Related commits',
                     hash: '83df98f → c969e89',
                     url: 'https://github.com/HaXX0rBunny/Week3_Team5_DinoEngine/commit/c969e895cd5288317ad923ee46ba879512616d20'
                 }
@@ -416,8 +416,8 @@ const float NdcY =
     {
         week: '04',
         theme: 'OBJ Import',
-        title: 'OBJ Asset Pipeline & Binary Cooking',
-        summary: 'I imported OBJ/MTL files as UStaticMesh assets, connected them to the Registry and editor, and added .dasset binary saving and loading.',
+        title: 'Importing and caching OBJ models',
+        summary: 'I converted OBJ and MTL files into UStaticMesh assets and registered them with the editor. Reopening the scene loads the saved .dasset file.',
         topic: 'OBJ import',
         role: 'Mesh import and binary storage',
         objective: 'Manage external OBJ files as engine assets and reuse the binary cache when the source has not changed.',
@@ -425,7 +425,7 @@ const float NdcY =
             'Separated OBJ/MTL parsing into FObjImporter and represented imported geometry through FObjInfo, FStaticMeshRenderData, and UStaticMesh.',
             'Implemented TObjectIterator, FObjManager, FAssetManager/FAssetRegistry integration, material sections, and texture-path resolution.',
             'Implemented versioned .dasset cook/load with source timestamp and FNV-1a hash validation, then connected component, material, texture, and UV-state serialization.',
-            'Team scope: ObjViewerPanel and the multi-viewport SWindow foundation. Personal scope: OBJ/MTL importing, UStaticMesh integration, binary cooking, and serialization.'
+            'The team built ObjViewerPanel and the SWindow support for multiple viewports. I handled OBJ and MTL import, UStaticMesh integration, binary cooking and serialization.'
         ],
         implementation: [
             'OBJ/MTL token parsing, material sections, indexed vertex construction, and static-mesh bounds',
@@ -436,16 +436,16 @@ const float NdcY =
         flow: 'OBJ + MTL → FObjInfo → indexed mesh build → UStaticMesh / asset registry → .dasset cook → validated binary reload',
         technologies: ['C++', 'DirectX 11', 'OBJ/MTL', 'Binary I/O', 'Asset Registry', 'ImGui'],
         results: [
-            'Converted external geometry from a one-off text input into an engine-managed static-mesh asset workflow.',
-            'Added a deterministic binary reload path that reuses valid cooked data and recooks when source content or the format version changes.',
+            'The engine can reuse imported geometry as a static mesh.',
+            'It rebuilds the cache when the source or format version changes.',
         ],
-        evidenceStatus: 'OBJ importer and binary assets',
-        evidenceNote: 'Implemented the OBJ/MTL importer, UStaticMesh integration, versioned .dasset cooking, and serialization.',
+        evidenceStatus: 'The .dasset cache',
+        evidenceNote: 'The importer checks the source timestamp, FNV-1a hash and format version before reusing a saved mesh.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
                 title: 'Saved OBJ scene',
-                summary: 'Captured from the team’s Week04 engine.',
+                summary: 'I reopened a saved robot scene in the engine our team built in week 4.',
                 figures: [
                     {
                         stage: 'Scene reload',
@@ -607,13 +607,13 @@ LoadedMeshes.clear();`
     {
         week: '05',
         theme: "2nd Game Jam, It's Pie Time",
-        title: 'Octahedral Impostor Optimization',
-        summary: 'For a scene with 50,000 objects, I baked views of the mesh into an atlas and wrote the shader that blends between them as the camera moves.',
+        title: 'Rendering with octahedral impostors',
+        summary: 'To draw 50,000 apples, I captured the model from 256 directions and packed the views into an atlas. I wrote the shader that picks and blends views as the camera moves.',
         topic: 'Impostors',
         role: 'Atlas baking and rendering',
         objective: 'Reduce CPU and GPU rendering costs in a dense scene by replacing repeated meshes with images selected for the camera direction.',
         contributions: [
-            'Proposed octahedral impostors as the optimization strategy for the 50,000-object comparison.',
+            'I proposed testing octahedral impostors in the 50,000-object scene.',
             'Implemented render-state caching, state sorting, proxy-collision picking, sub-mesh BVH, and data-oriented StructuredBuffer rendering before the impostor path.',
             'Added hierarchical FSceneComponent transforms with dirty flags, then implemented octahedral atlas baking, billboard reconstruction, parallax, and runtime proxy rendering.'
         ],
@@ -628,14 +628,14 @@ LoadedMeshes.clear();`
             'Integrated impostor rendering for repeated objects into the team engine.',
             'Built repeatable 50,000- and 64,000-object scenes for testing.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented the sub-mesh BVH, StructuredBuffer instancing, hierarchical transforms, atlas baker, and runtime impostor path, then integrated them into the shared game-jam engine.',
+        evidenceStatus: 'Impostors in the team engine',
+        evidenceNote: 'I added a sub-mesh BVH, StructuredBuffer instancing and hierarchical transforms to the game jam engine. I also integrated the atlas baker and the shader that draws the impostors.',
         sourceUrl: 'https://github.com/HaXX0rBunny/Week5_Team4_Gamejam',
-        sourceLabel: 'Open integrated game-jam repository',
+        sourceLabel: 'Game jam repository',
         troubleshootingEvidence: [
             {
                 caseId: 'impostor-bake-framing',
-                kicker: 'Output attached to the Case 03 fix',
+                kicker: 'Baking the apple atlas',
                 title: 'Fixing the camera bounds for the apple atlas',
                 summary: 'The camera captured only a sliver of the apple from several directions. I recalculated the bounds from its vertices, allowed extra space around the mesh and corrected the camera axes and matrix upload.',
                 figures: [
@@ -643,7 +643,7 @@ LoadedMeshes.clear();`
                         stage: 'Before, clipped captures',
                         src: 'Assets/images/gametechlab/evidence/week05-atlas-before-ec931251.png',
                         alt: 'Committed octahedral impostor atlas whose directional cells mostly contain narrow apple fragments',
-                        caption: 'Most directional cells contain only thin or collapsed fragments of the source mesh.',
+                        caption: 'Most tiles show only a thin slice of the apple.',
                         fit: 'contain'
                     },
                     {
@@ -657,7 +657,7 @@ LoadedMeshes.clear();`
                 facts: [
                     { label: 'Sparse cells (<5%)', value: '149 / 256 → 0 / 256', detail: 'Initial atlas → corrected atlas' }
                 ],
-                method: 'Compared the 2048 × 2048 atlas outputs as 256 directional cells. A cell was classified as sparse when its non-black coverage fell below 5%.'
+                method: 'I divided each 2048 × 2048 atlas into 256 tiles and counted the non-black pixels in each. I flagged tiles below 5% coverage.'
             },
             {
                 placement: 'result',
@@ -670,13 +670,13 @@ LoadedMeshes.clear();`
                         stage: 'Full Mesh capture',
                         src: 'Assets/images/gametechlab/evidence/week05-runtime-full-mesh.png',
                         alt: 'PerformanceEngine rendering fifty thousand full apple meshes with the runtime HUD visible',
-                        caption: 'The full-mesh path rendering the 50,000-object scene.'
+                        caption: 'The renderer draws all 50,000 apples as meshes.'
                     },
                     {
                         stage: 'Impostor capture',
                         src: 'Assets/images/gametechlab/evidence/week05-runtime-impostor.png',
                         alt: 'PerformanceEngine rendering fifty thousand apple impostors with the runtime HUD visible',
-                        caption: 'The Impostor path rendering the same scene.'
+                        caption: 'The same scene uses views from the atlas.'
                     }
                 ],
                 facts: [
@@ -867,8 +867,8 @@ GlobalOffset += InstanceCount;`
     {
         week: '06',
         theme: 'Decal, P.S. I Love You — Clearing the Fog',
-        title: 'Height Fog & Decal Rendering',
-        summary: 'I implemented height fog, linear fog and depth-based spotlight projection. When fog turned the viewport black, I traced the blending issue and preserved the existing alpha while blending RGB.',
+        title: 'Blending fog and decals',
+        summary: 'I added height fog, linear fog and depth-based spotlight projection. When fog turned the viewport black, I changed the blend equation to mix RGB and keep the existing alpha.',
         topic: 'Fog & decals',
         role: 'Blending fog and projected light',
         objective: 'Add adjustable fog and projected lighting while preserving viewport alpha, depth reconstruction and render order.',
@@ -887,34 +887,34 @@ GlobalOffset += InstanceCount;`
         flow: 'Scene depth + camera + fog/decal parameters → world reconstruction → atmospheric or additive contribution → alpha-safe editor viewport',
         technologies: ['C++', 'HLSL', 'Height Fog', 'Decal Projection', 'Scene Depth', 'D3D11 Blend State'],
         results: [
-            'Expanded the renderer beyond opaque object drawing.',
+            'The renderer now draws fog and projected spotlights over opaque objects.',
             'Kept fog and decal color contributions from overwriting the viewport alpha consumed by ImGui.',
             'Published the fog implementation in the project branch.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented depth reconstruction, alpha-safe fog blending, spotlight decals, and the render-channel fixes used to remove fog and decal artifacts.',
+        evidenceStatus: 'Fog and decal alpha',
+        evidenceNote: 'I reconstructed positions from depth to project the spotlight. I checked the color channels one by one to find out why the viewport turned black.',
         sourceUrl: 'https://github.com/HaXX0rBunny/Jungle_Week6_Team7/tree/feature/v_fog',
-        sourceLabel: 'Open fog feature branch',
+        sourceLabel: 'Fog branch',
         troubleshootingEvidence: [
             {
                 caseId: 'alpha-preservation',
-                kicker: 'Initial fog rendering issue',
-                title: 'The first fog pass saturated geometry to the fog color while most of the editor viewport remained black.',
-                summary: 'Fog color reached the geometry, but the editor viewport remained black. Alpha blending replaced the render-target alpha with fog opacity, causing ImGui to expose its background. I changed the blend state to preserve scene alpha and added finite-value guards to the far-depth and sky paths.',
+                kicker: 'Fog blending',
+                title: 'Why the viewport turned black',
+                summary: 'The cube took on the fog color, but the rest of the viewport looked black. Fog opacity had replaced the render target’s alpha, exposing the ImGui background. I preserved the original alpha and checked for non-finite values in sky and distance calculations.',
                 tags: ['Fog rendering issue', 'Initial fog pass', 'Viewport alpha', 'Far-depth guard'],
                 figures: [
                     {
-                        stage: 'Distant black-viewport state',
+                        stage: 'Horizon and sky',
                         src: 'Assets/images/gametechlab/evidence/week06-initial-fog-black-distance-20260412.png',
                         alt: 'Week06 initial fog implementation showing a black distant viewport and sky while the editor grid remains visible',
-                        caption: 'The full-screen scene region is black toward the horizon and sky; the grid still draws afterward as an editor overlay.',
+                        caption: 'The horizon and sky are black. The editor still draws the grid on top.',
                         fit: 'wide'
                     },
                     {
-                        stage: 'Geometry contribution',
+                        stage: 'Fog on the cube',
                         src: 'Assets/images/gametechlab/evidence/week06-initial-fog-tinted-cube-20260412.png',
                         alt: 'Week06 initial fog implementation showing a cube tinted blue-gray while the surrounding viewport remains black',
-                        caption: 'The cube demonstrates that fog color reaches geometry, while the surrounding scene still exposes the black failure state.',
+                        caption: 'The cube has the correct fog color even though the rest of the scene looks black.',
                         fit: 'contain'
                     }
                 ],
@@ -924,7 +924,7 @@ GlobalOffset += InstanceCount;`
                     { label: 'Alpha correction', value: '3f5241e', detail: 'Fog RGB blend with destination alpha preserved' }
                 ],
                 trace: {
-                    label: 'Direct alpha-composition fault and correction',
+                    label: 'Alpha blending before and after the fix',
                     file: 'Fog.hlsl + BlendStateManager.cpp',
                     snippet: `// Fog emits its opacity in the source alpha channel.
 return float4(FogColor.rgb, opacity);
@@ -942,22 +942,22 @@ Desc.RenderTarget[0].DestBlendAlpha = D3D11_BLEND_ONE;`
             {
                 collapsed: true,
                 kicker: 'Fog actor visibility',
-                title: 'One fog-active view retains the meshes; the later cropped view contains only the FogActor billboard.',
-                summary: 'During exponential-fog development, scene meshes became obscured while the editor FogActor billboard remained visible. The two views show the visibility difference under fog.',
+                title: 'Only the FogActor icon remained visible',
+                summary: 'While testing exponential fog, I saw the cube and sphere disappear. The editor still drew the FogActor billboard over the scene.',
                 tags: ['Editor captures', 'Height fog', 'Visibility response', 'Week06'],
                 figures: [
                     {
                         stage: 'Fog applied, mesh visible',
                         src: 'Assets/images/gametechlab/evidence/week06-fog-mesh-visible-20260415.png',
                         alt: 'Week06 editor viewport with blue height fog applied while a large cube and a sphere remain visible',
-                        caption: 'Fog changes the scene color and attenuates contrast, but the cube and sphere still contribute to the rendered viewport.',
+                        caption: 'The fog reduces contrast, but the cube and sphere are still visible.',
                         fit: 'contain'
                     },
                     {
                         stage: 'Fog active, mesh not visible',
                         src: 'Assets/images/gametechlab/evidence/week06-fog-active-fogactor-only-20260415.png',
                         alt: 'Week06 editor viewport filled by blue height fog with scene meshes no longer visible and only the fog actor icon remaining',
-                        caption: 'The cropped viewport contains no scene mesh; the FogActor billboard remains as an editor overlay.',
+                        caption: 'In this crop, only the FogActor billboard is visible.',
                         fit: 'contain'
                     }
                 ],
@@ -976,8 +976,8 @@ return float4(FogInscatteringColor.rgb, fogOpacity);`
             {
                 caseId: 'fog-horizon',
                 kicker: 'Horizon blending correction',
-                title: 'Sky and scene geometry followed different fog evaluations, leaving a hard horizon boundary.',
-                summary: 'A dark sky above the blue fog layer created a visible horizon seam. I replaced the constant sky-color return with a reconstructed sky ray evaluated by the same fog function as scene geometry. The images show the sky response during tuning.',
+                title: 'A sharp line between the sky and the fog',
+                summary: 'The sky used a fixed color that left a dark edge above the blue fog. I reconstructed the sky ray and applied the same fog function as for the rest of the scene.',
                 tags: ['Editor captures', 'Horizon seam', 'Sky ray', '5ccad72'],
                 figures: [
                     {
@@ -991,14 +991,14 @@ return float4(FogInscatteringColor.rgb, fogOpacity);`
                         stage: 'Diagnostic 02',
                         src: 'Assets/images/gametechlab/evidence/week06-horizon-seam-before-005354.png',
                         alt: 'Second Week06 height fog viewpoint showing the same hard transition between dark sky and blue fog layer',
-                        caption: 'The same discontinuity remains from a slightly different crop and camera position.',
+                        caption: 'The line remains after a change of camera position and framing.',
                         fit: 'contain'
                     },
                     {
-                        stage: 'Sky response during tuning',
+                        stage: 'Fog applied to the sky',
                         src: 'Assets/images/gametechlab/evidence/week06-horizon-seam-before-005419.png',
                         alt: 'Week06 fog tuning with blue fog extending into the sky above the grid horizon',
-                        caption: 'The alternate response extends fog into the sky and removes the dark upper region.',
+                        caption: 'Extending the fog into the sky removed the dark band.',
                         fit: 'contain'
                     }
                 ],
@@ -1027,22 +1027,22 @@ float4 fogResult = bUseLinearFog
             {
                 caseId: 'alpha-preservation',
                 kicker: 'Decal alpha debugging',
-                title: 'Channel-by-channel inspection isolated render-target alpha as the source of the black decal exterior.',
-                summary: 'The first capture records the black exterior around the projected response; the second records the wide red additive contribution used during channel isolation. R, G, B, and A were inspected in sequence to isolate destination-alpha contamination, then the blend-state path was corrected.',
+                title: 'A black border around the projected decal',
+                summary: 'I inspected R, G, B and A in turn. In the second image I added red to mark where the projection landed. The blend equation was overwriting the render target’s alpha, so I changed it to keep that value.',
                 tags: ['Editor captures', 'Alpha contamination', 'Blend state', 'SpotLightDecal'],
                 figures: [
                     {
-                        stage: 'Black exterior symptom',
+                        stage: 'Black border',
                         src: 'Assets/images/gametechlab/evidence/week06-decal-channel-debug-024047.png',
                         alt: 'Week06 spotlight decal diagnostic showing a white projected response surrounded by a dark ring on the test surface',
-                        caption: 'The dark exterior around the projected response motivated isolating the render target’s color and alpha channels.',
+                        caption: 'The area around the projected decal is black.',
                         fit: 'contain'
                     },
                     {
-                        stage: 'Additive footprint diagnostic',
+                        stage: 'Projection marked in red',
                         src: 'Assets/images/gametechlab/evidence/week06-decal-channel-debug-025301.png',
                         alt: 'Week06 spotlight decal diagnostic showing a broad red additive contribution across the floor and a saturated white cube',
-                        caption: 'The dominant red footprint exposes the projected RGB contribution across reconstructed planar and cube surfaces.',
+                        caption: 'The red area shows where the projection reaches the floor and cube.',
                         fit: 'contain'
                     }
                 ],
@@ -1104,8 +1104,8 @@ float4 fogResult = bUseLinearFog
                 title: 'Decal RGB was valid while its blend path polluted viewport alpha',
                 symptom: 'The projected response was visible, but its exterior became black when the viewport texture was composited. Inspecting the output channels individually isolated alpha rather than the RGB lighting calculation.',
                 cause: 'The ordinary alpha blend equation wrote destination alpha as 1 × SrcAlpha + 0 × DstAlpha. A fog or decal pass could therefore replace the scene render target’s alpha even when its RGB result was correct, and ImGui later interpreted the damaged alpha during viewport composition.',
-                fix: 'Created an AlphaBlendKeepAlpha state for ordinary translucent color and an Additive state for spotlight contribution. Both keep destination alpha through 0 × SrcAlpha + 1 × DstAlpha; the projection decal pass was connected to the reusable state by a teammate, while the SpotLightDecal path used the personal additive integration.',
-                result: 'Fog and spotlight color can change RGB while preserving viewport alpha. Personal work covers the reusable keep-alpha state and SpotLightDecal additive path; teammate commit 2a066ce supplies the Projection Decal binding.',
+                fix: 'I used AlphaBlendKeepAlpha for translucent colors and Additive for SpotLightDecal. Both preserve destination alpha with 0 × SrcAlpha + 1 × DstAlpha. A teammate applied the shared state to projection decals.',
+                result: 'Fog and spotlight colors now blend without changing viewport alpha. My teammate connected the projection decal pass in commit 2a066ce.',
                 code: {
                     file: 'KraftonEngine/Source/Engine/Render/Device/BlendStateManager.cpp',
                     context: 'FBlendStateManager::Create(), alpha-preserving states',
@@ -1146,7 +1146,7 @@ if (cosAngle < OuterConeAngleCos)
                 symptom: 'Deleting or removing the height-fog component could make unrelated scene meshes disappear with it.',
                 cause: 'FScene::RemoveFog() erased the fog component and then cleared SelectedProxies, NeverCullProxies, FreeSlots, and VisibleProxies—scene-wide containers that belong to every render proxy, not to fog ownership.',
                 fix: 'Restricted RemoveFog() to removing the matching UHeightFogComponent and stopped clearing the global proxy bookkeeping arrays.',
-                result: 'Fog removal preserves the visibility records used to render the rest of the scene. The supplied screenshots document the subsequent fog test context, while the commit diff records the visibility-container correction.',
+                result: 'Removing fog leaves the mesh visibility records intact. The commit shows the change to the container. The screenshots show a later fog test.',
                 code: {
                     file: 'KraftonEngine/Source/Engine/Render/Proxy/FScene.cpp',
                     context: 'FScene::RemoveFog()',
@@ -1255,7 +1255,7 @@ fogIntegral = min(max(fogIntegral, 0.0), 20.0);`
             { hash: 'ed1d815', label: 'Far-depth and numerical fog guards', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/ed1d815b937d28c1d6dd9df741079f916d303047' },
             { hash: '3f5241e', label: 'Reusable alpha-preserving blend state', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/3f5241eee1359d13e2142b6f33712144373c2f8c' },
             { hash: '13b60e7', label: 'Branch merge for spotlight changes', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/13b60e7e27eaa82df96b4484b945691bd77193a3' },
-            { hash: '1a1b013', label: 'Personal branch: spotlight cone predicate and additive-state binding', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/1a1b0136d220c166e0c0651a9ccf3933a19c4c85' },
+            { hash: '1a1b013', label: 'Spotlight cone test and additive blending on my branch', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/1a1b0136d220c166e0c0651a9ccf3933a19c4c85' },
             { hash: '2a066ce', label: 'Teammate’s change to projection decal blending', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/2a066ce365b1468de7b01b598b201c50db42871a' },
             { hash: '0a3be28', label: 'Scene-depth separation', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/0a3be28fad4f147d7dd52467e0c7e219be5cd169' },
             { hash: '5989270', label: 'Fog removal keeps mesh proxy lists', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/5989270af7e1b3b5a911e3c3b0f45eaa500b61c6' },
@@ -1265,11 +1265,11 @@ fogIntegral = min(max(fogIntegral, 0.0), 20.0);`
     {
         week: '07',
         theme: 'Let There Be Light',
-        title: 'Lighting Pipeline',
+        title: 'Editing lights in a scene',
         summary: 'I connected Light Components and Scene Proxies to the forward renderer so lights placed in the editor affect the scene. I also implemented shader hot reload and daylight changes over time.',
         topic: 'Lighting',
         role: 'Editor lights in the renderer',
-        objective: 'Connect lights, materials and scene data to the renderer, with light and shader editing in the editor.',
+        objective: 'Moving a light or changing its color in the editor should update the scene immediately.',
         contributions: [
             'Implemented LightComponentBase, LightSceneProxy, forward-renderer constant-buffer binding, light actors, billboards, ambient light, and debug drawing.',
             'Added shader hot reload that includes shared lighting functions and toon-lit paths while fixing render-state and GPU resource leaks.',
@@ -1283,11 +1283,11 @@ fogIntegral = min(max(fogIntegral, 0.0), 20.0);`
         flow: 'Editor light actor → component / scene proxy → forward light buffer → material lighting + daylight update',
         technologies: ['C++', 'HLSL', 'Forward Lighting', 'Shader Hot Reload', 'Daylight'],
         results: [
-            'Established the lighting layer required for the following shadow assignment.',
-            'Integrated lighting behavior into the engine rather than a standalone sample.'
+            'We used this lighting system for shadows the following week.',
+            'Changing a light in the editor updates the scene in the renderer.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented the Light Component/Proxy boundary, forward-buffer binding, shader hot reload, daylight controls, and light-resource cleanup.',
+        evidenceStatus: 'Daylight over 24 hours',
+        evidenceNote: 'I calculated the path of the sun and changed the ambient light and sky color with its altitude.',
         troubleshootingEvidence: [
             {
                 "placement": "result",
@@ -1384,11 +1384,11 @@ ShaderParameterLayout.clear();`
     {
         week: '08',
         theme: 'Where There Is Light, There Is Also Shadow',
-        title: 'Shadow Rendering',
+        title: 'Real-time shadows',
         summary: 'I added real-time shadows for directional, spot and point lights, with PCF/VSM filtering and cache updates when lights move.',
         topic: 'Shadows',
         role: 'Shadow filtering and cache updates',
-        objective: 'Extend Week07 lighting so scene objects cast and receive real-time shadows.',
+        objective: 'Shadows had to follow moving lights. I wanted to soften the jagged edges as well.',
         contributions: [
             'Set up spot/directional shadow depth rendering, fixed D3D11 resource-state and constant-buffer issues, and addressed shadow-map leaks and peter-panning.',
             'Added point-light cube shadow maps, point-light shaders, VSM/PCF evaluation, cube-map descriptor correction, and distortion fixes.',
@@ -1402,11 +1402,11 @@ ShaderParameterLayout.clear();`
         flow: 'Per-light candidate collection → depth / cube shadow pass → PCF or VSM sampling → cached lit result',
         technologies: ['C++', 'HLSL', 'Shadow Map', 'PCF', 'VSM', 'Cube Map'],
         results: [
-            'Added visible spatial grounding to the Week07 lighting pipeline.',
+            'Objects cast real-time shadows under the lights we added in week 7.',
             'Published the integrated project in the repository.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented directional, spot, and point-light shadow passes with cube maps, PCF/VSM filtering, culling, and cache control.',
+        evidenceStatus: 'Point light shadows',
+        evidenceNote: 'Shadows broke at the seams of the cube map. I placed PCF samples relative to the direction from the light to the surface to keep the filter continuous across faces.',
         troubleshootingEvidence: [
             {
                 "placement": "result",
@@ -1424,7 +1424,7 @@ ShaderParameterLayout.clear();`
             }
         ],
         sourceUrl: 'https://github.com/chodott/KraftonJungle_Week8_Team5/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week08 commits',
+        sourceLabel: 'My week 8 commits',
         troubleshooting: [
             {
                 title: 'Point-shadow cube SRV descriptor corruption',
@@ -1535,8 +1535,8 @@ float3 bitangent = cross(L_norm, tangent);`
     {
         week: '09',
         theme: '3rd Game Jam, Light, Camera, Action!',
-        title: 'Engine Dive Standalone Build',
-        summary: 'I prepared scene files and asset paths for our standalone build, then checked that the game could reach the story scene from the menu outside the editor.',
+        title: 'Engine Dive for Windows',
+        summary: 'I prepared the scenes and asset paths so our team’s game could run outside the editor. I launched the Windows build and checked that START took me from the menu to the story scene.',
         topic: 'Builds',
         role: 'Building a standalone game',
         objective: 'Package the runtime assets and launch the team game outside the editor.',
@@ -1556,48 +1556,48 @@ float3 bitangent = cross(L_norm, tangent);`
             'Launched the packaged executable directly from Windows and entered the story scene from START.',
             'Ran the cooked gameplay level with score, distance, logs, trace, dump, and stability feedback on screen.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'I used Codex to draft the benchmark and build tools. Testing exposed paths specific to my PC. I fixed the paths and added checks for required files and the exit code of the packaged game.',
+        evidenceStatus: 'Build paths specific to my PC',
+        evidenceNote: 'While testing the benchmark and build tools, I found paths that pointed to folders on my PC. I fixed the paths and added checks for required files and the exit code of the packaged game.',
         sourceUrl: 'https://github.com/Rocketstein/Jungle_Week9_Team6/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week09 commits',
+        sourceLabel: 'My week 9 commits',
         troubleshootingEvidence: [
             {
                 placement: 'result',
-                kicker: 'Packaged Shipping runtime flow',
-                title: 'The packaged executable runs from the main menu through story and gameplay.',
-                summary: 'The staged build starts outside Visual Studio, moves from START into the story scene, and loads the cooked runner level with its gameplay HUD. The crash path also writes a dump file while keeping the current run visible.',
+                kicker: 'Shipping build',
+                title: 'From the menu to the story and runner level',
+                summary: 'I launched the game outside Visual Studio. Selecting START took me through the story scene to the cooked runner level, where I could see the HUD and save a crash dump.',
                 tags: ['Runtime captures', 'Shipping x64', 'Runtime log'],
                 figures: [
                     {
-                        stage: 'Checkpoint 01, Direct launch',
+                        stage: 'Launch',
                         src: 'Assets/images/gametechlab/evidence/week09-standalone-menu.png',
                         alt: 'LunaticEngine standalone Shipping executable displaying the Engine Dive main menu',
-                        caption: 'The staged executable initialized its render path and presented the main menu outside Visual Studio.'
+                        caption: 'The renderer initialized and the menu appeared without Visual Studio running.'
                     },
                     {
-                        stage: 'Checkpoint 02, START transition',
+                        stage: 'Selecting START',
                         src: 'Assets/images/gametechlab/evidence/week09-start-transition.png',
                         alt: 'LunaticEngine standalone executable displaying the loading transition after START was selected',
-                        caption: 'START moved the runtime into its loading transition.',
+                        caption: 'START opens the loading screen.',
                         fit: 'crop-ui'
                     },
                     {
-                        stage: 'Checkpoint 03, Story scene',
+                        stage: 'Story scene',
                         src: 'Assets/images/gametechlab/evidence/week09-story-scene.png',
                         alt: 'Engine Dive story scene running from the packaged executable with dialogue and diagnostic interface panels',
-                        caption: 'The START path enters the cooked story scene and executes its Lua-driven dialogue flow.'
+                        caption: 'A Lua script runs the dialogue in the cooked story scene.'
                     },
                     {
-                        stage: 'Checkpoint 04, Cooked gameplay',
+                        stage: 'Runner level',
                         src: 'Assets/images/gametechlab/evidence/week09-runner-gameplay.png',
                         alt: 'Engine Dive packaged runner level with the player ship, obstacle course, dialogue, and score telemetry',
                         caption: 'The runner level loads with player control, obstacles, collectibles, dialogue, and the score, distance, log, trace, dump, and stability HUD.'
                     },
                     {
-                        stage: 'Checkpoint 05, Crash dump path',
+                        stage: 'Crash dump',
                         src: 'Assets/images/gametechlab/evidence/week09-crash-dump-gameplay.png',
                         alt: 'Engine Dive gameplay with a Windows dialog confirming that a crash dump file was saved',
-                        caption: 'The diagnostic path saves a .dmp file under the packaged build while the gameplay state remains visible.'
+                        caption: 'The game saves a .dmp file under Saves/Dump while the level stays on screen.'
                     }
                 ],
                 facts: [
@@ -1612,7 +1612,7 @@ float3 bitangent = cross(L_norm, tangent);`
 [DEBUG] ScriptComponent: BeginPlay for actor: AUIRootActor_Story, script: Scripts/UI/StoryScene.lua
 [DEBUG] ScriptComponent: Lua BeginPlay successful for Scripts/UI/StoryScene.lua`
                 },
-                method: 'The packaged Engine Dive build runs from the menu through START to StoryScene. The Shipping log records scene loading and initialization.'
+                method: 'The Shipping log records loading and initialization as the game opens StoryScene.'
             }
         ],
         troubleshooting: [
@@ -1734,7 +1734,7 @@ DC->OMSetRenderTargets(1, &Cache.RTV, Cache.DSV);`
     {
         week: '10',
         theme: 'More Than Just Weight',
-        title: 'Skeletal Mesh & Skinning Pipeline',
+        title: 'Skinning FBX characters',
         summary: 'I implemented the Skeletal Mesh Component and CPU skinning to render FBX characters and select their bones. I also corrected bind poses and added morph-target updates.',
         topic: 'Skinning',
         role: 'Character skinning and bone selection',
@@ -1752,11 +1752,11 @@ DC->OMSetRenderTargets(1, &Cache.RTV, Cache.DSV);`
         flow: 'FBX skeletal data → bind pose + skin weights → component / scene proxy → skinned vertices + bone tools',
         technologies: ['C++', 'FBX SDK', 'Skeletal Mesh', 'CPU Skinning', 'Picking', 'Morph Target'],
         results: [
-            'Established the component and renderer path required for imported skeletal assets.',
+            'Imported skeletal meshes render through the new component.',
             'Resolved the 90-degree bind-pose offset seen with mismatched Blender/FBX bind data.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Added skeletal import and rendering to the Week09 engine, including bind-pose correction, bone picking, and morph targets.',
+        evidenceStatus: 'Character poses',
+        evidenceNote: 'I added skeletal import and rendering to the week 9 engine. After aligning the bind pose, I checked bone selection and changes to the mesh from morph targets.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
@@ -1774,7 +1774,7 @@ DC->OMSetRenderTargets(1, &Cache.RTV, Cache.DSV);`
             }
         ],
         sourceUrl: 'https://github.com/HaXX0rBunny/Jungle_Week10_Team5/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week10 commits',
+        sourceLabel: 'My week 10 commits',
         troubleshooting: [
             {
                 title: 'Blender FBX skeleton imported with a 90-degree bind offset',
@@ -1886,8 +1886,8 @@ if (Loaded)
     {
         week: '11',
         theme: "Let's Go, Move!",
-        title: 'FBX Animation Pipeline',
-        summary: 'The goal was to play a new animation without importing the mesh again. I worked on reading FBX tracks and matching them to the target character’s skeleton.',
+        title: 'Importing FBX animations',
+        summary: 'I worked on matching FBX animation tracks to the bones of a character so we could play a different clip without importing the mesh again.',
         topic: 'Animation',
         role: 'Animation import and skeleton checks',
         objective: 'Import animation separately from skeletal meshes, check skeleton compatibility and reuse the cached assets in the editor and runtime.',
@@ -1906,8 +1906,8 @@ if (Loaded)
             'Animations can be replaced without importing the mesh again.',
             'The editor and the game play the same saved clip.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'The editor and game play back the same imported animation asset.',
+        evidenceStatus: 'Animation compatibility',
+        evidenceNote: 'Duplicate bone names could send a track to the wrong node. I logged the mapping between the file and the target skeleton.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
@@ -2032,7 +2032,7 @@ if (!bHasAuthoredScaleCurve)
     {
         week: '12',
         theme: 'Dance of the Dust',
-        title: 'Particle Runtime & Editor',
+        title: 'Editing and playing particles',
         summary: 'Duplicating a particle effect could leave the copy sharing data with the original. I gave the copy its own data and restored asset references when reopening saved effects.',
         topic: 'Particles',
         role: 'Particle editing and playback',
@@ -2053,8 +2053,8 @@ if (!bHasAuthoredScaleCurve)
             'The duplicate can be edited independently of the original effect.',
             'I separated editable settings from the data used for playback.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'The editor lets you duplicate an effect, edit its settings and preview the result.',
+        evidenceStatus: 'Live particle preview',
+        evidenceNote: 'When a setting changes, the running effect picks up the new LOD data.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
@@ -2180,7 +2180,7 @@ for (UParticleModule* EventModule : DeferredEventModules)
     {
         week: '13',
         theme: 'Understanding Focus and Force in 3D World, Two DOF Techniques',
-        title: 'Physics Asset Editor',
+        title: 'Physics Asset editor',
         summary: 'I built a Physics Asset editor that generates collision bodies from a character mesh and lets users select and edit them in the viewport.',
         topic: 'Physics',
         role: 'Collision shapes and viewport tools',
@@ -2198,18 +2198,18 @@ for (UParticleModule* EventModule : DeferredEventModules)
         flow: 'Skeletal mesh → generated physics bodies → viewport selection / gizmo edit → saved physics asset',
         technologies: ['C++', 'Physics Asset', 'Editor Tools', 'Picking', 'Gizmo'],
         results: [
-            'Implemented physics-asset creation and editing in the same tool.',
-            'Connected generation, inspection, transform editing, collision behavior, and physical materials in one tool.'
+            'The editor generates collision bodies from a character skeleton.',
+            'You can adjust their position and size, set collision rules and assign physical materials.'
         ],
-        evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented physics-body generation, viewport picking and gizmos, and the node, collision, and material-profile editing flow.',
+        evidenceStatus: 'Fitting bodies to a character',
+        evidenceNote: 'I moved and resized collision bodies in the viewport to check how closely they fit the character.',
         sourceUrl: 'https://github.com/puter2712git/Jungle_Week13_Team3/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week13 commits',
+        sourceLabel: 'My week 13 commits',
         troubleshootingEvidence: [
             {
                 caseId: 'physics-body-generation',
-                kicker: 'Physics preview runtime data',
-                title: 'The physics preview logged the generated body dimensions and bone-space scale used for drawing.',
+                kicker: 'Physics preview',
+                title: 'How the preview sizes collision bodies',
                 summary: 'The physics preview draws six generated Sphyl bodies using their radius, length, and bone-space scale. These values are also logged for size debugging.',
                 tags: ['Runtime log', 'Physics bodies', 'Case 01'],
                 facts: [
@@ -2294,8 +2294,8 @@ case EPhysicsAssetShapeType::Sphyl:
     {
         week: '14',
         theme: 'Final Game Jam, The Stage Is Set. Let the Game Begin!',
-        title: 'Final Game Integration & Tools',
-        summary: 'I connected the score and combat UI across scene changes in our team game. I also made the game skip the opening sequence on a restart.',
+        title: 'Cyber Runner and its editing tools',
+        summary: 'I kept scores and the combat UI in sync across scene changes in Cyber Runner. Players see the opening the first time they play and skip it on a restart.',
         topic: 'Integration',
         role: 'Scene transitions and combat UI',
         objective: 'Connect the engine and content from scene loading and countdown through combat, scoring, cutscenes and ending credits.',
@@ -2312,30 +2312,30 @@ case EPhysicsAssetShapeType::Sphyl:
         flow: 'Unreal-authored scene/UI assets → custom import and runtime binding → game flow + scoring → cutscenes / audio / ending',
         technologies: ['C++', 'Unreal Export', 'Lua', 'RmlUi', 'FMOD', 'Game Flow'],
         results: [
-            'Connected editor-authored content and engine systems into the final playable game sequence.',
-            'Delivered user-facing flow and feedback across combat, scoring, scene changes, retry, and cutscenes.'
+            'I connected the menu, the Tokyo level and the boss encounter through to the ending credits.',
+            'The UI tracks combat and scoring, and changes with cutscenes, scene transitions and retries.'
         ],
-        evidenceStatus: 'Implemented systems',
+        evidenceStatus: 'Loading during the opening',
         evidenceNote: 'The game enters combat once the opening and loading both finish. A restart skips the opening.',
         sourceUrl: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week14 commits',
+        sourceLabel: 'My week 14 commits',
         troubleshootingEvidence: [
             {
                 placement: 'result',
-                title: 'The final game jam connects menu, countdown, boss combat, HUD, and ending credits.',
-                summary: 'Cyber Runner presents the full player-facing flow in the custom engine: choose a mode, enter through the film countdown, fight the Ascendant boss in the completed Tokyo level, track HP, Core, Chain, Burst feedback, and finish on the four-member team credits.',
+                title: 'From the menu to the boss fight',
+                summary: 'Our four-person team built Cyber Runner in our own engine. After mode selection and a film countdown, players face Ascendant in Tokyo. The HUD tracks HP, Core, Chain and Burst. The game ends with the team credits.',
                 figures: [
                     {
                         stage: 'Main menu',
                         src: 'Assets/images/gametechlab/evidence/week14-cyber-runner-menu.png',
                         alt: 'Cyber Runner main menu with Start Game, Training Map, Credits, and Exit options',
-                        caption: 'The menu exposes the playable route, training map, credits, and exit through the final RmlUi flow.'
+                        caption: 'The RmlUi menu lets players start the game, open the training map, view the credits or quit.'
                     },
                     {
                         stage: 'Film countdown',
                         src: 'Assets/images/gametechlab/evidence/week14-cyber-runner-countdown.png',
                         alt: 'Cyber Runner film-leader countdown displaying the number two before gameplay',
-                        caption: 'The film-leader transition covers asynchronous scene preparation before control is handed to gameplay.'
+                        caption: 'The film countdown plays while the next scene loads. The player takes control once the scene is ready.'
                     },
                     {
                         stage: 'Boss encounter',
@@ -2353,36 +2353,36 @@ case EPhysicsAssetShapeType::Sphyl:
                         stage: 'Four-member team credits',
                         src: 'Assets/images/gametechlab/evidence/week14-cyber-runner-credits.png',
                         alt: 'Cyber Runner ending credits listing team members including team member four Sanghyeon Cho',
-                        caption: 'The ending flow reaches the four-member team credits and lists 조상현 as Team Member 04.'
+                        caption: 'The credits list all four team members. My name, 조상현, appears as Team Member 04.'
                     }
                 ]
             },
             {
                 placement: 'result',
                 kicker: 'Film countdown UI',
-                title: 'The countdown was refined into a layered transition that matches the final game flow.',
-                summary: 'RmlUi and Lua drive the PICTURE START label, sprockets, rings, crosshair, countdown number, grain, vignette, and sweep animation. The sequence below shows the first implementation, layout adjustment, and final in-game result.',
+                title: 'A film countdown for the loading screen',
+                summary: 'I used RmlUi and Lua to animate a sweep around the countdown. The film design includes the PICTURE START label, sprocket holes, rings, a crosshair, grain and a vignette.',
                 tags: ['RmlUi + Lua', 'Film countdown', 'Runtime UI'],
                 figures: [
                     {
                         stage: 'Initial countdown implementation',
                         src: 'Assets/images/gametechlab/evidence/week14-film-countdown-initial-3-20260608.png',
                         alt: 'Week14 initial in-engine film countdown prototype with sepia film strips, sprocket holes, rings, crosshair, single sweep line, Picture Start label, and number three',
-                        caption: 'The first 3→2→1 implementation uses a rotating sweep line and the initial film-frame treatment.',
+                        caption: 'The first version counted down from 3 to 1 with a rotating line inside a film frame.',
                         fit: 'wide'
                     },
                     {
-                        stage: 'Layout-isolation diagnostic',
+                        stage: 'Checking the layout',
                         src: 'Assets/images/gametechlab/evidence/week14-film-countdown-layout-20260610.png',
                         alt: 'Week14 film countdown UI layout diagnostic showing only the responsive outer circle, inner circle, and crosshair guides',
-                        caption: 'A later diagnostic isolates the responsive center, outer and inner circles, and crosshair from the presentation layers.',
+                        caption: 'I hid the film effects to check how the center, rings and crosshair lined up at different screen sizes.',
                         fit: 'wide'
                     },
                     {
-                        stage: 'Final runtime state',
+                        stage: 'In the game',
                         src: 'Assets/images/gametechlab/evidence/week14-film-countdown-styled-20260610.png',
                         alt: 'Week14 completed film countdown UI showing a sepia film gate, sprocket holes, grain, sweep arm, Picture Start label, and number five',
-                        caption: 'The refined output restores the full presentation at digit five and shows the filled sector, moving sprockets, grain, vignette, and layered number treatment together.',
+                        caption: 'At 5, the sweep fills a sector around the number as the sprocket holes move. Grain and a vignette cover the frame.',
                         fit: 'wide'
                     }
                 ],
@@ -2405,70 +2405,70 @@ for i = 0, FILM_SWEEP_SECTOR_FRAME_COUNT - 1 do
         i == frameIndex and sectorOpacity or 0.0)
 end`
                 },
-                method: 'The three views show the initial countdown, responsive guide layout, and final layered runtime state.'
+                method: 'I compared the first countdown, the layout guides and the finished animation in the game.'
             },
             {
                 placement: 'result',
-                kicker: 'Completed Week14 scene placement',
-                title: 'The Tokyo level scene placement was completed.',
-                summary: 'Buildings, transit geometry, and streets are assembled into the Tokyo level. The troubleshooting section covers the placement and orientation fixes made during import.',
+                kicker: 'Week 14',
+                title: 'Building the Tokyo level',
+                summary: 'I brought buildings, transit structures and roads into one scene, then corrected their positions and orientations after import.',
                 figures: [
                     {
-                        stage: 'Completed scene placement',
+                        stage: 'Tokyo after placement',
                         src: 'Assets/images/gametechlab/evidence/week14-level-placement-after-20260608.png',
                         alt: 'Completed Week14 Tokyo scene placement with aligned buildings, transit geometry, and street-scale structures',
-                        caption: 'Building volumes, transit geometry, and street-scale structures are shown in their completed scene placement.',
+                        caption: 'Buildings and transit structures line the streets.',
                         fit: 'hero'
                     }
                 ]
             },
             {
                 caseId: 'scene-import-validation',
-                kicker: 'Case 02 attachment, import process and result',
-                title: 'The captures document import placement, orientation checks, and the successful result.',
-                summary: 'The sequence moves from the scattered import through structure-placement and orientation checks. The final Unreal Editor view shows the Tokyo level correctly assembled with the selected static mesh retaining Rotation 0° and Scale 1.0.',
+                kicker: 'Tokyo import',
+                title: 'Straightening the imported streets',
+                summary: 'The imported pieces were scattered and some were tilted. After realigning them, I checked the selected static mesh in Unreal Editor. Its rotation was 0° and its scale was 1.0.',
                 tags: ['Process captures', 'Scene import', 'Transform verification'],
                 figures: [
                     {
-                        stage: 'Process 01, scattered import',
+                        stage: 'First import',
                         src: 'Assets/images/gametechlab/evidence/week14-level-placement-before-20260607.png',
                         alt: 'Week14 Tokyo import process with scene meshes scattered throughout the editor viewport before placement was completed',
-                        caption: 'Imported modules and surfaces are still dispersed while the level layout is being assembled.',
+                        caption: 'The imported building modules and surfaces are still scattered.',
                         fit: 'wide'
                     },
                     {
-                        stage: 'Process 02, structure placement check',
+                        stage: 'Checking placement',
                         src: 'Assets/images/gametechlab/evidence/week14-level-placement-progress-20260607.png',
                         alt: 'Week14 editor view checking the placement and orientation of transit structures and building surfaces while assembling the Tokyo scene',
-                        caption: 'Transit modules and building surfaces are inspected at close range while their placement and orientation are being aligned.',
+                        caption: 'I checked the position and orientation of transit structures and building surfaces up close.',
                         fit: 'wide'
                     },
                     {
-                        stage: 'Process 03, orientation diagnosis',
+                        stage: 'Tilted streets',
                         src: 'Assets/images/gametechlab/evidence/week14-tokyo-current-inspection.png',
                         alt: 'Custom engine editor showing the imported Tokyo scene tilted sideways during transform inspection',
-                        caption: 'The tilted Tokyo_Current viewport records the orientation problem investigated during import validation.',
+                        caption: 'The streets appear tilted in the Tokyo_Current viewport.',
                         fit: 'wide'
                     },
                     {
-                        stage: 'Process 04, orientation verification',
+                        stage: 'Checking orientation',
                         src: 'Assets/images/gametechlab/evidence/week14-tokyo-verify-train.png',
                         alt: 'Custom engine editor showing an upright Tokyo street in the Tokyo Verify Train scene',
-                        caption: 'The dedicated Tokyo_Verify_Train scene checks that imported street geometry is upright.',
+                        caption: 'I used Tokyo_Verify_Train to check that the imported streets were upright.',
                         fit: 'wide'
                     },
                     {
-                        stage: 'Successful import result, Unreal Editor',
+                        stage: 'In Unreal Editor',
                         src: 'Assets/images/gametechlab/evidence/week14-import-result-unreal-editor.png',
                         alt: 'Unreal Editor showing the correctly assembled Tokyo level with upright buildings, roads, foliage, and a selected static mesh',
-                        caption: 'The Tokyo level is correctly assembled with upright buildings, roads, and foliage; the selected static mesh reports Rotation 0° and Scale 1.0.',
+                        caption: 'Buildings, roads and foliage are upright. The selected mesh shows Rotation 0° and Scale 1.0.',
                         fit: 'wide'
                     }
                 ]
             },
             {
                 kicker: 'Decal and foliage rendering fixes',
-                title: 'Mask sampling and pre-depth routing removed the rectangular backgrounds around decals and foliage.',
+                title: 'Rectangles around decals and leaves',
                 summary: 'Masked foliage was entering a pre-depth pass that ignored its transparency, while grayscale decal textures were sampling a synthetic alpha channel that was always opaque. The fix routes masked foliage around that pre-depth path and derives decal coverage from the stored grayscale channel.',
                 tags: ['Alpha mask', 'Pre-depth', 'Decal coverage'],
                 figures: [
@@ -2483,7 +2483,7 @@ end`
                         stage: 'Decal defect',
                         src: 'Assets/images/gametechlab/evidence/week14-decal-background-before-20260609.png',
                         alt: 'Selected Tokyo ground decal before the grayscale coverage fix, with a rectangular background visible around the pink marking',
-                        caption: 'The pink rectangular background is the rendering defect; the white outline is the editor selection indicator.',
+                        caption: 'The pink rectangle is the defect. The white outline marks the editor selection.',
                         fit: 'contain'
                     }
                 ],
@@ -2506,7 +2506,7 @@ if (Pass == ERenderPass::PreDepth &&
             {
                 caseId: 'scene-import-validation',
                 kicker: 'Blocking-volume unit correction',
-                title: 'The imported collision volume now uses the same meter scale in both its scale field and world matrix.',
+                title: 'Why a collision volume grew to 100 times its size',
                 summary: 'The exporter previously mixed centimeter-based bounds with meter-based placement data. Converting the matrix override to meters removed the 100× collision-volume scale error.',
                 tags: ['Scene import', 'Unit conversion', 'World matrix'],
                 facts: [
@@ -2526,8 +2526,8 @@ matrix = world_matrix_rows(transform, override_scale=scale)`
             {
                 caseId: 'game-flow-state',
                 kicker: 'Async scene transition',
-                title: 'The transition waited after the cutscene, then committed only when Tokyo_Current became ready.',
-                summary: 'After the cutscene, the game waits for scene loading to finish before committing the transition. This keeps gameplay from starting before Tokyo_Current is ready.',
+                title: 'When the cutscene ends before the level loads',
+                summary: 'I held the transition until Tokyo_Current was ready so the game could finish loading before play began.',
                 tags: ['Packaged build', 'Async loading', 'Case 01'],
                 facts: [
                     { label: 'Transition sequence', value: 'Wait → Ready → Commit', detail: 'Tokyo_Current packaged run' }
@@ -2546,8 +2546,8 @@ matrix = world_matrix_rows(transform, override_scale=scale)`
             {
                 caseId: 'game-flow-state',
                 kicker: 'Clear-time persistence',
-                title: 'The completed run time was written consistently to both clear-score storage and the scoreboard.',
-                summary: 'The completed run took 85.688 seconds. Both the clear-score file and scoreboard store that result for use after the scene transition.',
+                title: 'Keeping the clear time across scenes',
+                summary: 'I saved the 85.688-second run in the score file and the scoreboard so the next scene could read the same time.',
                 tags: ['Clear-time storage', 'Score persistence', 'Case 01'],
                 facts: [
                     { label: 'Persisted value', value: '85.688 sec', detail: 'LastClearScore.txt = GameFlowScoreboard.tsv' }
@@ -2563,7 +2563,7 @@ GameFlowScoreboard.tsv
 85.688
 ...`
                 },
-                method: 'LastClearScore.txt and GameFlowScoreboard.tsv each store 85.688 seconds for this run.'
+                method: 'I compared the times in LastClearScore.txt and GameFlowScoreboard.tsv.'
             }
         ],
         troubleshooting: [
@@ -2726,10 +2726,7 @@ end`
     }
 ];
 
-// Retain the detailed cases above; show the cases that explain a
-// meaningful engineering decision. Closely related symptoms are merged into one
-// root-cause narrative so the troubleshooting tab reads as a technical record,
-// not as an unfiltered commit log.
+// Entries can group related fixes by their indices in the weekly issue list.
 const labTroubleshootingCuration = {
     '01': [0, 2],
     '02': [
@@ -2737,7 +2734,7 @@ const labTroubleshootingCuration = {
             indices: [1, 2, 3],
             codeSource: 2,
             content: {
-                title: 'SkySphere rendering mixed background-pass ordering, depth state, and normal conventions',
+                title: 'The sky hid the scene or disappeared entirely',
                 symptom: 'The SkySphere could occlude scene geometry, disappear when depth writes were disabled, or produce a distorted gradient.',
                 cause: 'It was sorted with ordinary opaque meshes, the depth-write toggle also disabled depth testing, and the shader used scaled inside-facing normals.',
                 fix: 'Render it as background geometry with depth testing retained and depth writes disabled, then derive the gradient from a normalized world direction.',
@@ -2751,7 +2748,7 @@ const labTroubleshootingCuration = {
             indices: [4, 5],
             codeSource: 4,
             content: {
-                title: 'Picking rays and equal-depth highlights used inconsistent pixel and depth rules',
+                title: 'Missed clicks on thin meshes and missing selection highlights',
                 symptom: 'Cursor picks could miss thin geometry and the selected gizmo highlight disappeared when it shared depth with the base pass.',
                 cause: 'The ray started at the pixel corner while the highlight pass used a strict less-than depth comparison.',
                 fix: 'Sample the pixel center with a half-pixel offset and allow the highlight pass to accept equal depth.',
@@ -2765,7 +2762,7 @@ const labTroubleshootingCuration = {
             indices: [1, 2],
             codeSource: 1,
             content: {
-                title: 'OBJ ingestion needed a versioned binary cache and indexed geometry build',
+                title: 'Repeated OBJ parsing and duplicate vertices',
                 symptom: 'Cold loads repeatedly parsed text OBJ data while face-corner expansion duplicated vertices and material searches.',
                 cause: 'There was no validated binary format, and the importer rebuilt every corner while resolving materials linearly.',
                 fix: 'Add a versioned .dasset header and binary reader/writer, reuse indices for matching vertices, and reduce material searches to a single traversal.',
@@ -2776,7 +2773,7 @@ const labTroubleshootingCuration = {
             indices: [4, 5],
             codeSource: 4,
             content: {
-                title: 'Reloaded static meshes lost dependencies while asset caches retained GPU ownership',
+                title: 'Missing meshes after reload and GPU resources left at shutdown',
                 symptom: 'Scene reloads could lose mesh and UV-scroll state, and shutdown left SRVs and cached assets owned past their intended lifetime.',
                 cause: 'Serialized components did not restore every asset dependency, while cache teardown erased entries without explicitly releasing GPU-facing references.',
                 fix: 'Restore mesh dependencies and UV state during load, then clear SRVs and asset caches through explicit teardown paths.',
@@ -2789,7 +2786,7 @@ const labTroubleshootingCuration = {
             indices: [0, 3],
             codeSource: 3,
             content: {
-                title: 'Dense-scene queries needed scalable traversal without terminal-node data loss',
+                title: 'Slow picking and missed selections in a scene with 50,000 objects',
                 symptom: 'The 50,000-object workload made picking expensive, while objects could disappear when the SceneGraph reached maximum depth.',
                 cause: 'Queries fell back to per-triangle and per-object work, and terminal leaves failed to retain every remaining object.',
                 fix: 'Use spatial broad-phase traversal for dense queries and store all remaining objects in terminal leaves.',
@@ -2805,7 +2802,7 @@ const labTroubleshootingCuration = {
             indices: [0, 8],
             codeSource: 0,
             content: {
-                title: 'Height Fog reconstruction diverged at the sky and admitted non-finite far-depth inputs',
+                title: 'Fog broke at the horizon and distant pixels turned black',
                 symptom: 'A hard horizon seam separated sky from geometry, while far-depth pixels could become unstable or black.',
                 cause: 'The sky used a constant fog branch, and homogeneous reconstruction could divide by an invalid W or propagate non-finite values.',
                 fix: 'Reconstruct a sky ray through InvViewProj, evaluate the same fog function used by geometry, and guard W, ray, exponent, and final output.',
@@ -2816,7 +2813,7 @@ const labTroubleshootingCuration = {
             indices: [1, 4],
             codeSource: 1,
             content: {
-                title: 'Fog and decal blend paths overwrote destination alpha and made geometry transparent',
+                title: 'Fog and decals made meshes transparent',
                 symptom: 'Projected RGB looked valid, but the shared render target accumulated polluted alpha and near geometry became transparent in the editor.',
                 cause: 'The blend state copied source opacity into destination alpha instead of preserving the scene alpha channel.',
                 fix: 'Blend the fog/decal RGB contribution while retaining destination alpha.',
@@ -2830,7 +2827,7 @@ const labTroubleshootingCuration = {
             indices: [0, 3],
             codeSource: 0,
             content: {
-                title: 'Shader reload invalidated cache entries without completing the GPU resource lifecycle',
+                title: 'Shader changes went unnoticed and cached GPU resources leaked',
                 symptom: 'Changes in included shader files could be missed, and cache teardown discarded entries while owned resources were still live.',
                 cause: 'Dependency tracking and cache invalidation were incomplete, and resource release was not coupled to entry removal.',
                 fix: 'Track include dependencies, rebuild affected variants, and release owned GPU resources before cache entries are erased.',
@@ -2846,7 +2843,7 @@ const labTroubleshootingCuration = {
             indices: [2, 5],
             codeSource: 5,
             content: {
-                title: 'Point-shadow PCF was bypassed and discontinuous across cube-face boundaries',
+                title: 'Point shadows broke at cube map seams',
                 symptom: 'Point lights skipped the requested filter path, and filtered shadows showed seams where samples crossed cube faces.',
                 cause: "The lighting path bypassed PCF, and the filter basis changed abruptly at cube-face boundaries.",
                 fix: 'Route point shadows through PCF, derive a tangent and bitangent from the light-to-surface direction, and place eight Poisson samples in that plane.',
@@ -2861,7 +2858,7 @@ const labTroubleshootingCuration = {
             indices: [3, 4],
             codeSource: 4,
             content: {
-                title: 'Destroyed components remained in overlap and tick queues as dangling references',
+                title: 'Deleted components lingered in overlap lists and the tick queue',
                 symptom: 'Components destroyed during a frame could still be reached through overlap peers or queued tick functions.',
                 cause: 'Raw-pointer collections outlived their owners and teardown did not unlink every bidirectional relationship.',
                 fix: 'Unlink overlap peers during teardown and validate owner lifetime before executing queued tick work.',
@@ -2877,7 +2874,7 @@ const labTroubleshootingCuration = {
             indices: [1, 2],
             codeSource: 1,
             content: {
-                title: 'FBX animation cache keys did not identify the source stack and target skeleton',
+                title: 'Cached FBX animations could use the wrong stack or skeleton',
                 symptom: 'A valid cache file could return animation from another stack or data built for a different skeleton.',
                 cause: 'The cache contract omitted stack identity and a stable target-skeleton signature.',
                 fix: 'Include source stack, importer version, and skeleton identity in validation and reject mismatched cache entries.',
@@ -2889,7 +2886,7 @@ const labTroubleshootingCuration = {
             indices: [4, 5],
             codeSource: 4,
             content: {
-                title: 'FBX track import mixed parent-basis conversion and synthesized missing scale channels',
+                title: 'FBX imports changed bone poses and added unwanted scaling',
                 symptom: 'Imported bones could drift from the authored pose and bones without scale curves acquired artificial scale animation.',
                 cause: 'Local transforms used inconsistent parent bases, while missing scale keys were treated as animated values.',
                 fix: 'Convert parent and child transforms in the same runtime basis and preserve bind scale when no authored scale channel exists.',
@@ -2902,7 +2899,7 @@ const labTroubleshootingCuration = {
             indices: [0, 3],
             codeSource: 3,
             content: {
-                title: 'Particle assets shared ownership between editor caches, runtime data, and duplicated child graphs',
+                title: 'Editing a duplicate particle effect could change the original',
                 symptom: 'Editing or duplicating one particle asset could leave stale compiled pointers or affect another asset through shared child objects.',
                 cause: 'The asset graph, editor cache, and runtime representation shared ownership boundaries and shallow-copied modules.',
                 fix: 'Make the asset own a deep-cloned child graph and let runtime components consume separately compiled LOD data.',
@@ -2919,7 +2916,7 @@ const labTroubleshootingCuration = {
             indices: [0, 1, 2],
             codeSource: 2,
             content: {
-                title: 'Async scene flow needed explicit transition, persistence, and retry states',
+                title: 'Scene changes lost scores and retries replayed the opening',
                 symptom: 'A completed score could be lost, cutscenes could finish before the target scene was ready, and retry replayed first-entry presentation.',
                 cause: 'Scene transition, persistence, readiness, and first-entry/retry behavior were coupled to one transient flow.',
                 fix: 'Persist the score before transition, introduce Wait → Ready → Commit states, and branch first entry from retry.',
@@ -2930,7 +2927,7 @@ const labTroubleshootingCuration = {
             indices: [3, 4],
             codeSource: 4,
             content: {
-                title: 'Unreal scene import mixed centimeter scale and orientation conventions',
+                title: 'Unreal scene imports changed scale and orientation',
                 symptom: 'Blocking volumes were exported at 100× matrix scale while environment and light actors arrived with incorrect orientation.',
                 cause: 'World matrices remained in centimeters while scalar fields used meters, and Unreal basis conversion was incomplete across imported actor types.',
                 fix: 'Normalize exported matrices to meters and apply an explicit basis and rotation conversion to environment and light transforms.',
@@ -3152,7 +3149,7 @@ function evidencePanelMarkup(panel, { attached = false, result = false } = {}) {
                     const caption = escapeMarkup(figure.caption);
 
                     return `<figure class="lab-runtime-evidence-figure${fitClass}">
-                                <a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="${escapeMarkup(formatLabText('openEvidenceAria', 'Open full-size evidence: {stage}', { stage }))}">
+                                <a href="${src}" target="_blank" rel="noopener noreferrer" aria-label="${escapeMarkup(formatLabText('openEvidenceAria', 'Open {stage} at full size', { stage }))}">
                                     <img src="${src}" alt="${alt}" loading="lazy" decoding="async">
                                 </a>
                                 <figcaption>
@@ -3204,7 +3201,7 @@ function evidencePanelMarkup(panel, { attached = false, result = false } = {}) {
         : '';
     const limitations = panel.limitations?.length
         ? `<div class="lab-runtime-evidence-limits">
-                <span>${escapeMarkup(getLabText('scopeLimits', 'Evidence basis'))}</span>
+                <span>${escapeMarkup(getLabText('scopeLimits', 'Test conditions'))}</span>
                 <ul>${panel.limitations.map(item => `<li>${escapeMarkup(item)}</li>`).join('')}</ul>
            </div>`
         : '';
@@ -3219,7 +3216,7 @@ function evidencePanelMarkup(panel, { attached = false, result = false } = {}) {
         : '';
     const validation = trace || notes
         ? `<details class="lab-runtime-evidence-validation">
-                <summary>${escapeMarkup(getLabText('validationDetails', 'Validation details'))}</summary>
+                <summary>${escapeMarkup(getLabText('validationDetails', 'How I checked it'))}</summary>
                 <div class="lab-runtime-evidence-validation-body">${trace}${notes}</div>
            </details>`
         : '';
@@ -3348,7 +3345,7 @@ function renderDetailPanel() {
                     ${listMarkup(week.results)}
                 </section>
                 <section class="lab-detail-card lab-evidence-card">
-                    <span class="lab-detail-label">${window.PortfolioI18n?.t?.('global.evidenceStatus', 'Evidence status') || 'Evidence status'}</span>
+                    <span class="lab-detail-label">${window.PortfolioI18n?.t?.('global.evidenceStatus', 'Notes') || 'Notes'}</span>
                     <h4>${week.evidenceStatus}</h4>
                     <p>${week.evidenceNote}</p>
                     ${sourceLink}
@@ -3427,10 +3424,10 @@ function renderDetailPanel() {
         content = `
             <div class="lab-trouble-intro">
                 <div class="lab-trouble-intro-heading">
-                    <span class="lab-detail-label">${getLabText('commitDerivedLabel', 'Curated engineering cases')}</span>
+                    <span class="lab-detail-label">${getLabText('commitDerivedLabel', 'Bug fixes')}</span>
                     <strong>${troubleshootingCountLabel}</strong>
                 </div>
-                <p>${getLabText('troubleshootingIntro', 'Problems, their causes, and the code changes used to resolve them.')}</p>
+                <p>${getLabText('troubleshootingIntro', 'What went wrong and how I fixed it.')}</p>
             </div>
             ${pending}
             ${cases}

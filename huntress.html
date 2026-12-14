@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Huntress: C++ menu, store and combat HUD development, input handling, and UI troubleshooting." data-huntress-meta="description">
-    <title data-huntress-meta="title">Huntress, C++ UI Systems & Gameplay Integration</title>
+    <meta name="description" content="I built the menus, shop and combat HUD for Huntress in C++ and fixed a bug that processed a single click twice." data-huntress-meta="description">
+    <title data-huntress-meta="title">Huntress, game UI in C++</title>
     <link rel="canonical" href="https://haxx0rbunny.github.io/huntress.html">
     <meta property="og:type" content="website">
     <meta property="og:title" content="Huntress, C++ UI Systems & Gameplay Integration">
-    <meta property="og:description" content="Huntress: C++ menu, store and combat HUD development, input handling, and UI troubleshooting.">
+    <meta property="og:description" content="I built the menus, shop and combat HUD for Huntress in C++ and fixed a bug that processed a single click twice.">
     <meta property="og:url" content="https://haxx0rbunny.github.io/huntress.html">
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/huntress-gameplay.jpg">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
@@ -33,11 +33,11 @@
         <section class="huntress-hero" id="top">
             <div class="container huntress-hero-grid">
                 <div class="huntress-hero-copy">
-                    <p class="section-kicker">C++ Team Project, Alpha Engine</p>
+                    <p class="section-kicker">C++ team project, Alpha Engine</p>
                     <h1>Huntress</h1>
                     <p class="huntress-hero-role">Menus, shop and combat HUD</p>
                     <p class="huntress-hero-lede">
-                        In this turn-based game, players buy equipment in the shop and use it in battle. I built the menus, shop and combat HUD, then fixed a bug where one click triggered both a UI action and a gameplay action.
+                        Huntress is a 2D turn-based game where players buy equipment to use in battle. I built the menus, shop and combat HUD and fixed a bug that changed the player's aim when they clicked an item.
                     </p>
 
                     <div class="huntress-hero-actions" aria-label="Project links">
@@ -60,7 +60,7 @@
                             <dd>C++, Alpha Engine, FMOD</dd>
                         </div>
                         <div>
-                            <dt>Implementation focus</dt>
+                            <dt>My role</dt>
                             <dd>Menu input, shop and combat HUD</dd>
                         </div>
                     </dl>
@@ -75,7 +75,7 @@
                     </div>
                     <div class="huntress-media-caption">
                         <img src="Assets/images/huntress/huntress-logo.png" alt="Huntress game logo">
-                        <p><strong>Gameplay demo</strong><span>The store, combat and UI working together in a recorded play session.</span></p>
+                        <p><strong>Gameplay demo</strong><span>Buying an item in the shop and using it in battle.</span></p>
                     </div>
                 </div>
             </div>
@@ -95,29 +95,29 @@
             <div class="container presentation-sheet">
                 <header class="huntress-section-heading" data-section="01">
                     <div>
-                        <p class="section-kicker">01, Project Overview</p>
-                        <h2>From choosing items to using them in combat</h2>
+                        <p class="section-kicker">01 Overview</p>
+                        <h2>How purchases carry over into combat</h2>
                     </div>
-                    <p>Players buy upgrades, enter combat and return to the store after the fight. I connected the HUD to inventory and stat changes, and handled camera input and draw order for each screen.</p>
+                    <p>Players return to the shop after each fight. I updated the HUD whenever inventory or stats changed and handled camera input and draw order for each screen.</p>
                 </header>
 
                 <div class="huntress-overview-grid">
                     <article class="huntress-summary-card huntress-summary-card--wide">
-                        <span>Player loop</span>
-                        <h3>Store → prepare → aim → fire → resolve</h3>
+                        <span>Gameplay</span>
+                        <h3>From buying gear to resolving a turn</h3>
                         <div class="huntress-flow" aria-label="Huntress game loop">
                             <strong>Buy items</strong><i></i><strong>Enter combat</strong><i></i><strong>Read wind</strong><i></i><strong>Set angle &amp; power</strong><i></i><strong>Launch</strong>
                         </div>
                     </article>
                     <article class="huntress-summary-card">
-                        <span>Primary scope</span>
-                        <h3>Interface systems</h3>
-                        <p>Menu, store, combat HUD, escape/control overlays, buttons, hover behavior, tooltips, and item-selection integration.</p>
+                        <span>My role</span>
+                        <h3>Menus and combat screens</h3>
+                        <p>I built the menus, shop and combat HUD, including the Escape menu and controls overlay. I also handled button clicks, hover feedback, tooltips and item selection.</p>
                     </article>
                     <article class="huntress-summary-card">
-                        <span>Core constraint</span>
-                        <h3>Shared real-time loop</h3>
-                        <p>UI and gameplay share an update loop. I separated their input regions and object lifetimes so clicking the HUD would not also change the aim, and the HUD would not access combat objects after they were released.</p>
+                        <span>Input and object lifetimes</span>
+                        <h3>One update loop for the UI and combat</h3>
+                        <p>I separated input regions so clicking the HUD would leave the player's aim unchanged. I also stopped the HUD from reading combat objects after the game released them.</p>
                     </article>
                 </div>
 
@@ -130,7 +130,7 @@
                     </div>
                     <figcaption>
                         <span>Combat tutorial</span>
-                        <strong>Combat HUD and aiming guide in context</strong>
+                        <strong>Reading the combat HUD</strong>
                         <p>The HUD shows item slots, current and previous angles, movement and power gauges, and both health bars.</p>
                         <ol class="hud-callouts">
                             <li data-i18n="global.hudItems">Item slots and selection</li>
@@ -146,17 +146,17 @@
             <div class="container presentation-sheet">
                 <header class="huntress-section-heading" data-section="02">
                     <div>
-                        <p class="section-kicker">02, Role &amp; Contribution</p>
-                        <h2>Menu, store and combat UI development</h2>
+                        <p class="section-kicker">02 My role</p>
+                        <h2>Menus, shop and combat HUD</h2>
                     </div>
-                    <p>I built the menus, store and combat HUD. My work included deciding which screen receives a click and when to refresh the item slots.</p>
+                    <p>I decided which screen handled each click and when the item slots should refresh after a purchase.</p>
                 </header>
 
                 <div class="field-study store-study">
                     <div>
                         <small>StoreUI.cpp / CombatUI.cpp</small>
-                        <h3 data-i18n="index.storeTitle">The store updated. The combat HUD didn’t.</h3>
-                        <p data-i18n="index.storeBody">The purchase went through, but the combat UI still showed the old inventory. I fixed the refresh when buying an item and connected clicks on each slot to the matching skill.</p>
+                        <h3 data-i18n="index.storeTitle">The combat HUD still showed the old inventory</h3>
+                        <p data-i18n="index.storeBody">I updated the combat slots when a purchase went through. Clicking a slot now selects the corresponding skill.</p>
                         <a href="https://github.com/HaXX0rBunny/Huntress/commit/3f82bc61e80dcae5c53b7703b55298911269ab3b" target="_blank" rel="noopener noreferrer"><span data-i18n="index.storeChange">Store and combat UI changes</span> ↗</a>
                         <a href="https://github.com/HaXX0rBunny/Huntress/commit/3e250e8b4ea543deddae563258fce769a1eeb4f0" target="_blank" rel="noopener noreferrer"><span data-i18n="index.storeInput">Switching to click selection</span> ↗</a>
                     </div>
@@ -167,35 +167,35 @@
                     </ol>
                 </div>
                 <div class="huntress-metric-grid">
-                    <article><strong>Combat UI</strong><span>State-driven HUD</span><small>HP, wind, angle, power, inventory</small></article>
-                    <article><strong>Store UI</strong><span>Purchase and item flow</span><small>Buttons, gold, inventory, tooltips</small></article>
+                    <article><strong>Combat UI</strong><span>Combat stats</span><small>HP, wind, angle, movement, power, inventory</small></article>
+                    <article><strong>Shop UI</strong><span>Purchases and item selection</span><small>Buttons, gold, inventory, tooltips</small></article>
                     <article><strong>UI Layer</strong><span>World, UI and text layers</span><small>World → Interface → Text</small></article>
-                    <article><strong>Input</strong><span>Separate UI and aiming input</span><small>HUD interaction, world aiming boundary</small></article>
+                    <article><strong>Input</strong><span>Clicks and aiming</span><small>Exclude clicks inside the HUD</small></article>
                 </div>
 
                 <div class="huntress-contribution-grid">
                     <article class="huntress-panel">
-                        <span class="huntress-panel-label">Implemented &amp; integrated</span>
+                        <span class="huntress-panel-label">What I built</span>
                         <ul class="huntress-check-list">
-                            <li>Built menu, store, combat HUD, escape menu, control guide, and item-information modules.</li>
+                            <li>Built the menus, shop, combat HUD, Escape menu, controls guide and item information panels.</li>
                             <li>Connected <code>ButtonComp</code> callbacks to store purchases and combat item selection.</li>
-                            <li>Separated interface components from world graphics to make the draw sequence explicit.</li>
-                            <li>Bound HUD values to player/enemy HP, wind, angle, movement, power, gold, and inventory state.</li>
-                            <li>Resolved input overlap between screen-space controls and world-space aiming.</li>
-                            <li>Used feature branches and merges to share and integrate work with the team.</li>
+                            <li>Separated UI components from world graphics to control draw order.</li>
+                            <li>Updated the HUD with both health bars, wind, angle, movement, power, gold and inventory.</li>
+                            <li>Used screen coordinates to keep HUD clicks from changing the player's aim.</li>
+                            <li>Merged my feature branches with the team's work.</li>
                         </ul>
                     </article>
 
                     <article class="huntress-panel">
-                        <span class="huntress-panel-label">Representative implementation files</span>
+                        <span class="huntress-panel-label">Files I worked on</span>
                         <div class="huntress-file-ownership">
-                            <div><span>CombatUI.cpp</span><strong>HUD state binding</strong></div>
-                            <div><span>StoreUI.cpp</span><strong>Purchase, inventory, tooltip flow</strong></div>
-                            <div><span>EscMenu.cpp</span><strong>Pause and escape-state flow</strong></div>
-                            <div><span>ControlUI.cpp</span><strong>Control-guide presentation</strong></div>
-                            <div><span>ItemInfo.cpp</span><strong>Item-information lifetime</strong></div>
+                            <div><span>CombatUI.cpp</span><strong>Combat stats</strong></div>
+                            <div><span>StoreUI.cpp</span><strong>Purchases, inventory and tooltips</strong></div>
+                            <div><span>EscMenu.cpp</span><strong>Pause and Escape menu</strong></div>
+                            <div><span>ControlUI.cpp</span><strong>Controls guide</strong></div>
+                            <div><span>ItemInfo.cpp</span><strong>Item information and cleanup</strong></div>
                         </div>
-                        <p class="huntress-panel-note">The fixes below include code comparisons and links to the relevant commits.</p>
+                        <p class="huntress-panel-note">Each bug report links to the commit and shows the code before and after the fix.</p>
                     </article>
                 </div>
 
@@ -206,8 +206,8 @@
             <div class="container presentation-sheet">
                 <header class="huntress-section-heading" data-section="03">
                     <div>
-                        <p class="section-kicker">03, Architecture &amp; Technical Challenges</p>
-                        <h2>How UI input reaches the game</h2>
+                        <p class="section-kicker">03 UI architecture</p>
+                        <h2>How a click updates the HUD</h2>
                     </div>
                     <p>Button input updates the game state, and the HUD reads combat data. World graphics, UI and text render in that order.</p>
                 </header>
@@ -226,19 +226,19 @@
 
                 <div class="huntress-challenge-grid">
                     <article>
-                        <span>Render architecture</span>
+                        <span>Rendering</span>
                         <h3>World, UI and text draw order</h3>
-                        <p><code>UIComponent</code> moved into an interface-specific component manager so world graphics, interface sprites, and subtitles update in an explicit order.</p>
+                        <p>I moved <code>UIComponent</code> into a separate manager so the engine could draw UI sprites after world graphics and before subtitles.</p>
                     </article>
                     <article>
-                        <span>Input architecture</span>
-                        <h3>UI and aiming arbitration</h3>
-                        <p>Button hit testing converts cursor positions into screen-space interactions while combat code rejects clicks inside the HUD region.</p>
+                        <span>Mouse input</span>
+                        <h3>Button clicks and aiming</h3>
+                        <p>Buttons check whether the cursor falls inside their bounds in screen coordinates. Combat code ignores clicks inside the HUD.</p>
                     </article>
                     <article>
-                        <span>State integration</span>
-                        <h3>Store-to-combat continuity</h3>
-                        <p>UI callbacks pass item selections to combat state so inventory changes, item effects and HUD updates follow the same flow.</p>
+                        <span>Item selection</span>
+                        <h3>Using a purchase in battle</h3>
+                        <p>UI callbacks tell the combat system which item the player selected. The HUD reflects inventory changes and item effects.</p>
                     </article>
                     <article>
                         <span>Lifetime</span>
@@ -264,22 +264,22 @@ SubtitleComp::Update();</code></pre>
             <div class="container presentation-sheet">
                 <header class="huntress-section-heading" data-section="04">
                     <div>
-                        <p class="section-kicker">04, Troubleshooting</p>
+                        <p class="section-kicker">04 Troubleshooting</p>
                         <h2>Six UI bugs and their fixes</h2>
                     </div>
-                    <p>I fixed problems with draw order, button clicks, HUD input and tooltip lifetimes. Each case includes the cause, code change and commit.</p>
+                    <p>Hovering over a button could stop it from responding. Clicking an item could change the player's aim. I also fixed the draw order and the lifetime of combat tooltips.</p>
                 </header>
 
                 <div class="huntress-trouble-list">
                     <details class="huntress-trouble-card reading-case">
                         <summary>
                             <span class="huntress-case-index">01</span>
-                            <div><p>Render order</p><h3>World and UI shared a presentation phase</h3></div>
+                            <div><p>Render order</p><h3>The UI shared a draw pass with world graphics</h3></div>
                         </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>World graphics and interface sprites could not be ordered independently.</p></div>
-                            <div><span>Root cause</span><p><code>UIComponent</code> followed the same graphics-manager path, while the frame only exposed world graphics followed by subtitles.</p></div>
-                            <div><span>Fix</span><p>Introduced <code>InterfaceComponent</code>, moved UI/button behavior onto that layer, and added an interface-manager update between graphics and subtitles.</p></div>
+                            <div><span>Root cause</span><p>The graphics manager handled <code>UIComponent</code> along with world graphics. The next update drew subtitles.</p></div>
+                            <div><span>Fix</span><p>I added <code>InterfaceComponent</code>, moved UI and button behavior to it and updated its manager between graphics and subtitles.</p></div>
                             <div><span>Result</span><p>World graphics render first, followed by the interface and text.</p></div>
                         </div>
                         <details class="case-source">
@@ -300,13 +300,13 @@ SubtitleComp::Update();</code></pre></div>
                     <details class="huntress-trouble-card reading-case">
                         <summary>
                             <span class="huntress-case-index">02</span>
-                            <div><p>Button hit testing</p><h3>Hover feedback made visible buttons unclickable</h3></div>
+                            <div><p>Button hit testing</p><h3>Hovering over a button stopped clicks</h3></div>
                         </summary>
                         <div class="huntress-case-facts">
-                            <div><span>Symptom</span><p>A button changed to alpha <code>0.7</code> on hover, then failed its own click test even though it remained visible.</p></div>
-                            <div><span>Root cause</span><p>The hit test treated every alpha other than exactly <code>1.0</code> as disabled, conflating hidden, disabled, and hover-feedback states.</p></div>
-                            <div><span>Fix</span><p>Reject only fully transparent UI elements, then evaluate the normal rectangle bounds.</p></div>
-                            <div><span>Result</span><p>Hovered buttons remain clickable while alpha-zero controls stay outside the interaction path.</p></div>
+                            <div><span>Symptom</span><p>On hover, the button's alpha dropped to <code>0.7</code>. It stayed visible but stopped responding to clicks.</p></div>
+                            <div><span>Root cause</span><p>The hit test required an alpha of exactly <code>1.0</code>. It treated a hovered button like a hidden or disabled one.</p></div>
+                            <div><span>Fix</span><p>I skipped fully transparent elements and checked the cursor against each remaining button's bounds.</p></div>
+                            <div><span>Result</span><p>Buttons respond on hover. Controls with zero alpha ignore clicks.</p></div>
                         </div>
                         <details class="case-source">
                             <summary data-i18n="index.compareCode">Compare code</summary>
@@ -329,13 +329,13 @@ SubtitleComp::Update();</code></pre></div>
                     <details class="huntress-trouble-card reading-case">
                         <summary>
                             <span class="huntress-case-index">03</span>
-                            <div><p>Input arbitration</p><h3>Clicking the HUD also changed world aiming state</h3></div>
+                            <div><p>Mouse input</p><h3>Clicking an item changed the player's aim</h3></div>
                         </summary>
                         <div class="huntress-case-facts">
-                            <div><span>Symptom</span><p>Clicking a lower-screen item or HUD control could also toggle the left-click aiming path in <code>CombatComp</code>.</p></div>
-                            <div><span>Root cause</span><p>UI and world input both consumed the same left-button trigger without a screen-region boundary.</p></div>
-                            <div><span>Fix</span><p>Guard the aiming transition with the cursor Y boundary before reading the trigger.</p></div>
-                            <div><span>Result</span><p>HUD clicks below the boundary no longer enter the world-aim transition path.</p></div>
+                            <div><span>Symptom</span><p>Clicking an item or control near the bottom of the screen could also toggle aiming in <code>CombatComp</code>.</p></div>
+                            <div><span>Root cause</span><p>Both the UI and combat code handled the same left click regardless of cursor position.</p></div>
+                            <div><span>Fix</span><p>I checked the cursor's Y coordinate against the HUD boundary before reading the left click.</p></div>
+                            <div><span>Result</span><p>Clicks below the boundary leave the player's aim unchanged.</p></div>
                         </div>
                         <details class="case-source">
                             <summary data-i18n="index.compareCode">Compare code</summary>
@@ -359,13 +359,13 @@ SubtitleComp::Update();</code></pre></div>
                     <details class="huntress-trouble-card reading-case">
                         <summary>
                             <span class="huntress-case-index">04</span>
-                            <div><p>HUD data binding</p><h3>Enemy health used the player's maximum HP</h3></div>
+                            <div><p>Health display</p><h3>Enemy health used the player's maximum HP</h3></div>
                         </summary>
                         <div class="huntress-case-facts">
-                            <div><span>Symptom</span><p>The enemy bar displayed the wrong normalized height and anchor when player and enemy maximum health differed.</p></div>
+                            <div><span>Symptom</span><p>The enemy health bar had the wrong height and anchor whenever the two characters had different maximum HP.</p></div>
                             <div><span>Root cause</span><p>Enemy current HP was divided by <code>playerData-&gt;maxLife</code> in both scale and position expressions.</p></div>
-                            <div><span>Fix</span><p>Bind the gauge ratio to <code>enemyData-&gt;maxLife</code> and reuse that ratio for size and anchor.</p></div>
-                            <div><span>Result</span><p>The enemy gauge now uses the enemy's maximum HP to calculate its size and position.</p></div>
+                            <div><span>Fix</span><p>I divided the enemy's current HP by <code>enemyData-&gt;maxLife</code> and used that ratio for both size and position.</p></div>
+                            <div><span>Result</span><p>The enemy bar now shows the correct proportion even when the player's maximum HP differs.</p></div>
                         </div>
                         <details class="case-source">
                             <summary data-i18n="index.compareCode">Compare code</summary>
@@ -385,13 +385,13 @@ enemyHpComp-&gt;SetScale({80, 200 * ratio});</code></pre></div>
                     <details class="huntress-trouble-card reading-case">
                         <summary>
                             <span class="huntress-case-index">05</span>
-                            <div><p>State-dependent lifetime</p><h3>Combat HUD dereferenced combat objects outside combat</h3></div>
+                            <div><p>Combat objects</p><h3>The combat HUD kept updating in the shop</h3></div>
                         </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>Wind, angle and gauge updates could run while the game was in a store or transition state.</p></div>
-                            <div><span>Root cause</span><p>State-dependent <code>player</code>, <code>enemy</code>, and <code>directionArrow</code> components were dereferenced without a combat-state gate.</p></div>
-                            <div><span>Fix</span><p>Move the core combat-only HUD update into <code>state == COMBAT</code>.</p></div>
-                            <div><span>Result</span><p>The combat-state gate prevents store and transition frames from dereferencing combat-only player, enemy, and direction-arrow components.</p></div>
+                            <div><span>Root cause</span><p>The HUD read <code>player</code>, <code>enemy</code> and <code>directionArrow</code> without checking whether combat was active.</p></div>
+                            <div><span>Fix</span><p>I moved the combat HUD updates inside the <code>state == COMBAT</code> check.</p></div>
+                            <div><span>Result</span><p>During shopping and screen transitions, the HUD no longer reads combat objects.</p></div>
                         </div>
                         <details class="case-source">
                             <summary data-i18n="index.compareCode">Compare code</summary>
@@ -417,9 +417,9 @@ UpdateCombatGauges();</code></pre></div>
                         </summary>
                         <div class="huntress-case-facts">
                             <div><span>Symptom</span><p>Four tooltip pointers were initialized to null and used to call <code>CreateItemInfo()</code> before allocation.</p></div>
-                            <div><span>Root cause</span><p>The tooltip feature added use sites without a matching allocation and destruction interval.</p></div>
-                            <div><span>Fix</span><p>Allocate all four objects before setup and delete them in <code>ExitCombatUI()</code>.</p></div>
-                            <div><span>Result</span><p>The combat tooltip array now has an explicit create/use/destroy lifetime pair.</p></div>
+                            <div><span>Root cause</span><p>I added the tooltip calls but missed the code to create and release the objects.</p></div>
+                            <div><span>Fix</span><p>I allocated all four objects before setup and deleted them in <code>ExitCombatUI()</code>.</p></div>
+                            <div><span>Result</span><p>All four tooltips stay available for as long as the combat UI is open.</p></div>
                         </div>
                         <details class="case-source">
                             <summary data-i18n="index.compareCode">Compare code</summary>
@@ -446,24 +446,24 @@ for (int i = 0; i &lt; 4; ++i)
             <div class="container presentation-sheet">
                 <header class="huntress-section-heading" data-section="05">
                     <div>
-                        <p class="section-kicker">05, Screenshots &amp; Source</p>
-                        <h2>UI screenshots and project files</h2>
+                        <p class="section-kicker">05 Screenshots and source</p>
+                        <h2>Combat tutorial and shop screen</h2>
                     </div>
-                    <p>The tutorial screenshots show the combat HUD. Source code, a gameplay video and a Windows installer are also linked on this page.</p>
+                    <p>The tutorial explains each part of the combat HUD. Links at the top lead to the source code, gameplay video and Windows installer.</p>
                 </header>
 
                 <div class="huntress-visual-grid">
                     <figure>
                         <img src="Assets/images/huntress/ui-tutorial-intro.png" alt="Huntress in-game UI tutorial introduction">
-                        <figcaption><strong>Integrated combat layout</strong><span>The in-game tutorial showing the combat UI.</span></figcaption>
+                        <figcaption><strong>Combat HUD</strong><span>The tutorial introduces the item slots and aiming guide.</span></figcaption>
                     </figure>
                     <figure>
                         <img src="Assets/images/huntress/ui-tutorial-enemy-hp.png" alt="Huntress tutorial showing the enemy health gauge">
-                        <figcaption><strong>Enemy HP presentation</strong><span>The tutorial screen explaining the enemy health gauge.</span></figcaption>
+                        <figcaption><strong>Enemy health</strong><span>The tutorial explains how to read the enemy health bar.</span></figcaption>
                     </figure>
                     <figure class="huntress-visual-grid--store">
                         <img src="Assets/images/huntress/store-background.png" alt="Huntress store background art">
-                        <figcaption><strong>Store interface source asset</strong><span>The background art used for the store interface.</span></figcaption>
+                        <figcaption><strong>Shop background</strong><span>The original artwork used behind the shop interface.</span></figcaption>
                     </figure>
                 </div>
 
@@ -474,8 +474,8 @@ for (int i = 0; i &lt; 4; ++i)
                         <ul>
                             <li><code>CombatUI.cpp</code> updates the combat HUD and tooltips.</li>
                             <li><code>StoreUI.cpp</code> handles store purchases and item selection.</li>
-                            <li>My work is available on the <code>sanghyeon</code> branch and in the linked commits.</li>
-                            <li>The code comparisons above show how each fix changed the UI behavior.</li>
+                            <li>My changes are on the <code>sanghyeon</code> branch and in the linked commits.</li>
+                            <li>The troubleshooting section compares the code before and after each fix.</li>
                         </ul>
                     </article>
                     <article>
@@ -512,8 +512,8 @@ for (int i = 0; i &lt; 4; ++i)
         </div>
     </footer>
 
-    <script src="locale.js?v=20261214-7"></script>
-    <script src="huntress.ko.js?v=20261214-5"></script>
+    <script src="locale.js?v=20261214-12"></script>
+    <script src="huntress.ko.js?v=20261214-12"></script>
     <script src="huntress-localize.js"></script>
     <script src="detail-shell.js?v=20261214-5"></script>
     <script src="code-view.js?v=20261017-theme16"></script>
