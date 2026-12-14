@@ -579,6 +579,11 @@ document.addEventListener('DOMContentLoaded', function () {
     initializeProjects();
     initializeModal();
     const openLinkedProject = () => {
+        if (location.hash === '#atlas') {
+            const tile = new URLSearchParams(location.search).get('tile') || 184;
+            location.replace('gametechlab.html?tile=' + encodeURIComponent(tile) + '#week05/troubleshooting');
+            return;
+        }
         const match = location.hash.match(/^#project-(1|2)$/);
         if (match) openProjectModal(match[1]);
         else if (currentProjectId) closeProjectModal();
@@ -674,7 +679,7 @@ function initializeNavigation() {
 }
 
 function updateActiveNavLink() {
-    const sections = ['hero', 'projects', 'skills', 'contact'];
+    const sections = ['hero', 'projects', 'contact'];
     const navLinks = document.querySelectorAll('.nav-link');
 
     let current = '';
@@ -689,7 +694,7 @@ function updateActiveNavLink() {
     });
 
     if (window.scrollY + innerHeight >= document.documentElement.scrollHeight - 2) {
-        current = ['#atlas', '#skills'].includes(location.hash) && document.getElementById('atlas').getBoundingClientRect().top >= -2 ? 'skills' : 'contact';
+        current = 'contact';
     }
     navLinks.forEach(link => {
         link.classList.remove('active');
@@ -839,8 +844,12 @@ function createProjectCard(id, project) {
     }));
     const links = frames.length ? (project.highlights || []).map(item => `<a href="${item.href}">${item.label}</a>`) : [];
     if (project.links?.fab) links.push(`<a href="${project.links.fab}" target="_blank" rel="noopener noreferrer">${t('fabLink')}</a>`);
+    if (id === '4') links.push('<a href="gametechlab.html?tile=184#week05/troubleshooting">' + t('atlasLink') + '</a>');
     if (id === '5') links.push('<a href="overanimation.html#region-switch">' + t('skillCoreLink') + '</a>');
-    if (id === '6') links.push('<a href="recycle.html#code">' + t('codeSamples') + '</a>');
+    if (id === '6') links.push(
+        '<a href="recycle.html#cinematic-input">' + t('skillToolsLink') + '</a>',
+        '<a href="recycle.html#code">' + t('codeSamples') + '</a>'
+    );
     if (project.downloadLink) links.push(`<a href="${project.downloadLink}" target="_blank" rel="noopener noreferrer">${project.downloadLabel || getPortfolioText('global.downloadDemo')}</a>`);
     card.innerHTML = `
         <div class="work-visual">
@@ -863,7 +872,7 @@ function createProjectCard(id, project) {
         <div class="work-copy"${href.startsWith('#project-') ? ` id="${href.slice(1)}"` : ''}>
             <p class="work-context">${project.byline}</p>
             <h3><a href="${href}">${project.title}</a></h3>
-            <p class="work-summary">${project.cardSummary || project.description}${id === '4' ? ` <a class="atlas-link" href="#atlas">${t('atlasLink')}</a>` : ''}</p>
+            <p class="work-summary">${project.cardSummary || project.description}</p>
             ${id === '4' ? `<figure class="timing">
                 <figcaption>${t('timeScope')}</figcaption>
                 <div><span>${t('mesh')}</span><i aria-hidden="true"></i><b>6.62 ms</b></div>

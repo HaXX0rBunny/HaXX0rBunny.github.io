@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/recycle/recycle-cover.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-7">
+    <link rel="stylesheet" href="brand.css?v=20261214-10">
     <link rel="stylesheet" href="recycle.css?v=20261214-5">
     <script defer src="analytics.js"></script>
 </head>
@@ -101,10 +101,10 @@
                 <figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/settings-en.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/settings-en.webp" width="2560" height="1400" loading="lazy" alt="English options screen with display, language, vibration and audio settings" data-i18n-attr-alt="recycle.settingsEnAlt"></a><figcaption data-i18n="recycle.settingsEnCaption">English options with display, language, controller vibration and audio settings.</figcaption></figure>
                 <figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/settings-ko.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/settings-ko.webp" width="2560" height="1400" loading="lazy" alt="Korean settings screen during development" data-i18n-attr-alt="recycle.settingsKoAlt"></a><figcaption data-i18n="recycle.settingsKoCaption">Korean settings screen from an earlier development capture.</figcaption></figure>
             </div>
-            <div class="rc-grid rc-text-columns"><article><h3 data-i18n="recycle.focusTitle">Returning control to the right place</h3><p data-i18n="recycle.focusBody">Opening a menu switches to UI-only input and focuses its initial button. Hovering a button also updates focus. Closing settings returns focus to the menu; resuming restores the appropriate gameplay input mode. This keeps navigation and firing from sharing the same input accidentally.</p></article><article><h3 data-i18n="recycle.languageTitle">Updating prompts when the device or language changes</h3><p data-i18n="recycle.languageBody">A local-player subsystem observes keyboard, mouse and gamepad input. When the active device changes, the HUD and menus refresh their prompts using the current bindings. English and Korean text use a String Table, and language changes notify existing widgets so dynamic prompts update too. The selected language is saved for the next launch.</p></article></div>
-            <div class="rc-split">
+            <div class="rc-grid rc-text-columns"><article><h3 data-i18n="recycle.focusTitle">Returning control to the right place</h3><p data-i18n="recycle.focusBody">Opening a menu switches to UI-only input and focuses its initial button. Hovering a button also updates focus. Closing settings returns focus to the menu; resuming restores the appropriate gameplay input mode. This keeps navigation and firing from sharing the same input accidentally.</p></article><article><h3 data-i18n="recycle.languageTitle">Updating prompts when the device or language changes</h3><p data-i18n="recycle.languageBody">A local-player subsystem observes keyboard, mouse and gamepad input. When the active device changes, the HUD and menus refresh their prompts using the current bindings. When choosing a landing spot with a gamepad, the player moves the marker with the stick. English and Korean text use a String Table, and language changes notify existing widgets so dynamic prompts update too. The selected language is saved for the next launch.</p></article></div>
+            <div class="rc-split" id="cinematic-input">
                 <figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/cinematic-skip.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/cinematic-skip.webp" width="2560" height="1400" loading="lazy" alt="Fortress cinematic with a hold-to-skip prompt at the lower right" data-i18n-attr-alt="recycle.cinematicAlt"></a><figcaption data-i18n="recycle.cinematicCaption">Cinematic playback with a hold-to-skip prompt.</figcaption></figure>
-                <div><h3 data-i18n="recycle.cinematicTitle">Input during cinematics</h3><p data-i18n="recycle.cinematicBody">I connected cinematic input capture and a hold-to-skip prompt to the menu flow. Gameplay keys held before the transition are cleared, and control is restored after the sequence. Gamepad landing selection also uses the stick to move the target instead of relying on a mouse ray.</p></div>
+                <div><h3 data-i18n="recycle.cinematicTitle">Input during cinematics</h3><p data-i18n="recycle.cinematicBody">A held key could carry over into a cutscene. I cleared gameplay input at the transition, added a hold-to-skip prompt and restored character controls when the sequence ended.</p></div>
             </div>
             <div class="rc-text-block"><h3 data-i18n="recycle.aimTitle">Aim assist that respects stick input</h3><p data-i18n="recycle.aimBody">I added reduced sensitivity near a target and a limit on corrective rotation. A neutral stick does not turn the camera. Steering away from the target disables rotation correction, so the assist does not keep pulling against the player’s input.</p></div>
         </section>
@@ -190,7 +190,7 @@ return FVector2D(
         </div>
     </footer>
 
-    <script src="locale.js?v=20261214-7"></script>
+    <script src="locale.js?v=20261214-10"></script>
     <script src="detail-shell.js?v=20261214-5"></script>
 </body>
 </html>

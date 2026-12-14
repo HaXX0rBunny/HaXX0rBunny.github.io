@@ -15,7 +15,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-9">
+    <link rel="stylesheet" href="brand.css?v=20261214-10">
     <script defer src="analytics.js"></script>
 </head>
 <body class="portfolio">
@@ -31,8 +31,7 @@
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#hero" class="nav-link" data-i18n="index.navHome">Home</a></li>
                 <li><a href="#projects" class="nav-link" data-i18n="index.navProjects">Projects</a></li>
-                <li><a href="#skills" class="nav-link" data-i18n="index.navSkills">Background</a></li>
-                <li><a href="#contact" class="nav-link" data-i18n="index.navContact">Contact</a></li>
+                <li><a href="#contact" class="nav-link" data-i18n="index.navContact">Education and contact</a></li>
             </ul>
             <div class="nav-controls">
                 <button class="theme-toggle" id="themeToggle" data-i18n-attr-aria-label="global.themeToLightAria" aria-label="Switch to light theme">Light</button>
@@ -93,48 +92,20 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
 
     </main>
 
-    <footer class="closing background-info" id="skills">
+    <footer class="closing background-info" id="contact">
         <div class="wrap">
-            <div class="bio">
-                <div id="atlas">
-                    <h2 data-i18n="index.skillsExpertise">Programming notes</h2>
-                    <p class="motivation" data-i18n="index.motivation">To draw 50,000 apples, I captured one model from 256 angles and used those images in place of the mesh. The camera clipped the apple in many of the shots.</p>
-                    <atlas-inspector></atlas-inspector>
-                    <a class="atlas-source" href="gametechlab.html?tile=120#week05/troubleshooting" data-i18n="index.atlasSource">Camera fix in C++</a>
-                </div>
-                <div class="notes">
-                    <details>
-                        <summary><span><small>Dynamic OverAnimation</small><span data-i18n="index.coreSkills">How I stopped an effect jumping between limbs</span></span></summary>
-                        <p data-i18n="index.coreExperience">Small score changes made the effect jump between limbs. I checked both the score difference and the relative lead before switching to a new body region.</p>
-                        <a href="overanimation.html#region-switch" data-i18n="index.skillCoreLink">Region selection in C++</a>
-                    </details>
-                    <details>
-                        <summary><span><small>Octahedral Impostor</small><span data-i18n="index.renderSkills">Why the bake clipped the apple</span></span></summary>
-                        <p data-i18n="index.renderExperience">I based the camera framing on the mesh vertices and corrected its axes and matrix upload. I flagged tiles with less than 5% non-black pixels for inspection. The count fell from 149 to zero.</p>
-                        <a href="gametechlab.html?tile=120#week05/troubleshooting" data-i18n="index.skillRenderLink">Full atlases and C++ fix</a>
-                    </details>
-                    <details>
-                        <summary><span><small>Recycle</small><span data-i18n="index.toolSkills">Clearing held input as a cutscene starts</span></span></summary>
-                        <p data-i18n="index.toolExperience">During a cinematic, a held input could carry over from gameplay. I cleared pending input on the transition and gave control back when the sequence ended.</p>
-                        <a href="recycle.html#menus" data-i18n="index.skillToolsLink">Input during cinematics</a>
-                    </details>
-                    <details>
-                        <summary><span><small>Engine Dive</small><span data-i18n="index.aiSkills">A build path tied to my PC</span></span></summary>
-                        <p data-i18n="index.aiExperience">I used Codex to draft benchmark and build tools. Testing exposed paths tied to a single PC. I corrected those paths and checked the packaged game’s assets and exit code.</p>
-                        <a href="gametechlab.html#week09/evidence" data-i18n="index.skillAiLink">Standalone build</a>
-                    </details>
-                </div>
+            <div class="bio" id="skills">
                 <section class="education">
-                    <h3 data-i18n="index.educationTraining">Education</h3>
+                    <h2 data-i18n="index.educationTraining">Education</h2>
                     <ol class="study">
                         <li><div><strong>KRAFTON Jungle</strong><span data-i18n="index.jungle">Game Tech Lab, third cohort</span></div><time>2026</time></li>
                         <li><div><strong>DigiPen Academy</strong><span data-i18n="index.digipen">Game programming, Busan</span></div><time>2024.06 – 2025.02</time></li>
                         <li><div><strong data-i18n="index.university">Gyeongsang National University</strong><span data-i18n="index.degree">Computer Science and Engineering</span></div><time>2016.03 – 2023.02</time></li>
                     </ol>
                 </section>
-                <section class="reach" id="contact" data-moment="giant-type-pass" data-moment-opts='{"image":"/Assets/images/previews/view-edge.webp","travel":45}'>
+                <section class="reach" data-moment="giant-type-pass" data-moment-opts='{"image":"/Assets/images/previews/view-edge.webp","travel":45}'>
                     <div>
-                        <h3 class="mo-gt__type" data-i18n="index.contactTitle">Contact</h3>
+                        <h2 class="mo-gt__type" data-i18n="index.contactTitle">Contact</h2>
                         <p data-i18n="index.contactLead">I’m looking for game client and engine programming roles. You can reach me on LinkedIn.</p>
                         <a href="https://www.linkedin.com/in/haxxorbunny/?locale=en-US" data-i18n-attr-href="index.linkedInUrl" target="_blank" rel="noopener noreferrer">LinkedIn</a>
                         <a href="https://github.com/HaXX0rBunny" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -233,11 +204,10 @@ Sanghyeon</span><span id="typingCursor" aria-hidden="true" hidden>|</span></h1>
     <!-- Back to Top Button -->
     <button class="back-to-top" id="backToTop" data-i18n-attr-aria-label="index.contactBackToTop" aria-label="Back to top">↑</button>
 
-    <script src="locale.js?v=20261214-9"></script>
-    <script src="atlas.js?v=20261214-9"></script>
+    <script src="locale.js?v=20261214-10"></script>
     <script src="project-content.ko.js?v=20261214-4"></script>
     <script src="detail-shell.js?v=20261214-5"></script>
-    <script src="app.js?v=20261214-6"></script>
+    <script src="app.js?v=20261214-10"></script>
     <script type="module" src="Assets/moments/moments.js"></script>
 </body>
 </html>

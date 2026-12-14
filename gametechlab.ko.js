@@ -464,7 +464,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 title: '카메라에 사과가 잘려 찍힌 이유',
                 symptom: '256개 방향 중 149곳에서 사과의 가장자리만 찍혔습니다.',
                 cause: '기존 경계 상자와 카메라 기준축으로는 각도에 따라 사과가 촬영 범위를 벗어났습니다.',
-                fix: '정점에서 경계를 다시 구해 가장 긴 축을 기준으로 여백을 20% 뒀습니다. 위아래에서 찍을 때는 카메라의 상향 기준축도 바꿨습니다.',
+                fix: '정점에서 경계를 다시 구해 가장 긴 축을 기준으로 여백을 20% 뒀습니다. 위아래에서 찍을 때 쓸 기준축을 바꾸고 셰이더에 행렬을 넘기는 방식도 고쳤습니다.',
                 result: '검은 배경을 제외한 픽셀이 5% 미만인 칸을 다시 세니 149개에서 0개로 줄었습니다.',
                 code: { context: 'Bake()의 vertex bounds 계산 및 CalculateCameraTransform()' }
             },
@@ -922,7 +922,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             'Cook된 Gameplay Level에서 Score, Distance, Log, Trace, Dump, Stability UI가 함께 동작했습니다.'
         ],
         evidenceStatus: '구현 내용',
-        evidenceNote: '아래 화면은 직접 연결한 독립 실행 경로입니다. 패키징과 초기화, 카메라와 후처리 연결, 객체 수명 문제의 수정 내용은 구현 기록에 정리했습니다.',
+        evidenceNote: 'Codex로 벤치마크와 빌드 도구의 초안을 만들었습니다. 실행 중 제 PC에만 맞는 경로를 찾아 수정했고, 배포용 빌드에 필요한 파일이 있는지와 프로그램 종료 코드를 검사하도록 했습니다.',
         sourceLabel: 'Week09 작성 커밋 열기',
         troubleshootingEvidence: [
             {

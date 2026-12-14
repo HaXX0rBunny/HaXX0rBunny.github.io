@@ -733,7 +733,7 @@ return ComponentToWorld;`
                 title: 'Why the camera clipped the apple',
                 symptom: 'Only a sliver of the apple appeared in 149 of 256 views.',
                 cause: 'The original mesh bounds and camera axes did not keep the whole apple in frame at every angle.',
-                fix: 'I recalculated the bounds from the vertices, padded the largest half-extent by 20% and chose a safe up axis for views near the poles.',
+                fix: 'I recalculated the bounds from the vertices, padded the largest half-extent by 20% and chose a safe up axis for views near the poles. I also corrected the matrix upload to the shader.',
                 result: 'I flagged tiles with less than 5% non-black pixels. After the fix, none fell below that threshold.',
                 code: {
                     file: 'PerformanceEngine/Source/Renderer/ImpostorBaker.cpp',
@@ -1557,7 +1557,7 @@ float3 bitangent = cross(L_norm, tangent);`
             'Ran the cooked gameplay level with score, distance, logs, trace, dump, and stability feedback on screen.'
         ],
         evidenceStatus: 'Implemented systems',
-        evidenceNote: 'The captures show the standalone launch path I integrated. The implementation notes below cover packaging, initialization, camera and post-process work, and object-lifetime fixes.',
+        evidenceNote: 'I used Codex to draft the benchmark and build tools. Testing exposed paths specific to my PC. I fixed the paths and added checks for required files and the exit code of the packaged game.',
         sourceUrl: 'https://github.com/Rocketstein/Jungle_Week9_Team6/commits/main/?author=HaXX0rBunny',
         sourceLabel: 'Open authored Week09 commits',
         troubleshootingEvidence: [
