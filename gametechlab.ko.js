@@ -617,7 +617,8 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 facts: [
                     { label: '우세한 적색 프레임', value: '#BF4040, 64.619%', detail: '#404040 위의 red additive contribution과 일치' },
                     { label: '저장된 PNG alpha', value: '전체 255', detail: 'Render-target alpha는 대응 코드 diff와 채널 진단으로 확인' },
-                    { label: '기록된 Git 상태', value: 'decfa685 이후', detail: '이 capture 사이와 이후에 추가 commit 없음' }
+                    { label: '기록된 Git 상태', value: 'decfa685 이후', detail: '이 capture 사이와 이후에 추가 commit 없음' },
+                    { label: '역할 분담', value: '알파 보존과 SpotLightDecal 담당', detail: '팀원이 투영 데칼에 적용한 커밋 2a066ce' }
                 ],
                 trace: { label: 'RGB blending과 destination-alpha 보존 분리' },
                 method: '저는 기존 알파 값을 유지하는 혼합 설정을 만들고 SpotLightDecal에 색을 더하는 방식을 적용했습니다. 팀원은 이 설정을 투영 데칼에 연결했습니다.'
@@ -1706,8 +1707,8 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
             title: '안개와 데칼을 그린 뒤 메시가 투명해진 이유',
             symptom: '투영된 색상은 정상이지만, 공유 Render Target의 Alpha가 바뀌어 가까운 메시가 에디터에서 투명해졌습니다.',
             cause: 'Blend State가 기존 Scene Alpha를 입력 불투명도로 덮어썼습니다.',
-            fix: 'Fog, Decal의 RGB만 혼합하고 Destination Alpha는 유지하도록 변경했습니다.',
-            result: '에디터 화면 합성과 메시의 불투명도를 유지하면서 Fog와 Decal을 표시합니다.'
+            fix: '저는 안개와 SpotLightDecal을 그릴 때 기존 알파 값을 유지하도록 혼합 설정을 만들었습니다. 팀원은 이 설정을 투영 데칼에 적용했습니다.',
+            result: '안개와 데칼을 그려도 가까운 물체가 투명해지지 않고 색상만 바뀝니다.'
         }
     },
     '07': {

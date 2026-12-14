@@ -59,7 +59,7 @@ window.OVERANIM_KO = {
     "overview.feature5": "Bone Scaler",
     "contribution.kicker": "팀 작업",
     "contribution.title": "세 사람이 나눠 맡은 일",
-    "contribution.lede": "세 명 모두 과장된 동작을 연출하는 일이 처음이라 같은 동작을 함께 재현해 봤습니다. 팀장인 저는 데모에 넣을 동작과 기능을 합칠 순서를 정했습니다. 렌더링 프록시와 버텍스 팩토리를 맡은 팀원과는 어떤 값을 언제 넘길지 맞췄습니다.",
+    "contribution.lede": "세 명 모두 과장된 동작을 연출하는 일이 처음이라 같은 동작을 함께 재현해 봤습니다. 저는 팀장으로서 데모에 넣을 동작과 기능을 합칠 순서를 정했습니다. 팀원들은 렌더링 프록시와 버텍스 팩토리, 연계 모듈과 데모 콘텐츠를 맡았습니다. 동작 분석 결과를 렌더링 코드에 넘길 때는 담당 팀원과 데이터 형식과 갱신 시점을 먼저 정했습니다.",
     "contribution.personalLabel": "제가 맡은 일",
     "contribution.personal0Title": "입력을 받는 두 가지 방법",
     "contribution.personal0Body": "포즈를 보고 자동으로 효과를 내는 경우와 사용자가 직접 효과를 지정하는 경우를 나눴습니다. 신체 부위와 뼈의 연결 범위로 변형 대상을 정했습니다.",

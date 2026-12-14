@@ -193,7 +193,7 @@ window.HUNTRESS_KO_TRANSLATIONS = [
     {
         "selector": ".huntress-section-nav a:nth-child(5)",
         "values": [
-            "화면과 코드"
+            "코드"
         ]
     },
     {

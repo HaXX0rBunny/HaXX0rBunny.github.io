@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/recycle/recycle-cover.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-10">
+    <link rel="stylesheet" href="brand.css?v=20261214-13">
     <link rel="stylesheet" href="recycle.css?v=20261214-12">
     <script defer src="analytics.js"></script>
 </head>
@@ -71,7 +71,7 @@
                 <figure id="keyHud" hidden class="rc-photo rc-photo--full"><a class="rc-image-link" href="Assets/images/recycle/hud-keyboard.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/hud-keyboard.webp" width="2560" height="1400" loading="lazy" alt="Keyboard HUD showing the convoy route progress and weapon display" data-i18n-attr-alt="recycle.routeAlt"></a><figcaption data-i18n="recycle.routeCaption">The arc above the keyboard HUD tracks the fortress along its route.</figcaption></figure>
             </div>
             <div class="rc-grid rc-hud-details">
-                <div><figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/hud-gamepad.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><span class="rc-detail rc-detail--status"><img src="Assets/images/recycle/hud-gamepad.webp" width="2560" height="1400" loading="lazy" alt="Close view of the health gauges and minimap from the gameplay screenshot" data-i18n-attr-alt="recycle.statusAlt"></span></a><figcaption data-i18n="recycle.statusCaption">Health gauges, fortress route and map markers.</figcaption></figure><h3 data-i18n="recycle.statusTitle">Health and navigation</h3><p data-i18n="recycle.statusBody">The circular minimap turns with the camera. It marks allies, enemies and the fortress. When the fortress goes off the map, its marker stays on the rim. Separate sections of the route show how far the fortress has traveled and how far it has left to go.</p></div>
+                <div><figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/hud-gamepad.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><span class="rc-detail rc-detail--status"><img src="Assets/images/recycle/hud-gamepad.webp" width="2560" height="1400" loading="lazy" alt="Close view of the health gauges and minimap from the gameplay screenshot" data-i18n-attr-alt="recycle.statusAlt"></span></a><figcaption data-i18n="recycle.statusCaption">Health gauges, fortress route and map markers.</figcaption></figure><h3 data-i18n="recycle.statusTitle">Health and navigation</h3><p data-i18n="recycle.statusBody">The circular minimap turns with the camera. It marks allies, enemies and the fortress. When the fortress goes off the map, its marker stays on the rim. Separate sections of the route show how far the fortress has traveled and how far it has left to go.</p><div class="rc-source-links"><a href="#minimap-test" data-i18n="recycle.mapExample">Try a 90° camera turn</a></div></div>
                 <div><figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/hud-gamepad.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><span class="rc-detail rc-detail--weapon"><img src="Assets/images/recycle/hud-gamepad.webp" width="2560" height="1400" loading="lazy" alt="Close view of the equipped weapon, magazine and gamepad weapon slots" data-i18n-attr-alt="recycle.weaponAlt"></span></a><figcaption data-i18n="recycle.weaponCaption">Equipped weapon, loaded magazine and reserve magazines.</figcaption></figure><h3 data-i18n="recycle.weaponTitle">Weapon and ammunition display</h3><p data-i18n="recycle.weaponBody">Switching weapons changes the icon and highlights the selected slot. The display separates the loaded rounds from spare magazines. Material parameters track the current weapon and reload state.</p></div>
             </div>
             <div class="rc-grid rc-text-columns">
@@ -125,7 +125,7 @@
         </section>
         <section class="rc-section container" id="code">
             <h2 data-i18n="recycle.codeTitle">Source code and original changes</h2><p data-i18n="recycle.codeIntro">Each example links to the file as I first added it in Diversion, along with its tests and the original diff.</p>
-            <div class="field-study map-test">
+            <div class="field-study map-test" id="minimap-test">
                 <div>
                     <small>RecycleMinimapProjection.h</small>
                     <h3 data-i18n="index.yawTitle">How the minimap follows the camera</h3>
@@ -181,15 +181,15 @@ return FVector2D(
                     <img src="Assets/images/previews/view-huntress.webp" alt="" width="640" height="360" loading="lazy">
                     <span><strong>Huntress</strong><span data-i18n="index.related_store">From store inventory to combat HUD</span></span>
                 </a>
-                <a class="scene-link" href="index.html#project-1">
+                <a class="scene-link" href="index.html#project-1/technical">
                     <img src="Assets/images/previews/view-edge.webp" alt="" width="640" height="360" loading="lazy">
-                    <span><strong>Edge Drive</strong><span data-i18n="index.related_edge">Movement and eight-way dodging</span></span>
+                    <span><strong>Edge Drive</strong><span data-i18n="index.related_edge">Movement and dodge animations</span></span>
                 </a>
             </nav>
         </div>
     </footer>
 
-    <script src="locale.js?v=20261214-12"></script>
+    <script src="locale.js?v=20261214-13"></script>
     <script src="detail-shell.js?v=20261214-5"></script>
 </body>
 </html>

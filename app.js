@@ -20,8 +20,8 @@ const projectsData = {
             "Blueprint"
         ],
         "byline": "Team lead / 4 members, then 3",
-        "cardSummary": "I programmed movement, dodges and the camera in C++. As time slows down, a Blueprint changes the size of Niagara raindrops.",
-        "description": "I built the stages and the player character. C++ components handle movement, dodges and camera input. Motion Matching selects the animation, and a Blueprint controls time and rain.",
+        "cardSummary": "I wrote the movement, dodge and camera controls in C++. A Blueprint scales the Niagara raindrops as time slows down.",
+        "description": "I led the team and built the stages and player character for this 3D action game. I used Motion Matching for movement and Blueprint to control time and rain.",
         "videoUrl": "https://www.youtube.com/embed/264Wfi25UOU",
         "poster": "Assets/images/edgedrive-gameplay.jpg",
         "links": {
@@ -44,10 +44,10 @@ const projectsData = {
             "team_dynamics": "We started with four people and finished with three. I set priorities with the team and tracked progress. When a project rename broke packaging, I restored the shared build and proposed Git rules for changes to project settings."
         },
         "technical_challenges": [
-            "My C++ components read the input direction to pick a dodge and handle movement and camera controls. I connected these actions to animations in Blueprint.",
-            "TimeManipulater_BP changes the time scale with SetGlobalTimeDilation. I used GetRealTimeSeconds to track elapsed time independently of Tick.",
-            "In Rain_BP, Rain_Delation uses VInterpTo to ease the raindrops toward their new size. Niagara reads that value through Max Scale Factor.",
-            "I traced the packaging error from the build log to the project references."
+            "I handled camera input in EDHeroComponent. In EDMovementComponent, I used the camera’s forward and right vectors to calculate the dodge direction, including diagonals.",
+            "While locked on, I picked a forward, backward, left or right montage based on the stronger input axis. With no movement input, I played the backward dodge. Without lock-on, I played the forward montage.",
+            "TimeManipulater_BP sets the game speed with SetGlobalTimeDilation. I used GetRealTimeSeconds to measure elapsed time even when the game slowed down.",
+            "In Rain_BP, Rain_Delation uses VInterpTo to ease the raindrops toward their new size. Niagara reads that value through Max Scale Factor."
         ],
         "troubleshooting": {
             "packaging_references": {
@@ -62,18 +62,22 @@ const projectsData = {
         "downloadLink": "https://drive.google.com/file/d/1XqZQiWAvwnG1kajS_e9Vc4t5MeMhALR_/view?usp=sharing",
         "team_label": "Final team of 3, Dec 2024 – Feb 2025",
         "scope_label": "Gameplay",
-        "source_note": "When the player slows time, the raindrops gradually change size. I interpolated their scale in Blueprint and passed it to Niagara.",
+        "source_note": "Watch the rain when the player slows time. I interpolated the drop size in Blueprint and sent it to Niagara.",
         "highlights": [
             {
-                "label": "C++ character controls",
-                "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/blob/Sanghyeon/Source/EdgeDrive/EDMovementComponent.cpp"
+                "label": "Dodge direction in C++",
+                "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/blob/e25b7311bbf91549adf66f4bdd509395c2c710b8/Source/EdgeDrive/EDMovementComponent.cpp#L223-L258"
+            },
+            {
+                "label": "Montage selection",
+                "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/blob/e25b7311bbf91549adf66f4bdd509395c2c710b8/Source/EdgeDrive/EDMovementComponent.cpp#L8-L44"
             },
             {
                 "label": "Time control and rain effects",
             "href": "https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/docs/edgedrive-blueprint.md"
             },
             {
-                "label": "Eight-way dodge changes",
+                "label": "Original dodge commit",
             "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/commit/ce2bf0be903f927edf5e907f703082aaa45ebb3e"
             },
             {
@@ -89,15 +93,15 @@ const projectsData = {
         "is_team_project": true,
         "team_size": 2,
         "team_label": "Team of 2 / Jun 19–25, 2024",
-        "my_role": "Gameplay & Systems Programmer",
+        "my_role": "Gameplay and systems programmer",
         "technologies": ["C", "CProcessing", "FMOD"],
         "byline": "Gameplay / Team of 2",
-        "cardSummary": "I built the boss state machine and projectile pool. At 120 Hz, projectiles stopped moving. I traced the freeze to how we counted updates.",
+        "cardSummary": "I programmed the boss and its projectile pool in C. When projectiles froze at 120 Hz, I changed how the game divided each frame into movement steps.",
         "description": "I programmed the boss’s attacks, hit reactions and death, along with collision detection. Each projectile returns to a pool when its attack ends.",
         "source_note": "At 120 Hz a frame takes about 8.3 ms. Our movement loop counted whole 10 ms steps, so it ran zero times. I split the frame into three equal steps and checked for collisions after each move.",
         "highlights": [
             {"label": "Boss state changes in C", "href": "https://github.com/HaXX0rBunny/APETI/commit/4a10d7fc5a4c4706954347e10d445597a5fc70b1"},
-            {"label": "Frame timing fix", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
+            {"label": "View the change in bullet.c", "issue": "projectile_timestep", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
         ],
         "videoUrl": "https://www.youtube.com/embed/dd0ZqgdRN5Y",
         "poster": "Assets/images/megarogue-gameplay.jpg",
@@ -109,8 +113,8 @@ const projectsData = {
             "team_size": 2,
             "my_role": "Gameplay & Systems Programmer",
             "team_roles": [
-                "Gameplay & Systems Programmer (Me)",
-                "Gameplay & Content Programmer"
+                "I handled boss states, collision detection and projectile reuse.",
+                "My teammate worked on gameplay and content."
             ],
             "collaboration_tools": ["Git", "Visual Studio"],
             "team_dynamics": "We used separate Git branches for gameplay, the boss and the editor. We merged our work into the same C project and connected it to the game states."
@@ -124,10 +128,10 @@ const projectsData = {
         ],
         "troubleshooting": {
             "projectile_timestep": {
-                "title": "Projectile movement at different frame rates",
+                "title": "Why projectiles froze at 120 Hz",
                 "problem": "Projectile movement could slow down at 60 Hz and stop updating at frame times below 0.01 seconds.",
-                "root_cause": "The integration count used floor(dt / 0.01), discarding the remainder and producing zero steps at 120 Hz.",
-                "solution": "I split the full frame time into three equal steps. Each step updates movement and checks for collisions.",
+                "root_cause": "At 120 Hz, a frame lasts about 8.3 ms. The loop counted only whole 10 ms steps, so it skipped movement entirely.",
+                "solution": "I changed the loop in bullet.c to run three times per frame. Each pass uses a time step of dt / 3 to move the projectile and check for collisions.",
                 "result": "Projectiles now move even when a frame takes less than 10 ms."
             },
             "enemy_patrol_collision": {
@@ -165,7 +169,7 @@ const projectsData = {
         "my_role": "UI Systems & Gameplay Integration Programmer",
         "technologies": ["C++", "Alpha Engine", "FMOD"],
         "byline": "UI / Team of 4",
-        "description": "I built the shop and combat HUD. A menu click could also trigger a combat action, so I separated the two input paths.",
+        "description": "I built the shop and combat HUD. Clicking an item also toggled aiming, so I made the combat controls ignore clicks inside the HUD.",
         "videoUrl": "https://www.youtube.com/embed/I_cFyhu3i0E",
         "detailPage": "huntress.html",
         "links": {
@@ -362,7 +366,7 @@ const projectsData = {
             "Perforce"
         ],
         "byline": "Team lead / 3 people / Released on Fab",
-        "description": "The plug-in stretches a character’s arm mid-swing without changing the original animation. I wrote the motion analysis, GPU deformation and Slate editor, then integrated my teammate’s rendering code.",
+        "description": "The plug-in exaggerates motion while leaving the source animation intact. I built the motion analyzer, GPU deformation and Slate editor, then linked them to the renderer with my team.",
         "views": [["cover"], ["original", "overanimation/motion-phase-original-grid.png"], ["deformed", "overanimation/motion-phase-deformed-grid.png"]],
         "coverImage": "Assets/images/overanimation/dynamic-overanimation-hero.webp",
         "coverAlt": "Dynamic OverAnimation on Fab",
@@ -584,8 +588,8 @@ document.addEventListener('DOMContentLoaded', function () {
             location.replace('gametechlab.html?tile=' + encodeURIComponent(tile) + '#week05/troubleshooting');
             return;
         }
-        const match = location.hash.match(/^#project-(1|2)$/);
-        if (match) openProjectModal(match[1]);
+        const match = location.hash.match(/^#project-([12])(?:\/([a-z]+))?$/);
+        if (match) openProjectModal(match[1], { activeTab: match[2] });
         else if (currentProjectId) closeProjectModal();
     };
     document.addEventListener('click', event => {
@@ -828,8 +832,8 @@ function createProjectCard(id, project) {
     const href = project.detailPage || project.links?.overview || `#project-${id}`;
     const cover = project.coverImage || project.poster || "Assets/images/huntress-gameplay.jpg";
     const t = key => getPortfolioText('index.' + key);
-    const section = {3:'#troubleshooting', 5:'#result', 6:'#hud'}[id] || '';
-    const action = t({3:'fixes', 4:'weeks', 5:'comparison', 6:'hud'}[id] || 'videoDetails');
+    const section = {1:'/technical', 2:'/challenges', 3:'#hud-click', 5:'#result', 6:'#hud'}[id] || '';
+    const action = t({1:'edgeCode', 2:'timingFix', 3:'fixes', 4:'weeks', 5:'comparison', 6:'hud'}[id]);
     const views = project.views || [];
     const saved = views.length ? previewChoice(id) : -1;
     const initial = views[saved] ? saved : ({4:1, 5:2, 6:1}[id] || 0);
@@ -976,7 +980,6 @@ function initializeModal() {
 
 function openProjectModal(projectId, options = {}) {
     const wasOpen = projectModal.classList.contains('active');
-    if (!wasOpen && document.activeElement !== document.body) modalTrigger = document.activeElement;
     currentProjectId = projectId;
     const project = getLocalizedProject(projectId);
 
@@ -1006,8 +1009,8 @@ function openProjectModal(projectId, options = {}) {
     projectModal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
 
-    switchTab(options.activeTab === 'timeline' && !project.development_timeline ? 'overview' : (options.activeTab || 'overview'));
-    history.replaceState(null, '', `#project-${projectId}`);
+    const tab = [...tabBtns].find(btn => btn.dataset.tab === options.activeTab && !btn.hidden);
+    switchTab(tab?.dataset.tab || 'overview');
     if (!wasOpen) modalClose?.focus({ preventScroll: true });
 }
 
@@ -1017,19 +1020,23 @@ function closeProjectModal() {
         projectModal.setAttribute('aria-hidden', 'true');
     }
     document.body.style.overflow = '';
+    const card = document.querySelector(`article[data-project="${currentProjectId}"]`);
     currentProjectId = null;
-    if (modalTrigger?.isConnected) modalTrigger.focus({ preventScroll: true });
-    if (/^#project-/.test(location.hash)) {
-        const fromLink = !modalTrigger;
-        history.replaceState(null, '', '#projects');
-        if (fromLink) document.getElementById('projects').scrollIntoView();
+    const trigger = modalTrigger?.isConnected ? modalTrigger : null;
+    if (location.hash.startsWith('#project-')) {
+        const origin = trigger?.closest('.reel') || card;
+        history.replaceState(null, '', '#' + origin.id);
+        if (!trigger) card.scrollIntoView({ block: 'center' });
     }
+    (trigger || card?.querySelector('h3 a'))?.focus({ preventScroll: true });
     modalTrigger = null;
 
     projectModal.querySelector('#modalVideo iframe')?.remove();
 }
 
 function switchTab(tabId) {
+    const suffix = tabId === 'overview' ? '' : '/' + tabId;
+    history.replaceState(null, '', '#project-' + currentProjectId + suffix);
     if (tabId !== 'overview' && document.querySelector('#modalVideo iframe')) {
         populateOverviewTab(getLocalizedProject(currentProjectId));
     }
@@ -1117,7 +1124,6 @@ function populateOverviewTab(project) {
     if (modalDescription) {
         modalDescription.textContent = project.description;
         document.getElementById('modalSourceNote')?.remove();
-        document.getElementById('modalEvidenceLinks')?.remove();
         if (project.source_note) {
             const note = document.createElement('p');
             note.id = 'modalSourceNote';
@@ -1125,18 +1131,7 @@ function populateOverviewTab(project) {
             note.textContent = project.source_note;
             modalDescription.after(note);
         }
-        if (project.highlights?.length) {
-            const links = document.createElement('div');
-            links.id = 'modalEvidenceLinks';
-            links.className = 'project-evidence-links';
-            project.highlights.forEach(item => {
-                const link = document.createElement('a');
-                link.href = item.href;
-                link.textContent = item.label;
-                links.appendChild(link);
-            });
-            (document.getElementById('modalSourceNote') || modalDescription).after(links);
-        }
+        document.getElementById('modalEvidenceLinks').innerHTML = evidenceLinks(project.highlights);
     }
 
     projectTypeBadge.textContent = project.team_label || project.byline;
@@ -1182,6 +1177,12 @@ function populateCollaborationTab(project) {
     `;
 }
 
+function evidenceLinks(items) {
+    return items.map(item =>
+        `<a href="${item.href}" target="_blank" rel="noopener noreferrer">${item.label}</a>`
+    ).join('');
+}
+
 function populateTechnicalTab(project) {
     const technicalChallenges = document.getElementById('technicalChallenges');
     if (!technicalChallenges) return;
@@ -1189,6 +1190,7 @@ function populateTechnicalTab(project) {
     technicalChallenges.innerHTML = project.technical_challenges.map(challenge =>
         `<li>${challenge}</li>`
     ).join('');
+    document.getElementById('technicalLinks').innerHTML = evidenceLinks(project.highlights);
 }
 
 function populateChallengesTab(project) {
@@ -1202,6 +1204,7 @@ function populateChallengesTab(project) {
             <dl>${Object.entries(rows).map(([field, label]) =>
                 `<div><dt>${getPortfolioText('global.' + label)}</dt><dd>${issue[field]}</dd></div>`
             ).join('')}</dl>
+            <div class="project-evidence-links">${evidenceLinks(project.highlights.filter(item => item.issue === key))}</div>
         </section>
     `).join('');
 }

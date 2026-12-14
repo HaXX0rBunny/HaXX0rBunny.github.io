@@ -4,8 +4,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "게임플레이",
         "my_role": "팀장 겸 게임플레이 프로그래머",
         "byline": "팀장 / 4인으로 시작, 최종 3인",
-        "cardSummary": "이동과 회피, 시점 조작은 C++로 만들었습니다. 시간을 늦추면 빗방울 크기도 달라지도록 Blueprint에서 Niagara를 제어했습니다.",
-        "description": "스테이지와 플레이어 캐릭터를 맡았습니다. C++ 컴포넌트에서 이동과 회피, 시점 입력을 처리하고 Motion Matching으로 동작을 연결했습니다. 시간 배율과 비 연출은 Blueprint에서 제어했습니다.",
+        "cardSummary": "이동과 회피, 시점 조작은 C++로 구현했습니다. 게임 속도를 늦추면 빗방울 크기도 달라지도록 Blueprint에서 Niagara를 제어했습니다.",
+        "description": "시간을 늦출 수 있는 3D 액션 게임입니다. 팀장으로 스테이지와 플레이어 캐릭터를 맡아 Motion Matching으로 이동 동작을 연결하고 Blueprint로 시간 배율과 비 연출을 제어했습니다.",
         "collaboration_details": {
             "team_size": "4명으로 시작, 최종 3명",
             "my_role": "팀장, 스테이지, 캐릭터, 시간 제어",
@@ -22,10 +22,10 @@ window.PORTFOLIO_PROJECT_KO = {
             "team_dynamics": "네 명으로 시작해 한 명이 빠진 뒤 세 명이 완성했습니다. 팀장으로서 작업 순서를 정하고 진행 상황을 공유했습니다. 프로젝트 이름을 바꾼 뒤 빌드가 중단됐을 때는 참조 경로를 고치고 설정 파일을 Git으로 관리하는 규칙을 제안했습니다."
         },
         "technical_challenges": [
-            "C++ 컴포넌트에서 이동과 시점 입력을 처리하고, 입력 방향에 맞는 회피 동작을 골라 Blueprint에서 애니메이션을 재생했습니다.",
-            "TimeManipulater_BP에서 SetGlobalTimeDilation으로 시간 배율을 바꿨습니다. 경과 시간은 Tick과 분리해 GetRealTimeSeconds로 계산했습니다.",
-            "Rain_BP의 Rain_Delation에서 VInterpTo로 빗방울 크기를 서서히 바꾸고 그 값을 Niagara의 Max Scale Factor에 전달했습니다.",
-            "패키징 로그에 나온 경로를 따라가 프로젝트 참조를 복구했습니다."
+            "시점 입력은 EDHeroComponent에서 처리했습니다. EDMovementComponent에서는 카메라의 앞쪽과 오른쪽을 기준으로 이동 입력을 조합해 대각선으로도 회피할 수 있게 했습니다.",
+            "록온 중에는 전후와 좌우 중 입력이 더 큰 축에 맞춰 네 가지 회피 동작 중 하나를 골랐습니다. 이동 입력이 없을 때는 후방 동작을 씁니다. 록온 상태가 아니면 항상 전방 동작을 재생합니다.",
+            "TimeManipulater_BP에서 SetGlobalTimeDilation으로 게임 속도를 바꿨습니다. 게임을 느리게 해도 실제로 흐른 시간을 잴 수 있도록 GetRealTimeSeconds를 썼습니다.",
+            "Rain_BP의 Rain_Delation에서 VInterpTo로 빗방울 크기를 서서히 바꾸고 그 값을 Niagara의 Max Scale Factor에 전달했습니다."
         ],
         "troubleshooting": {
             "packaging_references": {
@@ -41,15 +41,19 @@ window.PORTFOLIO_PROJECT_KO = {
         "source_note": "시간을 늦출 때 빗방울 크기도 서서히 바뀝니다. Blueprint에서 크기를 보간해 Niagara에 넘겼습니다.",
         "highlights": [
             {
-                "label": "C++ 캐릭터 조작",
-                "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/blob/Sanghyeon/Source/EdgeDrive/EDMovementComponent.cpp"
+                "label": "회피 방향 계산 코드",
+                "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/blob/e25b7311bbf91549adf66f4bdd509395c2c710b8/Source/EdgeDrive/EDMovementComponent.cpp#L223-L258"
+            },
+            {
+                "label": "회피 애니메이션 선택 코드",
+                "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/blob/e25b7311bbf91549adf66f4bdd509395c2c710b8/Source/EdgeDrive/EDMovementComponent.cpp#L8-L44"
             },
             {
                 "label": "시간 제어와 비 연출 구현",
-            "href": "https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/docs/edgedrive-blueprint.md"
+                "href": "https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/docs/edgedrive-blueprint.md"
             },
             {
-                "label": "8방향 회피 수정 코드",
+                "label": "회피 초기 구현 커밋",
             "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/commit/ce2bf0be903f927edf5e907f703082aaa45ebb3e"
             },
             {
@@ -63,19 +67,19 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "게임 프로젝트",
         "my_role": "게임플레이와 시스템 개발",
         "byline": "게임플레이 / 2인 팀",
-        "cardSummary": "보스의 상태 전환과 발사체 풀을 맡았습니다. 120Hz에서 발사체가 멈추던 문제를 프레임별 이동 횟수를 바꿔 해결했습니다.",
+        "cardSummary": "C로 보스의 행동과 발사체 풀을 구현했습니다. 120Hz에서 발사체가 멈추는 문제는 한 프레임을 세 구간으로 나눠 해결했습니다.",
         "description": "보스가 공격하다가 맞거나 쓰러질 때의 상태 전환과 충돌 판정을 구현했습니다. 공격이 끝나면 발사체를 풀에 돌려보내 다음 공격에 다시 썼습니다.",
-        "source_note": "120Hz에서 한 프레임은 약 8.3ms입니다. 10ms 단위로 이동 횟수를 세면 0회가 됩니다. 한 프레임을 세 구간으로 나눠 매번 이동과 충돌을 계산하도록 고쳤습니다.",
+        "source_note": "120Hz에서 한 프레임은 약 8.3ms입니다. 10ms가 지날 때마다 한 번씩 이동하도록 만든 코드가 이보다 짧은 프레임에서는 한 번도 실행되지 않았습니다.",
         "highlights": [
             {"label": "보스 상태 전환 코드", "href": "https://github.com/HaXX0rBunny/APETI/commit/4a10d7fc5a4c4706954347e10d445597a5fc70b1"},
-            {"label": "프레임 시간 계산 수정", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
+            {"label": "bullet.c 수정 코드", "issue": "projectile_timestep", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
         ],
         "collaboration_details": {
             "team_size": 2,
             "my_role": "게임플레이와 시스템 개발",
             "team_roles": [
-                "게임플레이와 시스템 개발 (본인)",
-                "게임플레이와 콘텐츠 개발"
+                "저는 보스의 상태 전환과 충돌 판정, 발사체 풀을 맡았습니다.",
+                "팀원은 게임플레이와 콘텐츠를 개발했습니다."
             ],
             "collaboration_tools": [
                 "Git",
@@ -94,7 +98,7 @@ window.PORTFOLIO_PROJECT_KO = {
             "projectile_timestep": {
                 "problem": "60Hz에서 발사체가 느려졌고 한 프레임이 10ms보다 짧아지면 아예 멈췄습니다.",
                 "root_cause": "프레임 시간을 0.01초로 나눈 뒤 소수점을 버렸습니다. 120Hz에서는 한 프레임이 약 0.008초여서 업데이트 횟수가 0이 됐습니다.",
-                "solution": "한 프레임의 시간을 셋으로 나누고 각 구간마다 이동과 충돌을 계산했습니다.",
+                "solution": "bullet.c의 반복문을 프레임마다 세 번 실행하도록 바꿨습니다. 매번 프레임 시간의 3분의 1(dt / 3)만큼 이동을 계산한 뒤 충돌을 검사했습니다.",
                 "result": "프레임 간격이 10ms보다 짧을 때도 발사체가 움직입니다.",
                 "title": "120Hz에서 멈추던 발사체"
             },
@@ -133,7 +137,7 @@ window.PORTFOLIO_PROJECT_KO = {
                 }
             ]
         },
-        "downloadLabel": "Windows 실행 파일",
+        "downloadLabel": "Windows 설치 파일",
         "subtitle": "2D 액션 플랫포머, 보스 러시 프로토타입"
     },
     "3": {
@@ -141,7 +145,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "게임 프로젝트",
         "my_role": "UI 개발과 게임 상태 연동",
         "byline": "UI 개발 / 4인 팀",
-        "description": "상점과 전투 HUD를 개발했습니다. 메뉴를 클릭할 때 전투 조작까지 실행되던 문제를 고쳤습니다.",
+        "description": "상점과 전투 HUD를 만들었습니다. 아이템을 클릭하면 조준 상태까지 바뀌어, 전투 코드에서 HUD 영역의 클릭을 제외했습니다.",
         "collaboration_details": {
             "team_size": 4,
             "my_role": "UI 개발과 게임 상태 연동",
@@ -185,7 +189,7 @@ window.PORTFOLIO_PROJECT_KO = {
                 }
             ]
         },
-        "downloadLabel": "Windows 실행 파일",
+        "downloadLabel": "Windows 설치 파일",
         "subtitle": "2D 턴제 포격 게임"
     },
     "4": {
@@ -321,7 +325,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "my_role": "팀장, 동작 분석, GPU 변형, 편집 도구",
         "subtitle": "애니메이션 과장 변형 플러그인",
         "byline": "팀장 / 3인 팀 / Fab 출시",
-        "description": "캐릭터가 팔을 휘두를 때 원본 애니메이션을 바꾸지 않고 팔을 늘리는 플러그인입니다. 동작 분석과 GPU 변형, Slate 편집기를 만들고 팀원의 렌더링 코드와 연결했습니다.",
+        "description": "원본 애니메이션을 그대로 두고 움직임을 과장하는 플러그인입니다. 동작 분석기와 GPU 변형 기능, Slate 편집기를 만들고 팀원의 렌더링 코드와 연결했습니다.",
         "coverAlt": "Fab에 공개한 Dynamic OverAnimation의 대표 이미지",
         "coverLabel": "Dynamic OverAnimation",
         "collaboration_details": {

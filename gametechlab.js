@@ -2816,8 +2816,8 @@ const labTroubleshootingCuration = {
                 title: 'Fog and decals made meshes transparent',
                 symptom: 'Projected RGB looked valid, but the shared render target accumulated polluted alpha and near geometry became transparent in the editor.',
                 cause: 'The blend state copied source opacity into destination alpha instead of preserving the scene alpha channel.',
-                fix: 'Blend the fog/decal RGB contribution while retaining destination alpha.',
-                result: 'Fog and decals remain visible without corrupting editor composition or mesh opacity.'
+                fix: 'I kept the original alpha when blending fog and adding light in SpotLightDecal. A teammate applied the shared blend state to projection decals.',
+                result: 'Fog and decals change the color of the scene without making nearby objects transparent.'
             }
         },
         3
@@ -2986,11 +2986,10 @@ function curateTroubleshooting(week) {
         const sourceIndices = spec.indices || [];
         const sourceCase = week.troubleshooting[sourceIndices[0]];
         const codeCase = week.troubleshooting[spec.codeSource ?? sourceIndices[0]] || sourceCase;
-        const commits = sourceIndices
+        const relatedCommits = sourceIndices
+            .filter(index => week.troubleshooting[index] !== codeCase)
             .map((sourceIndex) => week.troubleshooting[sourceIndex]?.commit)
             .filter(Boolean);
-        const hashes = [...new Set(commits.map((commit) => commit.hash).filter(Boolean))];
-        const lastCommit = commits.at(-1) || sourceCase?.commit;
         const localizedContent = getLabLocale() === 'ko'
             ? window.GAME_TECH_LAB_TROUBLESHOOTING_KO?.[week.week]?.[curatedIndex]
             : undefined;
@@ -3000,9 +2999,8 @@ function curateTroubleshooting(week) {
             ...spec.content,
             ...(localizedContent || {}),
             code: codeCase?.code,
-            commit: lastCommit
-                ? { ...lastCommit, hash: hashes.join(' → ') || lastCommit.hash }
-                : undefined
+            commit: codeCase?.commit,
+            relatedCommits
         };
     }).filter(Boolean);
 }
@@ -3382,7 +3380,9 @@ function renderDetailPanel() {
         const cases = week.troubleshooting?.length
             ? `<div class="lab-troubleshooting-list">
                     ${week.troubleshooting.map((item, index) => {
-                        const commit = troubleCommitMarkup(item.commit);
+                        const commit = item.relatedCommits?.length
+                            ? `<div>${[item.commit, ...item.relatedCommits].map(troubleCommitMarkup).join(' ')}</div>`
+                            : troubleCommitMarkup(item.commit);
 
                         const attachedEvidencePanels = item.id
                             ? evidencePanels.filter(panel => panel.caseId === item.id)
