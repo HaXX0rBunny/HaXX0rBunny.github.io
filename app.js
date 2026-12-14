@@ -730,7 +730,7 @@ function initializeTypingEffect() {
         const delay = index === lineBreak ? 560 : index < lineBreak ? 145 : 88;
         setTimeout(type, delay);
     };
-    type();
+    setTimeout(type, 700);
 }
 
 function initializeHeroVideo() {
