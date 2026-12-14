@@ -85,8 +85,8 @@
 }
 
 @font-face { font-family: Space; src: url("Assets/fonts/space-grotesk.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
-@font-face { font-family: PortfolioSans; src: url("Assets/fonts/PortfolioSans-Regular.woff2?v=17") format("woff2"); font-weight: 100 499; font-display: swap; }
-@font-face { font-family: PortfolioSans; src: url("Assets/fonts/PortfolioSans-Bold.woff2?v=17") format("woff2"); font-weight: 500 900; font-display: swap; }
+@font-face { font-family: PortfolioSans; src: url("Assets/fonts/PortfolioSans-Regular.woff2?v=18") format("woff2"); font-weight: 100 499; font-display: swap; }
+@font-face { font-family: PortfolioSans; src: url("Assets/fonts/PortfolioSans-Bold.woff2?v=18") format("woff2"); font-weight: 500 900; font-display: swap; }
 html[data-color-scheme] {
     --font-family-base: PortfolioSans, "Segoe UI", "Malgun Gothic", sans-serif;
     --display: Space, var(--font-family-base);
@@ -616,7 +616,7 @@ main > nav:is(.rc-nav,.huntress-section-nav,.overanim-section-nav) a[aria-curren
 }
 #modalLinks a:hover, .portfolio .project-evidence-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
 #modalDescription { margin: 12px 0; font-size: 17px; }
-.portfolio #modalSourceNote { font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); margin: 0; }
+.portfolio #modalSourceNote { background: var(--slide-selected); padding: 14px 18px; border-left: 2px solid var(--color-primary); font-size: 15px; line-height: 1.6; color: var(--color-text-secondary); margin: 0; }
 #projectTypeBadge { font-size: 14px; color: var(--color-primary); font-weight: 600; margin-bottom: 8px; }
 .portfolio #modalTechStack { color: var(--color-text-secondary); font-size: 14px; margin: 14px 0 0; }
 .portfolio .download-section { margin-top: 12px; }
@@ -788,3 +788,57 @@ main > nav:is(.rc-nav,.huntress-section-nav,.overanim-section-nav) a[aria-curren
 .lab-hero .frame-set figcaption { font: 600 16px/1.5 var(--display); color: var(--color-text); }
 .lab-hero .frame-set a { display: block; }
 .frame-set .rc-photo--full { margin-top: 0; }
+
+/* Detailed project examples */
+.field-study {
+    display: grid; grid-template-columns: minmax(0,1.8fr) minmax(240px,1fr);
+    align-items: center; gap: clamp(22px,4vw,72px);
+    margin: 26px 0 38px; padding: clamp(20px,3vw,40px);
+    background: var(--color-surface); border-top: 2px solid var(--color-primary);
+}
+.field-study > div { min-width: 0; }
+.field-study small { color: var(--color-primary); font: 650 14px/1.5 var(--font-family-base); overflow-wrap: anywhere; }
+.field-study h3 { font: 700 clamp(21px,2vw,30px)/1.32 var(--font-family-base); margin: 8px 0 12px; letter-spacing: -.035em; text-wrap: balance; }
+.field-study p { color: var(--color-text-secondary); font-size: 17px; line-height: 1.75; margin: 0; }
+.field-study a { display: inline-block; color: var(--color-primary); margin: 14px 22px 0 0; font-size: 15px; font-weight: 600; }
+.field-study a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.field-study ol { list-style: none; margin: 0; padding: 0; }
+.pose-samples li { display: grid; grid-template-columns: 85px 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--color-card-border); }
+.pose-samples b { font: 600 21px/1.25 var(--display); font-variant-numeric: tabular-nums; }
+.pose-samples li:nth-child(2) { color: var(--color-primary); font-weight: 700; }
+.store-steps li { position: relative; display: flex; align-items: center; gap: 20px; font-weight: 600; padding: 10px; }
+.store-steps li::before { content: ""; width: 10px; height: 10px; border: 1px solid var(--color-primary); transform: rotate(45deg); }
+.store-steps li:nth-child(2)::before { background: var(--color-primary); }
+.store-steps li + li::after { content: ""; position: absolute; left: 15px; top: -10px; height: 20px; border-left: 1px solid var(--brand-sky); }
+.map-test { row-gap: 18px; }
+.map-test pre { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0; padding: 16px; color: #dcecff; background: #112745; font: 14px/1.65 var(--font-family-mono); overflow-x: auto; }
+.map-test pre code { font: inherit; color: inherit; padding: 0; background: none; }
+.map-test fieldset { grid-column: 2; grid-row: 1 / 3; min-width: 0; text-align: center; padding: 0; margin: 0; border: 0; }
+.map-test legend { margin-inline: auto; font-size: 16px; font-weight: 650; }
+.map-test label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; min-height: 44px; margin: 0 6px; font-size: 15px; }
+.map-test input { margin: 0; width: 16px; height: 16px; accent-color: var(--color-primary); }
+.radar {
+    width: min(72%,190px); margin: 24px auto 16px; aspect-ratio: 1; position: relative; border-radius: 50%;
+    border: 1px solid var(--color-primary);
+    background: linear-gradient(var(--brand-sky) 0 0) center / 1px 100% no-repeat,
+                linear-gradient(var(--brand-sky) 0 0) center / 100% 1px no-repeat, var(--slide-selected);
+}
+.radar::before { content: ""; position: absolute; inset: 50% auto auto 50%; transform: translate(-50%,-50%); width: 22px; height: 24px; clip-path: polygon(50% 0,100% 100%,50% 76%,0 100%); background: var(--color-text); }
+.radar::after { content: ""; position: absolute; width: 17px; height: 17px; left: 100%; top: 50%; transform: translate(-50%,-50%) rotate(45deg); background: var(--color-primary); border: 2px solid var(--color-surface); }
+.map-test fieldset:has([value="90"]:checked) .radar::after { left: 50%; top: 0; }
+.lab-week-selector .lab-week-select { flex-direction: row; gap: 8px; align-items: center; justify-content: center; padding: 14px 4px; min-height: 48px; }
+.lab-week-select span { font-size: 15px; color: inherit; text-transform: none; letter-spacing: 0; font-weight: 600; }
+.lab-week-select strong { font: 500 14px/1.4 var(--display); color: var(--color-primary); }
+.lab-week-select.is-featured:not(.is-active)::after { display: none; }
+.portfolio #modalEvidenceLinks a { text-decoration: underline; text-decoration-color: var(--brand-sky); text-underline-offset: 4px; line-height: 1.65; }
+@media (max-width: 1100px) {
+    .lab-week-selector .lab-week-select { flex-direction: column; gap: 3px; padding-block: 8px; flex-basis: 100px; }
+}
+@media (max-width: 760px) {
+    .field-study { grid-template-columns: minmax(0,1fr); padding: 18px 16px; gap: 18px; margin: 18px 0 24px; }
+    .field-study p { font-size: 16px; }
+    .map-test fieldset { grid-area: auto; }
+    .map-test pre { font-size: 13px; padding: 12px; }
+    .map-test label { margin-inline: 3px; }
+    .field-study a { margin-right: 10px; }
+}

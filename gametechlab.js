@@ -4,7 +4,8 @@ const labWeeks = [
         theme: '1st Game Jam',
         title: 'Jungle Brick Break',
         summary: 'I built the brick-breaker stages and collision handling, then connected gamepad input, particles and score saving. I also fixed memory errors during game restarts.',
-        role: 'Gameplay & Systems Programmer',
+        topic: 'Brick game',
+        role: 'Stages and collisions',
         objective: 'Complete a playable brick-breaker by connecting game objects and stage progression to input, collisions, effects and persistent scores.',
         contributions: [
             'Refactored blocks around UGameObject, added rectangle rendering, and improved stage/block logic and collision handling.',
@@ -144,7 +145,8 @@ if (CurCol < 0 || CurCol >= CurrentStageCol)
         theme: 'Break Into 3D',
         title: '3D Engine Foundations',
         summary: 'I built a DirectX 11 renderer with CPU-side MVP transforms, then connected editor input, camera controls and SkySphere rendering.',
-        role: 'Rendering & Input Systems Programmer',
+        topic: '3D basics',
+        role: 'Rendering and camera controls',
         objective: 'Extend the Week01 game loop with graphics resource management, camera transforms and input actions to build a 3D renderer and editor.',
         contributions: [
             'Initialized the D3D11 device, flip-discard swap chain, render-target/depth views, frame clear/present path, shaders, and pipeline constants.',
@@ -261,7 +263,8 @@ else
         theme: 'Atlas, Billboard, Batch Line, Bounding Box',
         title: 'Editor & Scene Infrastructure',
         summary: 'I added object selection, visibility controls and scene saving to the editor. FName and UUID identify objects, while World, Level and camera ownership define how they are managed.',
-        role: 'Engine & Editor Programmer',
+        topic: 'Editor',
+        role: 'Object selection and scene files',
         objective: 'Support the rendering utilities with object naming, visibility, selection and serialization, plus scene ownership and editor camera management.',
         contributions: [
             'Implemented FName/FNameTable and an Outliner with show flags, actor visibility, billboard visibility, and selection/highlight safeguards.',
@@ -415,7 +418,8 @@ const float NdcY =
         theme: 'OBJ Import',
         title: 'OBJ Asset Pipeline & Binary Cooking',
         summary: 'I imported OBJ/MTL files as UStaticMesh assets, connected them to the Registry and editor, and added .dasset binary saving and loading.',
-        role: 'Asset Pipeline & Engine Programmer',
+        topic: 'OBJ import',
+        role: 'Mesh import and binary storage',
         objective: 'Manage external OBJ files as engine assets and reuse the binary cache when the source has not changed.',
         contributions: [
             'Separated OBJ/MTL parsing into FObjImporter and represented imported geometry through FObjInfo, FStaticMeshRenderData, and UStaticMesh.',
@@ -604,8 +608,9 @@ LoadedMeshes.clear();`
         week: '05',
         theme: "2nd Game Jam, It's Pie Time",
         title: 'Octahedral Impostor Optimization',
-        summary: 'For a scene with 50,000 objects, I proposed Octahedral Impostors and implemented the atlas baker and runtime rendering path in the team engine.',
-        role: 'Rendering Optimization Programmer',
+        summary: 'For a scene with 50,000 objects, I baked views of the mesh into an atlas and wrote the shader that blends between them as the camera moves.',
+        topic: 'Impostors',
+        role: 'Atlas baking and rendering',
         objective: 'Reduce CPU and GPU rendering costs in a dense scene by replacing repeated meshes with images selected for the camera direction.',
         contributions: [
             'Proposed octahedral impostors as the optimization strategy for the 50,000-object comparison.',
@@ -864,7 +869,8 @@ GlobalOffset += InstanceCount;`
         theme: 'Decal, P.S. I Love You — Clearing the Fog',
         title: 'Height Fog & Decal Rendering',
         summary: 'I implemented height fog, linear fog and depth-based spotlight projection. When fog turned the viewport black, I traced the blending issue and preserved the existing alpha while blending RGB.',
-        role: 'Atmospheric & Decal Rendering Programmer',
+        topic: 'Fog & decals',
+        role: 'Blending fog and projected light',
         objective: 'Add adjustable fog and projected lighting while preserving viewport alpha, depth reconstruction and render order.',
         contributions: [
             'Built the fog shader/state path, movable FogActor, cutoff parameters, near/far access, color controls, and billboard representation.',
@@ -1248,9 +1254,9 @@ fogIntegral = min(max(fogIntegral, 0.0), 20.0);`
             { hash: 'a5ddaeb', label: 'Height fog', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/a5ddaeb96e2120b055239ab0b78307357858cdd3' },
             { hash: 'ed1d815', label: 'Far-depth and numerical fog guards', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/ed1d815b937d28c1d6dd9df741079f916d303047' },
             { hash: '3f5241e', label: 'Reusable alpha-preserving blend state', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/3f5241eee1359d13e2142b6f33712144373c2f8c' },
-            { hash: '13b60e7', label: 'Personal branch: SpotLightDecal additive state integration', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/13b60e7e27eaa82df96b4484b945691bd77193a3' },
+            { hash: '13b60e7', label: 'Branch merge for spotlight changes', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/13b60e7e27eaa82df96b4484b945691bd77193a3' },
             { hash: '1a1b013', label: 'Personal branch: spotlight cone predicate and additive-state binding', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/1a1b0136d220c166e0c0651a9ccf3933a19c4c85' },
-            { hash: '2a066ce', label: 'Team integration: Projection Decal keep-alpha binding', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/2a066ce365b1468de7b01b598b201c50db42871a' },
+            { hash: '2a066ce', label: 'Teammate’s change to projection decal blending', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/2a066ce365b1468de7b01b598b201c50db42871a' },
             { hash: '0a3be28', label: 'Scene-depth separation', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/0a3be28fad4f147d7dd52467e0c7e219be5cd169' },
             { hash: '5989270', label: 'Fog removal keeps mesh proxy lists', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/5989270af7e1b3b5a911e3c3b0f45eaa500b61c6' },
             { hash: '5ccad72', label: 'Final linear fog and spotlight projection path', url: 'https://github.com/wwonnn/Jungle_Week6_Team7/commit/5ccad725930af9e88f3b11399fa81269dd73eec5' }
@@ -1261,7 +1267,8 @@ fogIntegral = min(max(fogIntegral, 0.0), 20.0);`
         theme: 'Let There Be Light',
         title: 'Lighting Pipeline',
         summary: 'I connected Light Components and Scene Proxies to the forward renderer so lights placed in the editor affect the scene. I also implemented shader hot reload and daylight changes over time.',
-        role: 'Rendering Programmer',
+        topic: 'Lighting',
+        role: 'Editor lights in the renderer',
         objective: 'Connect lights, materials and scene data to the renderer, with light and shader editing in the editor.',
         contributions: [
             'Implemented LightComponentBase, LightSceneProxy, forward-renderer constant-buffer binding, light actors, billboards, ambient light, and debug drawing.',
@@ -1379,7 +1386,8 @@ ShaderParameterLayout.clear();`
         theme: 'Where There Is Light, There Is Also Shadow',
         title: 'Shadow Rendering',
         summary: 'I added real-time shadows for directional, spot and point lights, with PCF/VSM filtering and cache updates when lights move.',
-        role: 'Rendering Programmer',
+        topic: 'Shadows',
+        role: 'Shadow filtering and cache updates',
         objective: 'Extend Week07 lighting so scene objects cast and receive real-time shadows.',
         contributions: [
             'Set up spot/directional shadow depth rendering, fixed D3D11 resource-state and constant-buffer issues, and addressed shadow-map leaks and peter-panning.',
@@ -1528,8 +1536,9 @@ float3 bitangent = cross(L_norm, tangent);`
         week: '09',
         theme: '3rd Game Jam, Light, Camera, Action!',
         title: 'Engine Dive Standalone Build',
-        summary: 'I connected the team game to a Windows standalone executable. My work covered the Build, Cook, and Stage pipeline, runtime scene and asset paths, and initialization outside the editor. I checked the menu-to-StoryScene flow and fixed stale references during object destruction.',
-        role: 'Build & Runtime Integration Programmer',
+        summary: 'I prepared scene files and asset paths for our standalone build, then checked that the game could reach the story scene from the menu outside the editor.',
+        topic: 'Builds',
+        role: 'Building a standalone game',
         objective: 'Package the runtime assets and launch the team game outside the editor.',
         contributions: [
             'Connected Build, Cook, and Stage to convert editor scenes and collect the assets needed by the standalone game. Packaging checks required files and the process exit code.',
@@ -1727,7 +1736,8 @@ DC->OMSetRenderTargets(1, &Cache.RTV, Cache.DSV);`
         theme: 'More Than Just Weight',
         title: 'Skeletal Mesh & Skinning Pipeline',
         summary: 'I implemented the Skeletal Mesh Component and CPU skinning to render FBX characters and select their bones. I also corrected bind poses and added morph-target updates.',
-        role: 'Skeletal Rendering Programmer',
+        topic: 'Skinning',
+        role: 'Character skinning and bone selection',
         objective: 'Move skeletal data from the viewer into an engine component that supports rendering, bone selection and dynamic updates.',
         contributions: [
             'Created USkeletalMeshComponent, its scene proxy, FSkeletalMesh wrapping, and the initial object CPU-skinning path.',
@@ -1877,13 +1887,13 @@ if (Loaded)
         week: '11',
         theme: "Let's Go, Move!",
         title: 'FBX Animation Pipeline',
-        summary: 'I imported FBX animations as separate assets for use in the editor and Lua. I checked their reference-skeleton mapping and implemented binary caching and bone-palette handling.',
-        role: 'Animation Pipeline Programmer',
+        summary: 'The goal was to play a new animation without importing the mesh again. I worked on reading FBX tracks and matching them to the target character’s skeleton.',
+        topic: 'Animation',
+        role: 'Animation import and skeleton checks',
         objective: 'Import animation separately from skeletal meshes, check skeleton compatibility and reuse the cached assets in the editor and runtime.',
         contributions: [
-            'Refactored mesh bones into a reference skeleton and implemented FBX animation sequence loading with transform utilities and binary serialization.',
-            'Added cache source/skeleton/version validation, bone-match diagnostics, authored channel sampling, and resource cleanup.',
-            'Introduced section bone palettes and animation-sequence assets that can be saved from the viewer, shown in the editor, referenced by components, packaged, and exposed to Lua.'
+            'I matched the bones in the FBX file to the target skeleton and logged the mapping.',
+            'I checked the source file, target skeleton and cache version before reusing a saved animation.'
         ],
         implementation: [
             'Reference skeleton and FFbxAnimSequenceImporter',
@@ -1893,11 +1903,11 @@ if (Loaded)
         flow: 'FBX animation stack → skeleton-matched tracks → validated binary cache → animation asset → component / GPU bone palette',
         technologies: ['C++', 'FBX SDK', 'Animation', 'Binary Cache', 'GPU Skinning', 'Lua'],
         results: [
-            'Separated reusable animation assets from skeletal-mesh import and added explicit compatibility checks.',
-            'Connected the same asset from import and cache through editor inspection, packaging, Lua, and component playback.'
+            'Animations can be replaced without importing the mesh again.',
+            'The editor and the game play the same saved clip.'
         ],
         evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented reference-skeleton processing, animation import and cache validation, plus editor, package, and Lua integration.',
+        evidenceNote: 'The editor and game play back the same imported animation asset.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
@@ -1914,8 +1924,6 @@ if (Loaded)
                 ]
             }
         ],
-        sourceUrl: 'https://github.com/nacho2407/jungle-gtl-week11/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week11 commits',
         troubleshooting: [
             {
                 title: 'Duplicate FBX bone names bound animation to the wrong node',
@@ -1942,7 +1950,7 @@ if (Loaded)
     }
 }`
                 },
-                commit: { hash: '6134cc0', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/6134cc028d59542dbe4d1599cc9c02301d54cf19' }
+                commit: { hash: '6134cc0' }
             },
             {
                 title: 'Animation cache could represent a different FBX stack',
@@ -1950,7 +1958,7 @@ if (Loaded)
                 cause: 'Validity checked only source modification time; that did not identify file size or which animation stack had produced the cache.',
                 fix: 'Raised the binary format to version 3 and recorded source write time, source byte size, and a stable hash of the animation-stack name in the header.',
                 result: 'A source or stack identity mismatch rejects the cache and forces a fresh import.',
-                commit: { hash: '6db77c9', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/6db77c90cba0dca20da8966ec7389db6a915f52f' }
+                commit: { hash: '6db77c9' }
             },
             {
                 title: 'Valid source cache could still target the wrong skeleton',
@@ -1958,7 +1966,7 @@ if (Loaded)
                 cause: 'Source identity alone did not encode target bone count, parent hierarchy, names, or local bind transforms.',
                 fix: 'Raised the binary format to version 4 and added target bone count plus a stable hash over every bone name, parent index, and local bind matrix.',
                 result: 'The loader accepts cached tracks only when both source animation and target reference skeleton match.',
-                commit: { hash: 'b9c1368', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/b9c136856ffaf83a78533df71d22342271b7efde' }
+                commit: { hash: 'b9c1368' }
             },
             {
                 title: 'Mirrored FBX transforms inverted triangle winding',
@@ -1974,7 +1982,7 @@ if (Loaded)
 OutIndices.push_back(bReverseWinding ? I2 : I1);
 OutIndices.push_back(bReverseWinding ? I1 : I2);`
                 },
-                commit: { hash: '505eba8', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/505eba8f4ca69939d2d8cf8010bf839984d4fcf7' }
+                commit: { hash: '505eba8' }
             },
             {
                 title: 'FBX local transforms used a different parent basis than runtime',
@@ -1991,7 +1999,7 @@ OutIndices.push_back(bReverseWinding ? I1 : I2);`
         ParentBoneNode->EvaluateGlobalTransform(SampleTime));
 return BoneGlobal * ParentGlobal.GetInverse();`
                 },
-                commit: { hash: '41309b4', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/41309b49b3e944bd1ad6603ab62ad4ee1537e57e' }
+                commit: { hash: '41309b4' }
             },
             {
                 title: 'Bones without scale curves acquired synthetic scale animation',
@@ -2011,27 +2019,28 @@ if (!bHasAuthoredScaleCurve)
     SetConstantScaleTrack(Raw, BindScale);
 }`
                 },
-                commit: { hash: '6de6a24', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/6de6a245563084262d904112ed64796ad1b0b2dc' }
+                commit: { hash: '6de6a24' }
             }
         ],
         commitRefs: [
-            { hash: 'd41b6bd', label: 'FBX animation sequence loading', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/d41b6bd64de85d1ba60d1610dceb1cbeaa917487' },
-            { hash: '9cc0376', label: 'Importer and binary serialization', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/9cc0376d3cb6efc7870c5713c7234438e14f27aa' },
-            { hash: 'e884398', label: 'Section bone palettes', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/e8843984499b2f93367ffd844c9f5376106243f9' },
-            { hash: '978363a', label: 'Animation asset descriptor', url: 'https://github.com/nacho2407/jungle-gtl-week11/commit/978363af38483be1b5f892009300ea5ba24ed235' }
+            { hash: 'd41b6bd', label: 'FBX animation sequence loading' },
+            { hash: '9cc0376', label: 'Importer and binary serialization' },
+            { hash: 'e884398', label: 'Section bone palettes' },
+            { hash: '978363a', label: 'Animation asset descriptor' }
         ]
     },
     {
         week: '12',
         theme: 'Dance of the Dust',
         title: 'Particle Runtime & Editor',
-        summary: 'I built the structure for editing particle assets and playing them in the game, including emitter APIs, LOD compilation, renderer settings and event dispatch.',
-        role: 'Particle Systems & Tools Programmer',
+        summary: 'Duplicating a particle effect could leave the copy sharing data with the original. I gave the copy its own data and restored asset references when reopening saved effects.',
+        topic: 'Particles',
+        role: 'Particle editing and playback',
         objective: 'Edit particle assets, compile them for runtime and render them in dedicated passes, with emitter state managed through APIs.',
         contributions: [
-            'Implemented the base particle system, modules, emitter instances, component integration, events, and documented module execution order.',
-            'Encapsulated emitter state behind runtime access APIs and added asset persistence, deep-copy ownership, cache management, and actor placement.',
-            'Introduced compiled LOD data and renderer-property abstractions, then connected editor validation, smoke-test rendering, and runtime event dispatch.'
+            'I deep-copied the settings so editing the duplicate would leave the original intact.',
+            'I compiled level-of-detail data and refreshed the active effect when the settings changed.',
+            'I connected event delivery to listeners on the running particle system.'
         ],
         implementation: [
             'ParticleSystem, ParticleEmitterInstance, modules, component, events, and dynamic render data',
@@ -2041,11 +2050,11 @@ if (!bHasAuthoredScaleCurve)
         flow: 'Particle asset → compiled LOD + renderer properties → emitter simulation → render pass / runtime events',
         technologies: ['C++', 'Particles', 'ImGui', 'LOD', 'Asset Pipeline', 'Render Pass'],
         results: [
-            'Established the particle system from its base runtime through authoring, placement, validation, and rendering.',
-            'Separated editor-facing data from compiled runtime bindings and removed legacy TypeData ownership.'
+            'The duplicate can be edited independently of the original effect.',
+            'I separated editable settings from the data used for playback.'
         ],
         evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented the particle runtime and editor architecture, compiled LOD binding, deep-copy and cache ownership, and event dispatch.',
+        evidenceNote: 'The editor lets you duplicate an effect, edit its settings and preview the result.',
         troubleshootingEvidence: [
             {
                 placement: 'result',
@@ -2062,8 +2071,6 @@ if (!bHasAuthoredScaleCurve)
                 ]
             }
         ],
-        sourceUrl: 'https://github.com/mathison0/Jungle_Week12_Team3/commits/main/?author=HaXX0rBunny',
-        sourceLabel: 'Open authored Week12 commits',
         troubleshooting: [
             {
                 title: 'Particle assets had ambiguous editor/cache ownership',
@@ -2071,7 +2078,7 @@ if (!bHasAuthoredScaleCurve)
                 cause: 'Loaded assets, preview-only assets, and document snapshots shared raw UParticleSystem pointers without a single rule distinguishing cached ownership from temporary editor ownership.',
                 fix: 'Added a normalized ParticleSystemMap cache, returned existing cached assets on reload, destroyed only uncached document/preview instances, and released cached assets centrally with other resource-manager GPU resources.',
                 result: 'Each particle asset follows either resource-cache lifetime or explicit temporary-editor lifetime, avoiding both duplicate objects and accidental destruction of shared assets.',
-                commit: { hash: '9c63edd', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/9c63edd0183c3f1207d23dc07bea8c52d53f8a9a' }
+                commit: { hash: '9c63edd' }
             },
             {
                 title: 'Runtime emitters kept stale compiled LOD pointers after edits',
@@ -2093,7 +2100,7 @@ if (!Emitter || !Instance || Instance->GetTemplate() != Emitter ||
     return;
 }`
                 },
-                commit: { hash: 'ea7efde', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/ea7efde30255864e15395497efd3f20a8ba68e0f' }
+                commit: { hash: 'ea7efde' }
             },
             {
                 title: 'Serialized event-dispatcher references coupled assets to runtime actors',
@@ -2101,7 +2108,7 @@ if (!Emitter || !Instance || Instance->GetTemplate() != Emitter ||
                 cause: 'UParticleSystemComponent directly stored an AParticleEventManager pointer instead of exposing events at the component boundary.',
                 fix: 'Made the component delegate the official event surface, moved binding into AParticleEventManager as a runtime-only listener, removed serialized dispatcher ownership, and explicitly unbound delegate IDs during destruction.',
                 result: 'Particle assets stay reusable; gameplay listeners can subscribe per runtime component without back-references in serialized simulation data.',
-                commit: { hash: 'ac26edb', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/ac26edb45d602a4b604051f2ef4dc8a0b783fb9c' }
+                commit: { hash: 'ac26edb' }
             },
             {
                 title: 'Duplicated particle assets shared their owned child graph',
@@ -2121,7 +2128,7 @@ if (DuplicatedModule)
 
 CacheModuleLists();`
                 },
-                commit: { hash: 'ed26199', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/ed26199df91f4ac50678234ed2219066af434c93' }
+                commit: { hash: 'ed26199' }
             },
             {
                 title: 'Particle template references were not persistable asset references',
@@ -2140,7 +2147,7 @@ CacheModuleLists();`
 Template = InTemplate;
 RecreateEmitterInstances();`
                 },
-                commit: { hash: 'e5a1fa5', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/e5a1fa50f2f5e6fbeb31e0dff51488f99d53b4d2' }
+                commit: { hash: 'e5a1fa5' }
             },
             {
                 title: 'Event dispatch could run before event-producing modules',
@@ -2160,14 +2167,14 @@ else
 for (UParticleModule* EventModule : DeferredEventModules)
     UpdateModules.push_back(EventModule);`
                 },
-                commit: { hash: '4e2bffe', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/4e2bffeb0cc3b19ef963670939b7cda9f43dc5c7' }
+                commit: { hash: '4e2bffe' }
             }
         ],
         commitRefs: [
-            { hash: '9f129f1', label: 'Particle base system', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/9f129f17261ae474b18ebcc0e39cf93eebcf37c2' },
-            { hash: 'a235301', label: 'Particle editor asset workflow', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/a23530150e96aef53b4a7a3fd278c0590c80cc08' },
-            { hash: '9cae91b', label: 'Compiled LOD data', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/9cae91bbcc7818bf00ff2fedaafb40fc1f8d06e1' },
-            { hash: '38921e5', label: 'Runtime event dispatcher', url: 'https://github.com/mathison0/Jungle_Week12_Team3/commit/38921e53ab9c45b4e24b1c03e5eeb46d1b971cc9' }
+            { hash: '9f129f1', label: 'Particle base system' },
+            { hash: 'a235301', label: 'Particle editor asset workflow' },
+            { hash: '9cae91b', label: 'Compiled LOD data' },
+            { hash: '38921e5', label: 'Runtime event dispatcher' }
         ]
     },
     {
@@ -2175,7 +2182,8 @@ for (UParticleModule* EventModule : DeferredEventModules)
         theme: 'Understanding Focus and Force in 3D World, Two DOF Techniques',
         title: 'Physics Asset Editor',
         summary: 'I built a Physics Asset editor that generates collision bodies from a character mesh and lets users select and edit them in the viewport.',
-        role: 'Physics Tools Programmer',
+        topic: 'Physics',
+        role: 'Collision shapes and viewport tools',
         objective: 'Edit generated collision bodies with viewport selection and gizmos, plus node relationships, collision rules and material profiles.',
         contributions: [
             'Added physics-asset editing APIs, viewport scaffolding, picking, generation controls, and humanoid filtering.',
@@ -2287,8 +2295,9 @@ case EPhysicsAssetShapeType::Sphyl:
         week: '14',
         theme: 'Final Game Jam, The Stage Is Set. Let the Game Begin!',
         title: 'Final Game Integration & Tools',
-        summary: 'I brought Unreal-authored scenes and decals into the custom engine, then connected the boss fight, score UI, loading, cutscenes and audio to complete the final game.',
-        role: 'Game Flow & Integration Programmer',
+        summary: 'I connected the score and combat UI across scene changes in our team game. I also made the game skip the opening sequence on a restart.',
+        topic: 'Integration',
+        role: 'Scene transitions and combat UI',
         objective: 'Connect the engine and content from scene loading and countdown through combat, scoring, cutscenes and ending credits.',
         contributions: [
             'Added the boss UI flow, imported Unreal-authored Tokyo scenes, and implemented decal export/import for the custom engine.',
@@ -2307,7 +2316,7 @@ case EPhysicsAssetShapeType::Sphyl:
             'Delivered user-facing flow and feedback across combat, scoring, scene changes, retry, and cutscenes.'
         ],
         evidenceStatus: 'Implemented systems',
-        evidenceNote: 'Implemented scene and decal import, countdown and scoreboard systems, the asynchronous load barrier, and retry, cutscene, and audio flow.',
+        evidenceNote: 'The game enters combat once the opening and loading both finish. A restart skips the opening.',
         sourceUrl: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commits/main/?author=HaXX0rBunny',
         sourceLabel: 'Open authored Week14 commits',
         troubleshootingEvidence: [
@@ -2573,7 +2582,7 @@ GameFlowScoreboard.tsv
                 cause: 'Film-countdown completion and asynchronous scene readiness advanced on independent timelines.',
                 fix: 'Added an explicit waiting-to-commit state, kept the transition widget visible with a LOADING SCENE status, polled readiness, and committed only when IsAsyncOpenSceneReady returned true.',
                 result: 'The UI covers the load gap and scene activation occurs only after the asynchronous load is ready.',
-                commit: { hash: 'a590136', url: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commit/a59013616a5afbee0d762c56e137e1af57751a8a' }
+                commit: { hash: 'a590136' }
             },
             {
                 title: 'Retry replayed first-entry countdown and cutscenes',
@@ -2706,7 +2715,7 @@ end`
             { hash: '1089022', label: 'Tokyo import and material output-pin swizzle', url: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commit/1089022d2bc9d63bc3c44a0ea605027303a904fa' },
             { hash: '64e1ed9', label: 'Film countdown and masked-foliage depth fix', url: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commit/64e1ed91c2aac10d2647970b31efefdbfb866e9d' },
             { hash: 'a3006a9', label: 'Five-second countdown timing fix', url: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commit/a3006a94775e90d40ae15e8d0d601839960542a5' },
-            { hash: 'a590136', label: 'Five-cut reveal flow and asynchronous load barrier', url: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commit/a59013616a5afbee0d762c56e137e1af57751a8a' },
+            { hash: 'a590136', label: 'Five-cut reveal flow and asynchronous load barrier' },
             { hash: 'c0afab3', label: 'Decal exporter/importer', url: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commit/c0afab301cdb08a7f214d58fa9e34ea759fb17d4' },
             { hash: 'fdaa6f7', label: 'Countdown sweep frames, decal dependencies, and scene-shadow fix', url: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commit/fdaa6f7a1562c0898af7e1415560717f499a0dd9' },
             { hash: '0c5ae28', label: 'Final grayscale decal coverage fix', url: 'https://github.com/yoonjiii218/Jungle_Week14_Team3/commit/0c5ae2809b5b7fb40f7cb946d39ef807732cb3f3' },
@@ -3245,7 +3254,8 @@ function troubleshootingEvidenceMarkup(panels, { attached = false, result = fals
 
 function renderWeekSelector() {
     const weekLabel = getLabText('weekLabel', 'Week');
-    labElements.weekSelector.innerHTML = getLocalizedWeeks().map((week, index) => `
+    const strip = labElements.weekSelector;
+    strip.innerHTML = getLocalizedWeeks().map((week, index) => `
         <button class="lab-week-select${index === labState.selectedWeek ? ' is-active' : ''}${week.featured ? ' is-featured' : ''}"
                 type="button"
                 role="tab"
@@ -3253,10 +3263,17 @@ function renderWeekSelector() {
                 aria-label="${escapeMarkup(`${weekLabel} ${week.week}: ${week.title}`)}"
                 tabindex="${index === labState.selectedWeek ? '0' : '-1'}"
                 data-week-index="${index}">
-            <span>${escapeMarkup(weekLabel)}</span>
             <strong>${week.week}</strong>
+            <span>${escapeMarkup(week.topic)}</span>
         </button>
     `).join('');
+    if (strip.scrollWidth > strip.clientWidth) {
+        const tab = strip.querySelector('.is-active');
+        const offset = tab.getBoundingClientRect().left - strip.getBoundingClientRect().left;
+        if (offset < 0 || offset + tab.offsetWidth > strip.clientWidth) {
+            strip.scrollLeft += offset - (strip.clientWidth - tab.offsetWidth) / 2;
+        }
+    }
 }
 
 function renderWeekHeader() {

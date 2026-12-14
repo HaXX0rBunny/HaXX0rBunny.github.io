@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261214-3">
+    <link rel="stylesheet" href="brand.css?v=20261214-4">
     <script defer src="analytics.js"></script>
 </head>
 <body class="overanim-page">
@@ -153,21 +153,34 @@
                     <span>02</span>
                     <div>
                         <p class="section-kicker" data-oa-key="contribution.kicker">Role and implementation scope</p>
-                        <h2 data-oa-key="contribution.title">Team coordination and my implementation work</h2>
-                        <p data-oa-key="contribution.lede">Animation exaggeration was new to all three of us. We recreated reference poses together. As team lead, I planned how to integrate the runtime, editor and demo. The teammate responsible for the proxy and vertex factory and I agreed on which data to pass and when. We checked the results in the preview and with automated tests before releasing the plug-in on Fab.</p>
+                        <h2 data-oa-key="contribution.title">How we split the work on a three-person team</h2>
+                        <p data-oa-key="contribution.lede">None of us had worked on exaggerated animation before. We started by recreating a reference motion together. I led integration and agreed with the teammate building the rendering proxy and vertex factory on which values to pass and when to update them.</p>
                     </div>
                 </header>
+
+                <aside class="field-study">
+                    <div>
+                        <small data-oa-key="maintenance.patch">After release</small>
+                        <h3 data-oa-key="maintenance.patchTitle">A warning on the very first pose</h3>
+                        <p data-oa-key="maintenance.patchBody">On a new binding, the first sample could run before the external pose arrived. I changed the warning to fire only after 30 consecutive samples without a pose. Receiving a pose or binding again resets the counter.</p>
+                    </div>
+                    <ol class="pose-samples">
+                        <li><b>01–29</b><span data-oa-key="maintenance.missing">Missing samples</span></li>
+                        <li><b>30</b><span data-oa-key="maintenance.alert">Warning</span></li>
+                        <li><b>↺ 0</b><span data-oa-key="maintenance.reset">Pose received or rebound</span></li>
+                    </ol>
+                </aside>
 
                 <div class="overanim-contribution-grid">
                     <article class="overanim-panel overanim-panel--accent">
 
                         <ul class="overanim-responsibility-list">
-                            <li><strong data-oa-key="contribution.personal0Title">Integration agreements and system design</strong><span data-oa-key="contribution.personal0Body">Agreed on the data and update timing at module boundaries and the behavior to check after integration. Designed the six-stage Analyzer and Region/Chain scope, separating pose-derived input from authored input.</span></li>
-                            <li><strong data-oa-key="contribution.personal1Title">Motion Phase Analyzer</strong><span data-oa-key="contribution.personal1Body">Classified pose changes into six motion phases. Used cycle history, transition conditions, and Region-selection rules to reduce false changes from one-frame noise and similar Region scores.</span></li>
-                            <li><strong data-oa-key="contribution.personal2Title">Runtime response system</strong><span data-oa-key="contribution.personal2Body">Implemented Signal Routing, request arbitration, and Module Stack execution, and defined the data passed between systems.</span></li>
-                            <li><strong data-oa-key="contribution.personal3Title">Render and GPU pipeline</strong><span data-oa-key="contribution.personal3Body">Copied resolved deformation work into the Render Thread queue, connected RDG passes, and implemented deformed position, normal, and tangent output.</span></li>
-                            <li><strong data-oa-key="contribution.personal4Title">Editor tools and tests</strong><span data-oa-key="contribution.personal4Body">Implemented Asset Editor controls, diagnostics, and automatic-phase controls, and added automation tests.</span></li>
-                            <li><strong data-oa-key="contribution.personal5Title">Visual attachment follower</strong><span data-oa-key="contribution.personal5Body">Applied visual-only offsets to follow deformed socket endpoints, with restoration on release and exclusion of physics-driven targets.</span></li>
+                            <li><strong data-oa-key="contribution.personal0Title">Choosing the input</strong><span data-oa-key="contribution.personal0Body">I separated effects triggered by the pose from effects triggered explicitly by the user. Regions and bone chains define where the effect applies.</span></li>
+                            <li><strong data-oa-key="contribution.personal1Title">Detecting a change in motion</strong><span data-oa-key="contribution.personal1Body">I classified motion into six phases. I used the previous phase and the score gap between body regions to keep a brief spike from switching the effect to another limb.</span></li>
+                            <li><strong data-oa-key="contribution.personal2Title">Handling overlapping effects</strong><span data-oa-key="contribution.personal2Body">I routed each motion signal to the matching rules, resolved competing requests by priority and ran the selected effects in order.</span></li>
+                            <li><strong data-oa-key="contribution.personal3Title">Passing work to the GPU</strong><span data-oa-key="contribution.personal3Body">I copied the selected deformation parameters into the render queue and connected the GPU pass that updates vertex positions, normals and tangents.</span></li>
+                            <li><strong data-oa-key="contribution.personal4Title">Preview and testing</strong><span data-oa-key="contribution.personal4Body">I added effect controls and phase diagnostics to the asset editor and wrote automated tests for the runtime.</span></li>
+                            <li><strong data-oa-key="contribution.personal5Title">Keeping attachments in place</strong><span data-oa-key="contribution.personal5Body">I offset visual attachments to follow the deformed socket and restored the offset on removal. Physics objects were excluded.</span></li>
                         </ul>
                     </article>
 
@@ -194,7 +207,7 @@
                     <div>
                         <p class="section-kicker" data-oa-key="architecture.kicker">Program architecture</p>
                         <h2 data-oa-key="architecture.title">From final-pose snapshot to vertex output</h2>
-                        <p data-oa-key="architecture.lede">After animation evaluation, the final pose is stored in an input Snapshot. The Game Thread analyzes pose changes and selects the motion phase and effects. Resolved deformation work is then copied by value to the Render Thread. Pose capture, motion analysis, and GPU submission are separate steps in this flow.</p>
+                        <p data-oa-key="architecture.lede">The first snapshot holds the evaluated pose for analysis. The game thread selects an effect and copies its parameters into a separate render job. The render thread can finish that job even as the game thread processes the next pose.</p>
                     </div>
                 </header>
 
@@ -238,8 +251,8 @@
                     <span>04</span>
                     <div>
                         <p class="section-kicker" data-oa-key="analyzer.kicker">Core system, Motion timing</p>
-                        <h2 data-oa-key="analyzer.title">Convert final-pose motion into six-stage timing signals</h2>
-                        <p data-oa-key="analyzer.lede">The Motion Phase Analyzer samples the final evaluated pose by Region and derives linear, tip, angular, acceleration, and Chain-extension signals. Temporal confirmation, cycle history, and Region ownership turn those signals into Phase, strength, direction, and cycle data for Response Rules.</p>
+                        <h2 data-oa-key="analyzer.title">When should the arm stretch?</h2>
+                        <p data-oa-key="analyzer.lede">An arm can move quickly both on the way out and on the way back. The analyzer uses the speed and acceleration of each region, changes in direction and the previous phase to tell these moments apart. The effect rule receives a phase, strength and direction.</p>
                     </div>
                 </header>
 
@@ -655,8 +668,8 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
         </div>
     </footer>
 
-    <script src="locale.js?v=20261214-3"></script>
-    <script src="overanimation.ko.js?v=20261214-3"></script>
+    <script src="locale.js?v=20261214-4"></script>
+    <script src="overanimation.ko.js?v=20261214-4"></script>
     <script src="overanimation-localize.js"></script>
     <script src="detail-shell.js?v=20261214-1"></script>
     <script src="code-view.js?v=20261017-theme16"></script>

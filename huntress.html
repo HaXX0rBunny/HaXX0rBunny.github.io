@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/huntress-gameplay.jpg">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261214-3">
+    <link rel="stylesheet" href="brand.css?v=20261214-4">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page huntress-page">
@@ -149,9 +149,23 @@
                         <p class="section-kicker">02, Role &amp; Contribution</p>
                         <h2>Menu, store and combat UI development</h2>
                     </div>
-                    <p>I built the UI modules and connected them to game state, including input handling, draw order and item-information lifetimes.</p>
+                    <p>I built the menus, store and combat HUD. My work included deciding which screen receives a click and when to refresh the item slots.</p>
                 </header>
 
+                <div class="field-study store-study">
+                    <div>
+                        <small>StoreUI.cpp / CombatUI.cpp</small>
+                        <h3 data-i18n="index.storeTitle">The store updated. The combat HUD didn’t.</h3>
+                        <p data-i18n="index.storeBody">The purchase went through, but the combat UI still showed the old inventory. I fixed the refresh when buying an item and connected clicks on each slot to the matching skill.</p>
+                        <a href="https://github.com/HaXX0rBunny/Huntress/commit/3f82bc61e80dcae5c53b7703b55298911269ab3b" target="_blank" rel="noopener noreferrer"><span data-i18n="index.storeChange">Store and combat UI changes</span> ↗</a>
+                        <a href="https://github.com/HaXX0rBunny/Huntress/commit/3e250e8b4ea543deddae563258fce769a1eeb4f0" target="_blank" rel="noopener noreferrer"><span data-i18n="index.storeInput">Switching to click selection</span> ↗</a>
+                    </div>
+                    <ol class="store-steps">
+                        <li><span data-i18n="index.buy">Buy an item</span></li>
+                        <li><span data-i18n="index.refresh">Update the slot</span></li>
+                        <li><span data-i18n="index.selectSkill">Select a skill</span></li>
+                    </ol>
+                </div>
                 <div class="huntress-metric-grid">
                     <article><strong>Combat UI</strong><span>State-driven HUD</span><small>HP, wind, angle, power, inventory</small></article>
                     <article><strong>Store UI</strong><span>Purchase and item flow</span><small>Buttons, gold, inventory, tooltips</small></article>
@@ -486,8 +500,8 @@ for (int i = 0; i &lt; 4; ++i)
             <a href="index.html#work-huntress">Portfolio</a>
         </div>
     </footer>
-    <script src="locale.js?v=20261214-3"></script>
-    <script src="huntress.ko.js?v=20261214-3"></script>
+    <script src="locale.js?v=20261214-4"></script>
+    <script src="huntress.ko.js?v=20261214-4"></script>
     <script src="huntress-localize.js"></script>
     <script src="detail-shell.js?v=20261214-1"></script>
     <script src="code-view.js?v=20261017-theme16"></script>

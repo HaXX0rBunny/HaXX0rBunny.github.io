@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/recycle/recycle-cover.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-3">
+    <link rel="stylesheet" href="brand.css?v=20261214-4">
     <link rel="stylesheet" href="recycle.css?v=20261213-2">
     <script defer src="analytics.js"></script>
 </head>
@@ -124,7 +124,30 @@
             <div class="rc-text-block"><h3 data-i18n="recycle.drumTitle">Grenade-launcher rotation and sound</h3><p data-i18n="recycle.drumBody">Each successful shot advances the launcher drum by one chamber, with the motion controlled by a Curve. When several weapon representations are visible, only one plays the rotation sound. Switching weapons or ending play stops the rotation and cleans up its audio.</p></div>
         </section>
         <section class="rc-section container" id="code">
-            <h2 data-i18n="recycle.codeTitle">Source code and original changes</h2><p data-i18n="recycle.codeIntro">These four examples include the original source, tests and Diversion patches. They show the files when first added; later changes on main may differ. The original commit references are kept alongside the code.</p>
+            <h2 data-i18n="recycle.codeTitle">Source code and original changes</h2><p data-i18n="recycle.codeIntro">These examples pair the first version of each file with its tests and the original change in Diversion.</p>
+            <div class="field-study map-test">
+                <div>
+                    <small>RecycleMinimapProjection.h</small>
+                    <h3 data-i18n="index.yawTitle">Where does the target go when I turn?</h3>
+                    <p data-i18n="index.yawText">The target stays 100 cm to the right of the starting position. With the map radius set to 100 cm, it sits on the rim. Turn the camera 90° to the right and the same target appears straight ahead.</p>
+                </div>
+                <fieldset>
+                    <legend data-i18n="index.yawLegend">Camera angle</legend>
+                    <div class="radar" aria-hidden="true"></div>
+                    <label><input type="radio" name="yaw" value="0" checked>0° <span data-i18n="index.yawFront">Facing forward</span></label>
+                    <label><input type="radio" name="yaw" value="90">90° <span data-i18n="index.yawRight">Turn right</span></label>
+                </fieldset>
+                <div>
+                    <pre><code>const FRotator Heading(0.f, ViewYaw, 0.f);
+const FVector Forward = Heading.Vector();
+const FVector Right(-Forward.Y, Forward.X, 0.f);
+return FVector2D(
+    FVector::DotProduct(Offset, Right),
+    -FVector::DotProduct(Offset, Forward))
+    / FMath::Max(1.f, Range);</code></pre>
+                    <a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/Tests/RecycleMinimapTest.cpp" target="_blank" rel="noopener noreferrer"><span data-i18n="index.yawTest">View the rotation test</span> ↗</a>
+                </div>
+            </div>
             <ul class="rc-source-list"><li><div><h3 data-i18n="recycle.sampleGauge">Health-gauge animation</h3><p data-i18n="recycle.sampleGaugeBody">The health value stays in gameplay code. This helper animates the fill, delayed damage trail and hit flash.</p><p class="rc-note"><code>dv.commit.22</code></p></div><div class="rc-source-links"><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/UI/RecycleHealthGaugeAnimation.cpp" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewSource">Source</a><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/Tests/RecycleHealthGaugeAnimationTest.cpp" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewTests">Tests</a><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/patches/22/UI/RecycleHealthGaugeAnimation.cpp.patch" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewPatch">Original diff</a></div></li><li><div><h3 data-i18n="recycle.sampleMinimap">Minimap projection</h3><p data-i18n="recycle.sampleMinimapBody">Project world offsets into view-relative map coordinates, clamp markers to the edge and clip route segments to the circular map.</p><p class="rc-note"><code>dv.commit.31</code></p></div><div class="rc-source-links"><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/UI/RecycleMinimapProjection.h" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewSource">Source</a><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/Tests/RecycleMinimapTest.cpp" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewTests">Tests</a><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/patches/31/UI/RecycleMinimapProjection.h.patch" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewPatch">Original diff</a></div></li><li><div><h3 data-i18n="recycle.sampleInterface">Input device and language changes</h3><p data-i18n="recycle.sampleInterfaceBody">Observe the active input device and notify widgets when prompts, language or vibration preferences change.</p><p class="rc-note"><code>dv.commit.89</code></p></div><div class="rc-source-links"><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/UI/RecycleInterfaceSubsystem.cpp" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewSource">Source</a><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/Tests/RecycleInterfaceTest.cpp" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewTests">Tests</a><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/patches/89/UI/RecycleInterfaceSubsystem.cpp.patch" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewPatch">Original diff</a></div></li><li><div><h3 data-i18n="recycle.sampleAim">Controller aim-assist calculation</h3><p data-i18n="recycle.sampleAimBody">Calculate sensitivity and bounded correction, with explicit behavior for neutral input and steering away from the target.</p><p class="rc-note"><code>dv.commit.104</code></p></div><div class="rc-source-links"><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/RecycleAimAssist.h" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewSource">Source</a><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/Source/PROJECT_RECYCLE/Defense/Tests/RecycleAimAssistTest.cpp" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewTests">Tests</a><a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/patches/104/RecycleAimAssist.h.patch" target="_blank" rel="noopener noreferrer" data-i18n="recycle.viewPatch">Original diff</a></div></li></ul>
             <div class="rc-source-actions">
                 <a href="https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/code/recycle/README.md" target="_blank" rel="noopener noreferrer" data-i18n="recycle.sourceCollection">Four C++ examples and their tests</a>
@@ -148,7 +171,7 @@
             <a class="rc-back" href="index.html#work-recycle" data-i18n="recycle.back">Back to selected projects</a>
         </section>
     </main>
-    <script src="locale.js?v=20261214-3"></script>
+    <script src="locale.js?v=20261214-4"></script>
     <script src="detail-shell.js?v=20261214-1"></script>
 </body>
 </html>

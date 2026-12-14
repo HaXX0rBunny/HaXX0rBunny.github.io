@@ -6,7 +6,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "my_role": "팀장 겸 게임플레이 프로그래머",
         "byline": "팀장 / 4인으로 시작, 최종 3인",
         "cardSummary": "C++로 이동과 회피, 시점 조작을 구현했습니다. Blueprint에서 시간 배율에 따라 Niagara의 빗방울 크기를 바꿨습니다.",
-        "description": "스테이지와 플레이어 캐릭터를 맡았습니다. C++로 이동과 회피, 시점 조작을 구현하고 Motion Matching으로 동작을 연결했습니다. Blueprint에서 시간 배율을 바꾸면 Niagara의 빗방울 크기도 따라 변합니다.",
+        "description": "스테이지와 플레이어 캐릭터를 맡았습니다. 이동과 회피, 시점 조작은 C++로 구현하고 Motion Matching으로 동작을 연결했습니다. 시간 배율과 비 연출은 Blueprint에서 조정했습니다.",
         "collaboration_details": {
             "team_size": "4명으로 시작, 최종 3명",
             "my_role": "팀장, 스테이지, 캐릭터, 시간 제어",
@@ -39,7 +39,7 @@ window.PORTFOLIO_PROJECT_KO = {
         },
         "development_timeline": null,
         "subtitle": "3D 액션 게임, 캐릭터 이동과 시간 제어",
-        "source_note": "저장소에 캐릭터 조작 코드와 일부 에셋을 공개했습니다. 시간 제어와 비 연출은 플레이 영상과 빌드에서 확인할 수 있습니다.",
+        "source_note": "영상에서 시간이 바뀌는 순간을 보면 빗방울의 크기도 서서히 달라집니다. 시간 배율에 맞춰 크기를 보간한 뒤 Niagara에 전달했습니다.",
         "highlights": [
             {
                 "label": "C++ 캐릭터 조작",
@@ -50,8 +50,12 @@ window.PORTFOLIO_PROJECT_KO = {
             "href": "https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/docs/edgedrive-blueprint.md"
             },
             {
+                "label": "8방향 회피 수정 코드",
+            "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/commit/ce2bf0be903f927edf5e907f703082aaa45ebb3e"
+            },
+            {
                 "label": "캐릭터와 입력 에셋",
-            "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/tree/Sanghyeon/Content"
+                "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/tree/Sanghyeon/Content"
             }
         ]
     },
@@ -61,7 +65,12 @@ window.PORTFOLIO_PROJECT_KO = {
         "my_role": "게임플레이와 시스템 개발",
         "byline": "게임플레이 / 2인 팀",
         "cardSummary": "보스의 상태 전환과 발사체 풀을 맡았습니다. 프레임 간격이 10ms보다 짧아지면 발사체가 멈추던 버그를 고쳤습니다.",
-        "description": "보스의 공격과 피격, 사망을 상태별로 나누고 충돌 판정을 구현했습니다. 발사체는 풀에 돌려보내 다음 공격에서 다시 사용했습니다.",
+        "description": "보스가 공격하다가 피격되거나 사망할 때의 상태 전환과 충돌 판정을 맡았습니다. 발사체는 사용이 끝나면 풀에 돌려보내 다음 공격에 다시 썼습니다.",
+        "source_note": "120Hz에서는 한 프레임이 약 8.3ms입니다. 10ms 단위로 잘라 계산하니 이동 횟수가 0이 됐습니다. 매 프레임을 세 구간으로 나눠 이동과 충돌을 계산하도록 고쳤습니다.",
+        "highlights": [
+            {"label": "보스 상태 전환 코드", "href": "https://github.com/HaXX0rBunny/APETI/commit/4a10d7fc5a4c4706954347e10d445597a5fc70b1"},
+            {"label": "프레임 시간 계산 수정", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
+        ],
         "collaboration_details": {
             "team_size": 2,
             "my_role": "게임플레이와 시스템 개발",

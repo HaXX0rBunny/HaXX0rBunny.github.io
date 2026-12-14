@@ -12,8 +12,9 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     '01': {
         title: 'Jungle Brick Break',
         summary: '벽돌 깨기 게임의 스테이지와 충돌 처리를 맡았습니다. 게임패드 입력, 파티클과 점수 저장을 연결하고 게임 재시작 중 발생한 메모리 오류를 수정했습니다.',
-        role: '게임플레이 및 시스템 프로그래머',
-        objective: '오브젝트와 스테이지 진행에 입력, 충돌, 이펙트와 점수 저장을 연결해 플레이 가능한 벽돌 깨기 게임 완성.',
+        topic: '벽돌 깨기',
+        role: '스테이지 구성과 충돌 처리',
+        objective: '공이 벽돌과 부딪힐 때 점수와 효과를 갱신하고, 마지막 벽돌이 깨지면 다음 스테이지로 넘어가야 합니다.',
         contributions: [
             '블록을 UGameObject 중심으로 리팩터링하고 사각형 렌더링을 추가했으며, 스테이지, 블록 로직과 충돌 처리를 개선했습니다.',
             'Windows Runtime 게임패드 지원을 추가하고 게임패드, 입력 처리를 캡슐화했습니다.',
@@ -98,10 +99,11 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
         ]
     },
     '02': {
-        title: '3D 엔진 기반 구축',
+        title: 'DirectX 11로 첫 3D 장면 그리기',
         summary: 'DirectX 11로 3D 장면을 그리는 렌더러를 만들었습니다. CPU에서 MVP 변환을 처리하고, 에디터의 입력과 카메라 제어, SkySphere를 연결했습니다.',
-        role: '렌더링 및 입력 시스템 프로그래머',
-        objective: '1주차 게임 루프에 그래픽 리소스 관리, 카메라 변환과 입력 액션을 추가해 3D 렌더러와 에디터 구축.',
+        topic: '3D 기초',
+        role: '3D 장면 출력과 카메라 조작',
+        objective: '기존 게임 루프에서 3D 장면을 그리고, 키보드와 마우스로 카메라를 조작할 수 있어야 합니다.',
         contributions: [
             'D3D11 디바이스와 Flip-discard 스왑 체인, 렌더 타깃, 깊이 뷰를 초기화했습니다. 프레임 Clear/Present, 셰이더, 파이프라인 상수 설정도 구현했습니다.',
             'CPU에서 MVP 변환과 역행렬, 화면 비율을 처리하고, ImGui 콘솔, 속성, 통계 패널을 구현했습니다. 창 크기가 바뀌어도 투영 비율을 유지하도록 했습니다.',
@@ -174,10 +176,11 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
         ]
     },
     '03': {
-        title: '에디터와 Scene 관리',
+        title: '에디터에서 장면을 저장하고 복원하기',
         summary: '에디터에서 오브젝트를 선택하고 표시 여부를 바꾸며 Scene을 저장할 수 있도록 했습니다. FName과 UUID로 오브젝트를 식별하고 World, Level과 카메라의 관리 구조를 정리했습니다.',
-        role: '엔진 및 에디터 프로그래머',
-        objective: '오브젝트의 이름과 식별자, 소유권을 관리하고 에디터에서 선택, 표시, 저장할 수 있는 구조 마련.',
+        topic: '에디터',
+        role: '오브젝트 선택과 장면 저장',
+        objective: '같은 이름의 오브젝트를 구분하고, 장면을 다시 열어도 각 오브젝트의 상태가 유지돼야 합니다.',
         contributions: [
             'FName/FNameTable과 Outliner를 구현하고, Show Flag와 Actor, Billboard 표시 제어, 선택, 하이라이트 시 유효성 검사를 추가했습니다.',
             'UUID 관리와 피킹을 수정하고, 픽셀 중심에 맞춘 NDC 보정과 Scene 재로딩 후 Billboard 복원을 처리했습니다.',
@@ -267,10 +270,11 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
         ]
     },
     '04': {
-        title: 'OBJ Asset 로딩과 Binary Cooking',
+        title: 'OBJ 모델을 엔진 파일로 변환하기',
         summary: 'OBJ/MTL 파일을 엔진에서 사용할 수 있는 UStaticMesh Asset으로 가져왔습니다. Registry와 에디터에 연결하고 .dasset으로 저장해 다시 불러오도록 했습니다.',
-        role: 'Asset Pipeline 및 Engine 프로그래머',
-        objective: '외부 OBJ를 엔진 Asset으로 관리하고, 원본이 바뀌지 않았다면 Binary Cache를 재사용해 반복 파싱 방지.',
+        topic: 'OBJ 로딩',
+        role: '메시 변환과 파일 저장',
+        objective: '모델 파일이 바뀌지 않았다면 장면을 열 때마다 같은 OBJ를 다시 해석할 필요가 없습니다.',
         contributions: [
             'OBJ/MTL 파싱을 FObjImporter로 분리하고, 가져온 메시 데이터를 FObjInfo, FStaticMeshRenderData, UStaticMesh로 구성했습니다.',
             'TObjectIterator, FObjManager, FAssetManager/FAssetRegistry 연동과 Material Section 구성을 구현하고, 텍스처 경로를 처리했습니다.',
@@ -369,9 +373,10 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
     '05': {
         theme: "2차 게임잼, It's Pie Time",
         title: 'Octahedral Impostor 최적화',
-        summary: '오브젝트 5만 개를 그리는 과제에서 Octahedral Impostor를 제안했습니다. 방향별 이미지를 만드는 Baker부터 런타임 렌더링까지 구현해 팀 엔진에 통합했습니다.',
-        role: '렌더링 최적화 프로그래머',
-        objective: '카메라 방향에 맞는 이미지로 메시를 대체해, 오브젝트가 많은 장면의 CPU와 GPU 렌더링 비용 절감.',
+        summary: '오브젝트 5만 개를 그리는 장면에서 모델을 카메라 방향에 맞는 이미지로 바꿔 그렸습니다. 방향별 이미지를 굽는 도구와 화면에 표시할 이미지를 고르는 셰이더를 맡았습니다.',
+        topic: '임포스터',
+        role: '카메라 방향별 이미지 생성과 렌더링',
+        objective: '오브젝트가 많아져도 카메라 방향에 맞는 실루엣을 유지하면서 렌더링 비용을 줄이는 것이 목표였습니다.',
         contributions: [
             '오브젝트 5만 개 비교용 장면의 최적화 전략으로 Octahedral Impostor를 제안했습니다.',
             '임포스터를 적용하기 전에 렌더 상태 캐시, 정렬, 프록시 충돌 피킹, sub-mesh BVH, StructuredBuffer 기반 인스턴싱 경로를 구현했습니다.',
@@ -499,10 +504,11 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
         ]
     },
     '06': {
-        title: 'Height Fog 및 Decal 렌더링',
+        title: '안개와 데칼을 겹쳐 그릴 때의 투명도',
         summary: 'Height Fog와 Linear Fog, 깊이 기반 Spotlight 투영을 구현했습니다. 안개가 뷰포트를 검게 만드는 문제를 추적해 RGB만 혼합하고 기존 Alpha는 유지하도록 수정했습니다.',
-        role: '대기 및 Decal 렌더링 프로그래머',
-        objective: '기존 렌더링 순서와 뷰포트 Alpha를 유지하면서 조절 가능한 안개와 투영 조명 추가.',
+        topic: '안개와 데칼',
+        role: '안개와 투영 조명의 색상 혼합',
+        objective: '안개가 짙어져도 에디터 화면이 검게 변하지 않도록 색상과 투명도를 따로 처리해야 했습니다.',
         contributions: [
             'Fog 셰이더와 렌더 상태, 이동 가능한 FogActor를 구현했습니다. 안개 적용 거리와 색상, 카메라 Near/Far 값을 조절하고 Billboard로 위치를 표시하도록 했습니다.',
             'Scene 깊이 생성을 Fog 렌더러에서 분리하고, 역방향 깊이 복원을 사용하는 FScene 수집 과정에 연결했습니다.',
@@ -640,7 +646,7 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
                 symptom: 'projected response는 보였지만 viewport texture를 합성할 때 바깥 영역이 검게 변했습니다. output channel을 하나씩 확인한 결과 RGB lighting calculation이 아닌 alpha가 원인으로 격리됐습니다.',
                 cause: '일반 alpha blend equation이 destination alpha를 1 × SrcAlpha + 0 × DstAlpha로 기록했습니다. 따라서 fog 또는 decal pass가 RGB result는 올바르더라도 scene render target의 alpha를 교체할 수 있었고, 이후 ImGui가 손상된 alpha를 viewport composition에 사용했습니다.',
                 fix: '일반 translucent color용 AlphaBlendKeepAlpha state와 spotlight contribution용 Additive state를 만들었습니다. 둘 다 0 × SrcAlpha + 1 × DstAlpha로 destination alpha를 유지합니다. projection decal pass는 팀원이 재사용 state에 연결했으며 SpotLightDecal 경로에는 개인 additive integration을 사용했습니다.',
-                result: 'fog와 spotlight color가 viewport alpha를 보존하면서 RGB를 변경합니다. 개인 작업은 재사용 가능한 keep-alpha state와 SpotLightDecal additive 경로이며, 팀원 commit 2a066ce가 Projection Decal binding을 제공합니다.',
+                result: '안개와 스포트라이트를 합성해도 뷰포트의 투명도가 유지됩니다. 제가 만든 혼합 설정을 팀원이 투영 데칼에도 연결했습니다.',
                 code: { context: 'FBlendStateManager::Create(), alpha-preserving state' }
             },
             {
@@ -704,19 +710,20 @@ window.GAME_TECH_LAB_KO_PART_01_07 = {
             { label: 'Height Fog 구현' },
             { label: 'far-depth 및 수치 fog guard' },
             { label: '재사용 가능한 alpha-preserving blend state' },
-            { label: '개인 branch: SpotLightDecal additive state 통합' },
+            { label: '스포트라이트 수정 브랜치 병합' },
             { label: '개인 branch: spotlight cone 조건 및 additive-state binding' },
-            { label: '팀 통합: Projection Decal keep-alpha binding' },
+            { label: '팀원이 투영 데칼에 알파 보존 설정 적용' },
             { label: 'scene-depth 분리' },
             { label: 'fog 제거 시 mesh proxy list 유지' },
             { label: '최종 linear fog 및 spotlight projection 경로' }
         ]
     },
     '07': {
-        title: 'Lighting 파이프라인',
+        title: '에디터에서 조명 조절하기',
         summary: '에디터에 배치한 조명이 실제 장면에 반영되도록 Light Component와 Scene Proxy를 Forward Renderer에 연결했습니다. Shader Hot Reload와 시간에 따라 바뀌는 태양광도 구현했습니다.',
-        role: '렌더링 프로그래머',
-        objective: '조명과 Material, Scene 데이터를 렌더러에 연결하고 에디터에서 조명과 Shader를 수정할 수 있도록 구성.',
+        topic: '조명',
+        role: '편집기 조명과 렌더러 연결',
+        objective: '에디터에서 빛의 위치와 색을 조절하면 결과가 장면에 바로 보여야 합니다.',
         contributions: [
             'LightComponentBase와 LightSceneProxy를 Forward Renderer의 상수 버퍼에 연결했습니다. Light Actor, Billboard, 주변광과 디버그 표시도 구현했습니다.',
             '공유 조명 함수와 Toon 셰이더의 Hot Reload를 추가하고, 렌더 상태와 GPU 리소스 누수를 수정했습니다.',
@@ -800,8 +807,9 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         theme: 'Where There Is Light, There Is Also Shadow',
         title: '그림자 렌더링',
         summary: '방향광과 스포트라이트, 포인트 라이트에 실시간 그림자를 추가했습니다. PCF/VSM 필터링을 적용하고 조명이 움직일 때 그림자 캐시를 갱신하도록 했습니다.',
-        role: '렌더링 프로그래머',
-        objective: '7주차 조명 시스템을 확장해 장면의 물체가 실시간 그림자를 만들고 받을 수 있도록 구현.',
+        topic: '그림자',
+        role: '그림자 필터와 캐시 갱신',
+        objective: '조명이 움직일 때 그림자의 위치를 갱신하고, 경계가 계단처럼 보이는 현상을 줄여야 했습니다.',
         contributions: [
             '스포트라이트, 방향광의 그림자 깊이 렌더링을 구현했습니다. D3D11 리소스 상태와 상수 버퍼, Shadow Map 누수를 수정하고 그림자가 물체에서 떨어져 보이는 Peter-panning을 보정했습니다.',
             '포인트 라이트의 Cube Shadow Map과 셰이더, VSM/PCF 필터를 구현했습니다. Cube Map 생성 설정과 샘플링 왜곡도 수정했습니다.',
@@ -893,10 +901,11 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         sourceIndex: 8,
         week: '09',
         theme: '3rd Game Jam, Light, Camera, Action!',
-        title: 'Engine Dive 독립 실행 빌드',
-        summary: '에디터에서 실행하던 팀 게임을 Windows 독립 실행 파일로 연결했습니다. Build, Cook, Stage와 실행용 Scene, 자산 경로, 에디터 밖의 초기화 과정을 맡았습니다. 메뉴에서 StoryScene으로 진입하는지 확인하고 객체 삭제 후 남는 참조를 수정했습니다.',
-        role: '빌드, 런타임 통합 프로그래머',
-        objective: '실행에 필요한 Asset을 패키지에 포함하고 에디터 밖에서 팀 게임 실행.',
+        title: 'Engine Dive의 Windows 실행 빌드',
+        summary: '에디터에서 실행하던 팀 게임을 별도 실행 파일로 옮기면서 장면과 에셋 경로를 정리했습니다. 빌드한 게임이 메뉴에서 스토리 장면까지 넘어가는지 확인했습니다.',
+        topic: '실행 빌드',
+        role: '에디터 없이 실행하는 게임 빌드',
+        objective: '개발 도구가 없는 환경에서도 실행 파일이 필요한 장면과 에셋을 찾아 게임을 시작해야 합니다.',
         contributions: [
             'Build, Cook, Stage를 연결해 에디터의 Scene을 실행용 데이터로 변환하고 필요한 자산을 모았습니다. 패키징 과정에서는 필수 파일의 존재 여부와 종료 코드를 검사했습니다.',
             '런타임 자산 경로와 Viewport, Backbuffer 초기화를 연결했습니다. IDE 밖에서 실행 파일을 시작하고 메인 메뉴의 START에서 StoryScene으로 넘어가는지 확인했습니다.',
@@ -1017,10 +1026,11 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         sourceIndex: 9,
         week: '10',
         theme: 'More Than Just Weight',
-        title: 'Skeletal Mesh, Skinning 파이프라인',
+        title: '뼈의 움직임에 맞춘 캐릭터 스키닝',
         summary: 'FBX 캐릭터를 엔진에서 렌더링하고 본을 선택할 수 있도록 Skeletal Mesh Component와 CPU Skinning을 구현했습니다. Bind Pose를 보정하고 Morph Target 갱신도 추가했습니다.',
-        role: 'Skeletal Rendering 프로그래머',
-        objective: '뷰어에서 불러온 Skeletal 데이터를 엔진 Component로 옮겨 렌더링하고 Bone 선택과 동적 갱신 지원.',
+        topic: '스키닝',
+        role: '캐릭터 메시 변형과 뼈 선택',
+        objective: '캐릭터를 그린 상태에서 뼈를 선택하고 자세를 바꾸면 메시도 함께 움직여야 합니다.',
         contributions: [
             'USkeletalMeshComponent와 Scene Proxy, FSkeletalMesh 래퍼를 만들고 CPU Skinning을 연결했습니다.',
             'Rigid Bind와 비계층 Bone 처리, 동적 메시, 경계 상자 갱신, Show Flag와 경계 상자 피킹을 추가했습니다.',
@@ -1037,7 +1047,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             'Blender/FBX의 Bind 데이터 불일치로 자세가 90도 돌아가는 문제를 해결했습니다.'
         ],
         evidenceStatus: '구현 내용',
-        evidenceNote: 'Week09 엔진에 Skeletal Import와 Rendering을 추가하고, Bind Pose 보정, Bone Picking, Morph Target을 구현했습니다.',
+        evidenceNote: '캐릭터의 기본 자세를 맞춘 뒤 뼈를 선택하고 표정에 따른 메시 변화를 확인했습니다.',
         troubleshootingEvidence: [
             {
                 title: 'Skeletal Mesh 에디터',
@@ -1112,14 +1122,14 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         sourceIndex: 10,
         week: '11',
         theme: "Let's Go, Move!",
-        title: 'FBX Animation 파이프라인',
-        summary: 'FBX 애니메이션을 별도 Asset으로 가져와 에디터와 Lua에서 사용할 수 있도록 했습니다. 대상 Skeleton과의 대응 관계를 확인하고 Binary Cache와 Bone Palette 처리를 구현했습니다.',
-        role: 'Animation Pipeline 프로그래머',
-        objective: '애니메이션을 Skeletal Mesh와 별도로 가져오고 Skeleton 호환성을 검사해 에디터와 런타임에서 재사용.',
+        title: 'FBX 애니메이션 불러오기',
+        summary: '메시를 다시 가져오지 않고도 다른 애니메이션을 재생하는 과제였습니다. FBX에서 동작을 읽고 대상 캐릭터의 뼈와 연결할 때 호환성을 검사하는 작업을 맡았습니다.',
+        topic: '애니메이션',
+        role: '애니메이션 로딩과 뼈 대응 검사',
+        objective: '같은 캐릭터에 여러 애니메이션을 연결할 때 뼈의 순서와 계층이 맞는지 먼저 검사해야 합니다.',
         contributions: [
-            '메시의 Bone을 Reference Skeleton으로 분리하고, 변환 유틸리티와 바이너리 직렬화를 포함한 FBX Animation Sequence 로딩을 구현했습니다.',
-            '캐시의 원본, Skeleton, 버전을 검사하고 Bone 대응 결과를 기록했습니다. 원본에 작성된 채널의 샘플링과 리소스 해제도 추가했습니다.',
-            'Section별 Bone Palette와 Animation Sequence Asset을 도입했습니다. 뷰어 저장, 에디터 표시, 컴포넌트 참조, 패키징, Lua 호출을 같은 Asset에 연결했습니다.'
+            'FBX에서 읽은 뼈의 이름과 대상 캐릭터의 뼈를 대응시키고 그 결과를 기록했습니다.',
+            '이전에 저장한 동작을 다시 쓸 수 있는지 확인하기 위해 원본 파일과 대상 뼈대, 캐시 버전을 비교했습니다.'
         ],
         implementation: [
             'Reference skeleton과 FFbxAnimSequenceImporter',
@@ -1128,11 +1138,11 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         ],
         flow: 'FBX Animation Stack → Skeleton에 맞는 트랙 → 바이너리 캐시 검사 → Animation Asset → 컴포넌트, GPU Bone Palette',
         results: [
-            'Animation Asset을 Skeletal Mesh Import에서 분리하고 대상 Skeleton과의 호환성 검사를 추가했습니다.',
-            '하나의 Asset을 Import, 캐시, 에디터 확인, 패키징과 Lua, 컴포넌트 재생에 사용하도록 연결했습니다.'
+            '캐릭터의 메시를 다시 불러오지 않고 애니메이션만 교체할 수 있습니다.',
+            '한 번 저장한 동작을 편집기와 게임에서 같은 파일로 재생합니다.'
         ],
         evidenceStatus: '구현 내용',
-        evidenceNote: 'Reference Skeleton 처리, Animation Import와 Cache Validation, Editor, Package, Lua 통합을 구현했습니다.',
+        evidenceNote: '가져온 애니메이션을 편집기에서 열고 같은 에셋을 게임에서 재생하는 과정입니다.',
         troubleshootingEvidence: [
             {
                 title: '애니메이션 에디터',
@@ -1146,7 +1156,6 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
                 ]
             }
         ],
-        sourceLabel: 'Week11 작성 커밋 열기',
         troubleshooting: [
             {
                 title: '중복된 Bone 이름 때문에 애니메이션이 다른 노드에 연결되는 문제',
@@ -1207,14 +1216,15 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         sourceIndex: 11,
         week: '12',
         theme: 'Dance of the Dust',
-        title: 'Particle Runtime, Editor 시스템',
-        summary: '파티클을 에디터에서 편집하고 게임에서 재생하는 구조를 만들었습니다. Emitter API와 LOD 컴파일, 렌더링 설정과 이벤트 전달을 담당했습니다.',
-        role: 'Particle System, Tool 프로그래머',
-        objective: '파티클 Asset을 편집하고 런타임용으로 컴파일해 전용 Pass에서 렌더링. Emitter 내부 상태는 API로 관리.',
+        title: '파티클 편집기와 재생 시스템',
+        summary: '파티클 효과를 복제하면 두 효과가 내부 데이터를 공유하는 문제가 있었습니다. 복사할 때 별도 데이터를 만들고 저장한 효과를 다시 열 때 참조를 복원하도록 수정했습니다.',
+        topic: '파티클',
+        role: '파티클 편집과 게임 내 재생',
+        objective: '파티클 효과를 복제한 뒤 복사본을 수정해도 원본은 그대로 남아야 합니다.',
         contributions: [
-            '파티클 시스템과 Module, Emitter Instance, Event를 구현해 컴포넌트에 연결하고, Module 실행 순서를 문서로 정리했습니다.',
-            'Emitter 내부 상태는 런타임 API로 접근하도록 캡슐화했습니다. 자산 저장, 깊은 복사와 소유권 처리, 캐시 관리, Actor 배치도 추가했습니다.',
-            '컴파일된 LOD 데이터와 Renderer Property를 도입하고, 에디터 검사와 렌더링 동작 테스트, 런타임 이벤트 전달을 연결했습니다.'
+            '복제한 효과의 설정을 따로 편집할 수 있도록 내부 데이터를 깊은 복사로 분리했습니다.',
+            '거리에 따라 바뀌는 상세 단계(LOD)를 미리 계산해 두고, 설정이 바뀌면 실행 중인 효과에도 새 데이터를 연결했습니다.',
+            '파티클에서 발생한 이벤트를 실행 중인 리스너가 받도록 전달 경로를 수정했습니다.'
         ],
         implementation: [
             'ParticleSystem, ParticleEmitterInstance, Module, Component, Event 구조, Dynamic Render Data',
@@ -1223,11 +1233,11 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         ],
         flow: 'Particle Asset → Compiled LOD, Renderer Property 구성 → Emitter 시뮬레이션 → Render Pass, Runtime Event 처리',
         results: [
-            '파티클의 실행 구조와 편집, 배치, 검사, 렌더링을 연결했습니다.',
-            '에디터 데이터와 컴파일된 런타임 데이터를 분리하고, 기존 TypeData 소유권 구조를 정리했습니다.'
+            '파티클 효과를 복제한 뒤 복사본의 설정을 독립적으로 편집할 수 있습니다.',
+            '편집 가능한 설정과 게임에서 재생할 데이터를 분리했습니다.'
         ],
         evidenceStatus: '구현 내용',
-        evidenceNote: 'Particle Runtime, Editor Architecture, Compile된 LOD Binding, Deep Copy와 Cache Ownership, Event Dispatch를 구현했습니다.',
+        evidenceNote: '편집기에서 파티클 효과를 복제하고 설정을 수정해 재생하는 과정입니다.',
         troubleshootingEvidence: [
             {
                 title: '파티클 에디터',
@@ -1241,7 +1251,6 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
                 ]
             }
         ],
-        sourceLabel: 'Week12 작성 커밋 열기',
         troubleshooting: [
             {
                 title: 'Particle asset의 editor/cache ownership이 모호함',
@@ -1302,10 +1311,11 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         sourceIndex: 12,
         week: '13',
         theme: 'Understanding Focus and Force in 3D World, Two DOF Techniques',
-        title: 'Physics Asset Editor',
+        title: '물리 충돌체 편집기',
         summary: '캐릭터 메시에서 충돌체를 생성하고 뷰포트에서 선택해 수정하는 Physics Asset 편집 도구를 만들었습니다.',
-        role: 'Physics Tool 프로그래머',
-        objective: 'Collision Body를 뷰포트와 Gizmo로 편집하고 노드 관계, 충돌 규칙과 Material Profile 설정.',
+        topic: '충돌체',
+        role: '충돌체 생성과 뷰포트 편집',
+        objective: '캐릭터 위에서 충돌체를 선택하고 위치와 크기를 조절할 수 있어야 합니다.',
         contributions: [
             'Physics Asset 편집 API와 뷰포트 기반을 만들고, 피킹, Body 생성 제어, 휴머노이드 필터링을 추가했습니다.',
             '뷰포트 Gizmo 편집과 시점 프리셋, 노드 그래프 조회, 충돌 규칙 편집을 구현했습니다.',
@@ -1322,7 +1332,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             'Body 생성부터 Transform 편집, 충돌 동작과 Physical Material 설정까지 연결했습니다.'
         ],
         evidenceStatus: '구현 내용',
-        evidenceNote: 'Physics Body 생성, Viewport Picking, Gizmo, Node, Collision, Material Profile 편집 흐름을 구현했습니다.',
+        evidenceNote: '충돌체를 선택해 크기와 위치를 바꾸고, 변경한 범위가 캐릭터와 맞는지 확인했습니다.',
         sourceLabel: 'Week13 작성 커밋 열기',
         troubleshootingEvidence: [
             {
@@ -1387,9 +1397,10 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         week: '14',
         theme: 'Final Game Jam, The Stage Is Set. Let the Game Begin!',
         title: '최종 게임 통합과 제작 도구',
-        summary: 'Unreal에서 제작한 Scene과 Decal을 자체 엔진으로 가져왔습니다. 보스전과 점수 UI, 로딩과 Cutscene, Audio를 연결해 최종 게임을 완성했습니다.',
-        role: 'Game Flow, Integration 프로그래머',
-        objective: '개발한 엔진과 콘텐츠를 연결해 Scene 로딩과 Countdown부터 전투, 점수 집계, Cutscene과 엔딩까지 완성.',
+        summary: '장면이 바뀔 때 점수와 UI가 이어지도록 했습니다. 처음 플레이할 때는 도입 연출을 보여 주고 재시작할 때는 바로 플레이할 수 있게 건너뛰었습니다.',
+        topic: '게임 통합',
+        role: '장면 전환과 전투 UI 연동',
+        objective: '도입 연출이 먼저 끝나도 다음 장면의 로딩이 끝날 때까지 화면이 비지 않아야 합니다.',
         contributions: [
             '보스전 UI를 연결하고 Unreal에서 제작한 Tokyo Scene을 가져왔습니다. 자체 엔진용 Decal Export/Import도 구현했습니다.',
             '카운트다운과 점수판, 기록 저장, 콤보 UI, 보스, 일반 적 HP 바, 로딩 화면과 엔딩 크레딧을 연결했습니다.',
@@ -1406,7 +1417,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             '전투, 점수, Scene 전환, 재시작, Cutscene에 필요한 UI와 피드백을 구현했습니다.'
         ],
         evidenceStatus: '구현 내용',
-        evidenceNote: 'Scene, Decal Import, Countdown, Scoreboard, 비동기 Load Barrier, Retry, Cutscene, Audio 흐름을 구현했습니다.',
+        evidenceNote: '도입 연출과 로딩이 끝나면 전투 화면으로 넘어갑니다. 재시작할 때는 도입부를 건너뜁니다.',
         sourceLabel: 'Week14 작성 커밋 열기',
         troubleshootingEvidence: [
             {
@@ -1635,7 +1646,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
             { label: 'Tokyo import 및 material output-pin swizzle' },
             { label: '필름 카운트다운 및 Masked Foliage Depth 수정' },
             { label: '5초 countdown timing 수정' },
-            { label: '5-cut reveal flow 및 asynchronous load barrier' },
+            { label: '다섯 컷의 전환 연출과 장면 로딩 대기' },
             { label: 'Decal Exporter/Importer 구현' },
             { label: 'Countdown sweep frame, decal dependency, scene-shadow 수정' },
             { label: '최종 grayscale decal coverage 수정' },

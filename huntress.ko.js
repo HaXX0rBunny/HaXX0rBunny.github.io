@@ -340,7 +340,7 @@ window.HUNTRESS_KO_TRANSLATIONS = [
     {
         "selector": "#contribution .huntress-section-heading > p",
         "values": [
-            "UI 모듈을 구현하고 게임 상태와 연결했습니다. 입력 처리와 출력 순서를 조정하고, 아이템 정보 객체의 생성과 해제를 관리했습니다."
+            "메뉴와 상점, 전투 HUD를 맡았습니다. 클릭을 어느 화면에서 처리할지, 아이템을 바꾸면 언제 표시를 갱신할지 정해 게임 상태와 연결했습니다."
         ]
     },
     {

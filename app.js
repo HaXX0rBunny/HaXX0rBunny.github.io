@@ -21,7 +21,7 @@ const projectsData = {
         ],
         "byline": "Team lead / 4 members, then 3",
         "cardSummary": "I wrote movement, dodging and camera controls in C++. In Blueprint I linked Niagara raindrop scale to changes in game time.",
-        "description": "I built the stages and programmed movement, directional dodges and camera controls in C++. I used Motion Matching and linked time dilation in Blueprint to the scale of Niagara raindrops.",
+        "description": "I built the stages and player character. C++ handles movement, dodging and camera input. I linked the character to Motion Matching and used Blueprint to pass the time scale to Niagara.",
         "videoUrl": "https://www.youtube.com/embed/264Wfi25UOU",
         "poster": "Assets/images/edgedrive-gameplay.jpg",
         "links": {
@@ -62,7 +62,7 @@ const projectsData = {
         "downloadLink": "https://drive.google.com/file/d/1XqZQiWAvwnG1kajS_e9Vc4t5MeMhALR_/view?usp=sharing",
         "team_label": "3 people at completion, Dec 2024 – Feb 2025",
         "scope_label": "Gameplay",
-        "source_note": "The public repository includes the C++ character components and selected assets. Time-control and rain Blueprint behavior is shown in the video and downloadable build.",
+        "source_note": "Watch the rain as time changes. I interpolated the drop size so it would ease into the new scale. The video shows the effect and the repository contains the input code.",
         "highlights": [
             {
                 "label": "C++ character controls",
@@ -73,8 +73,12 @@ const projectsData = {
             "href": "https://github.com/HaXX0rBunny/HaXX0rBunny.github.io/blob/main/docs/edgedrive-blueprint.md"
             },
             {
+                "label": "Eight-way dodge changes",
+            "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/commit/ce2bf0be903f927edf5e907f703082aaa45ebb3e"
+            },
+            {
                 "label": "Published character and input assets",
-            "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/tree/Sanghyeon/Content"
+                "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/tree/Sanghyeon/Content"
             }
         ]
     },
@@ -89,7 +93,12 @@ const projectsData = {
         "technologies": ["C", "CProcessing", "FMOD"],
         "byline": "Gameplay / Team of 2",
         "cardSummary": "I wrote the boss states and projectile pool, then fixed a bug that stopped projectiles when frames took less than 10 ms.",
-        "description": "I wrote the boss state machine and collision tests for this 2D platformer. I used a pool to reuse projectiles between attacks.",
+        "description": "I programmed the boss attacks, hit reactions and death states. I also handled collisions and reused projectiles from a fixed pool.",
+        "source_note": "At 120 Hz, a frame lasts about 8.3 ms. Counting whole 10 ms steps gave zero updates. I split each frame into three smaller steps for movement and collision checks.",
+        "highlights": [
+            {"label": "Boss state changes in C", "href": "https://github.com/HaXX0rBunny/APETI/commit/4a10d7fc5a4c4706954347e10d445597a5fc70b1"},
+            {"label": "Frame timing fix", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
+        ],
         "videoUrl": "https://www.youtube.com/embed/dd0ZqgdRN5Y",
         "poster": "Assets/images/megarogue-gameplay.jpg",
         "links": {
