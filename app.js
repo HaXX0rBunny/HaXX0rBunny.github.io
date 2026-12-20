@@ -208,13 +208,13 @@ const projectsData = {
         "downloadLabel": "Windows Installer"
     },
     "4": {
-        "subtitle": "C++ Rendering & Engine Development",
+        "subtitle": "C++ Game Engine Development",
         "project_type": "collection",
         "team_label": "Team Project, 3–4 Members",
-        "scope_label": "Rendering & Standalone Builds",
+        "scope_label": "Editor, rendering and runtime",
         "is_team_project": true,
         "team_size": "3–4",
-        "my_role": "Rendering & Engine Programmer",
+        "my_role": "Engine and gameplay programmer",
         "technologies": [
             "C++",
             "DirectX 11",
@@ -222,20 +222,20 @@ const projectsData = {
             "ImGui",
             "FBX SDK"
         ],
-        "byline": "Game Tech Lab / Teams of 3 to 4",
-        "cardSummary": "I built a tool to capture an apple mesh from 256 directions. My HLSL shader blends the views nearest to the camera angle.",
-        "description": "We placed 25,000 instances of each of two apple meshes in one scene. The HUD showed 6.62 ms with full meshes and 3.21 ms with impostors.",
-        "title": "C++ Rendering & Engine Development",
-        "views": [["editor"], ["mesh", "gametechlab/evidence/week05-runtime-full-mesh.png"], ["impostor", "gametechlab/evidence/week05-runtime-impostor.png"]],
-        "coverImage": "Assets/images/GameTechLab3rd-Engine-Editor.png",
-        "coverAlt": "Custom C++ engine particle editor developed during Game Tech Lab",
+        "byline": "KRAFTON Jungle / 14 weeks, teams of 3–4",
+        "cardSummary": "I started with collision handling in a brick breaker, then built tools for importing 3D models and editing scenes. I worked on lighting, shadows and character animation, and built a collision editor. For our final game, Cyber Runner, I handled the combat HUD and scene transitions.",
+        "description": "Over 14 weeks I worked on a DirectX 11 renderer and editor tools in rotating teams. I packaged Engine Dive for Windows and connected the combat HUD and scene transitions in Cyber Runner.",
+        "title": "C++ Game Engine Development",
+        "views": [["shadows", "gametechlab/evidence/week08-shadow.png"], ["physics"], ["combat", "gametechlab/evidence/week14-cyber-runner-boss-combat.png"]],
+        "coverImage": "Assets/images/gametechlab/evidence/week13-physics.png",
+        "coverAlt": "Character collision shapes in the Physics Asset editor",
         "coverLabel": "Custom C++ Engine",
         "links": {
             "overview": "gametechlab.html"
         },
         "collaboration_details": {
             "team_size": "3–4 members per weekly project",
-            "my_role": "Rendering & Engine Programmer",
+            "my_role": "Engine and gameplay programmer",
             "team_roles": [
                 "Rendering and engine programming (Me)",
                 "Weekly graphics, engine, gameplay, and tool development teams"
@@ -338,14 +338,9 @@ const projectsData = {
             ]
         },
         "highlights": [
-            {
-                "label": "Impostors",
-                "href": "gametechlab.html#week05/evidence"
-            },
-            {
-                "label": "Build",
-                "href": "gametechlab.html#week09/evidence"
-            }
+            { "label": "Mesh import", "href": "gametechlab.html#week04/evidence" },
+            { "label": "Skinning", "href": "gametechlab.html#week10/evidence" },
+            { "label": "Scene changes", "href": "gametechlab.html#week14/troubleshooting" }
         ]
     },
     "5": {
@@ -847,17 +842,20 @@ function createProjectCard(id, project) {
     const saved = views.length ? previewChoice(id) : -1;
     const initial = views[saved] ? saved : ({4:1, 5:2, 6:1}[id] || 0);
     const preview = key => `Assets/images/previews/view-${key}.webp`;
-    const frames = views.map(([key, path]) => ({
-        preview: preview(key === 'cover' ? (id === '6' ? 'recycle' : 'hero') : key),
-        src: path ? 'Assets/images/' + path : cover,
-        thumb: 'Assets/images/previews/' + (key === 'cover' && id === '6' ? 'recycle' : key) + '.webp',
-        label: key === 'cover' ? project.coverAlt : t(key + 'Note'),
-        choice: t(key === 'deformed' ? 'compare' : key),
-        alt: path ? project.title + ' / ' + t(key) : project.coverAlt
-    }));
+    const frames = views.map(([key, path]) => {
+        const src = path ? 'Assets/images/' + path : cover;
+        const asset = key === 'cover' && id === '6' ? 'recycle' : key;
+        return {
+            preview: id === '4' ? src : preview(asset === 'cover' ? 'hero' : asset),
+            src,
+            thumb: id === '4' ? src : 'Assets/images/previews/' + asset + '.webp',
+            label: key === 'cover' ? project.coverAlt : t(key + 'Note'),
+            choice: t(key === 'deformed' ? 'compare' : key),
+            alt: path ? project.title + ' / ' + t(key) : project.coverAlt
+        };
+    });
     const links = frames.length ? (project.highlights || []).map(item => `<a href="${item.href}">${item.label}</a>`) : [];
     if (project.links?.fab) links.push(`<a href="${project.links.fab}" target="_blank" rel="noopener noreferrer">${t('fabLink')}</a>`);
-    if (id === '4') links.push('<a href="gametechlab.html?tile=184#week05/troubleshooting">' + t('atlasLink') + '</a>');
     if (id === '5') links.push('<a href="overanimation.html#region-switch">' + t('skillCoreLink') + '</a>');
     if (id === '6') links.push(
         '<a href="recycle.html#cinematic-input">' + t('skillToolsLink') + '</a>',
@@ -890,11 +888,6 @@ function createProjectCard(id, project) {
         <div class="work-copy"${href.startsWith('#project-') ? ` id="${href.slice(1)}"` : ''}>
             ${frames.length ? '' : title}
             <p class="work-summary">${project.cardSummary || project.description}</p>
-            ${id === '4' ? `<figure class="timing">
-                <figcaption>${t('timeScope')}</figcaption>
-                <div><span>${t('mesh')}</span><i aria-hidden="true"></i><b>6.62 ms</b></div>
-                <div><span>${t('impostor')}</span><i aria-hidden="true"></i><b>3.21 ms</b></div>
-            </figure>` : ''}
             <div class="work-links">
                 <a href="${href}${section}" aria-label="${project.title} — ${action}">${action}</a>
                 ${links.join('')}
@@ -907,7 +900,7 @@ function createProjectCard(id, project) {
     const primary = card.querySelector('.work-links a');
     function updateLinks() {
         const key = views[active][0];
-        const frame = { keyboard: 'keyHud', controller: 'padHud', editor: 'editor', impostor: 'impostor' }[key];
+        const frame = id === '4' ? key : { keyboard: 'keyHud', controller: 'padHud' }[key];
         const split = key === 'original' ? '100' : key === 'deformed' ? range.value : '50';
         const query = frame ? '?view=' + frame : split !== '50' ? '?split=' + split : '';
         primary.href = href + query + section;

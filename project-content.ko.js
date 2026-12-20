@@ -194,17 +194,17 @@ window.PORTFOLIO_PROJECT_KO = {
     },
     "4": {
         "team_label": "팀 프로젝트, 3~4명",
-        "scope_label": "렌더링, 독립 실행 빌드",
-        "my_role": "렌더링과 엔진 개발",
-        "byline": "크래프톤 정글 게임테크랩 3기 / 3~4인 팀",
-        "cardSummary": "사과 모델을 256개 방향에서 촬영하는 도구를 만들었습니다. 카메라가 움직이면 HLSL 셰이더가 시점에 가까운 이미지를 골라 섞습니다.",
-        "description": "사과 두 종류를 각각 2만 5천 개씩 배치했습니다. 원본 메시와 임포스터를 그린 두 화면에서 프레임 시간은 각각 6.62ms와 3.21ms였습니다.",
-        "title": "C++ 렌더링과 엔진 개발",
-        "coverAlt": "Game Tech Lab 과정에서 개발한 커스텀 C++ 엔진 파티클 에디터",
+        "scope_label": "에디터, 렌더링, 게임 실행",
+        "my_role": "엔진과 게임플레이 개발",
+        "byline": "크래프톤 정글 게임테크랩 3기 / 14주, 3~4인 팀",
+        "cardSummary": "벽돌 깨기 게임의 충돌 처리부터 시작해 3D 장면 편집과 실시간 그림자를 구현했습니다. 캐릭터에 FBX 애니메이션을 연결하고 충돌체 편집기를 만들었습니다. 마지막 팀 게임 Cyber Runner에서는 전투 UI와 장면 전환을 맡았습니다.",
+        "description": "14주 동안 팀을 바꿔 가며 DirectX 11 렌더러와 에디터를 개발했습니다. Engine Dive에서는 Windows 빌드를, Cyber Runner에서는 전투 UI와 비동기 장면 전환을 맡았습니다.",
+        "title": "C++ 게임 엔진 개발",
+        "coverAlt": "캐릭터의 뼈대에 맞춰 충돌체를 배치하는 물리 에셋 편집기",
         "coverLabel": "C++ 자체 엔진",
         "collaboration_details": {
             "team_size": "주차별 3~4명",
-            "my_role": "렌더링과 엔진 개발",
+            "my_role": "엔진과 게임플레이 개발",
             "team_roles": [
                 "렌더링/엔진 프로그래밍 (본인)",
                 "매주 바뀌는 그래픽스, 엔진, 게임플레이, 툴 개발 파트"
@@ -229,7 +229,7 @@ window.PORTFOLIO_PROJECT_KO = {
                 "root_cause": "오브젝트가 늘어날수록 정점 처리량과 개별 드로우 호출이 증가",
                 "solution": "메시를 방향별로 촬영해 Atlas를 만들고, 반복 오브젝트를 임포스터로 묶어 렌더링",
                 "result": "같은 장면에서 두 방식의 HUD를 비교했습니다. 드로 콜은 10,725회와 2회, 프레임 시간은 6.62ms와 3.21ms였습니다.",
-                "title": "대규모 반복 오브젝트 렌더링 병목"
+                "title": "C++ 게임 엔진 개발"
             }
         },
         "development_timeline": {
@@ -307,16 +307,11 @@ window.PORTFOLIO_PROJECT_KO = {
                 }
             ]
         },
-        "subtitle": "C++ 렌더링 및 엔진 개발",
+        "subtitle": "C++ 게임 엔진 개발",
         "highlights": [
-            {
-                "label": "렌더링 비교",
-                "href": "gametechlab.html#week05/evidence"
-            },
-            {
-                "label": "독립 실행 빌드",
-                "href": "gametechlab.html#week09/evidence"
-            }
+            { "label": "모델 로딩", "href": "gametechlab.html#week04/evidence" },
+            { "label": "스키닝", "href": "gametechlab.html#week10/evidence" },
+            { "label": "장면 전환", "href": "gametechlab.html#week14/troubleshooting" }
         ]
     },
     "5": {

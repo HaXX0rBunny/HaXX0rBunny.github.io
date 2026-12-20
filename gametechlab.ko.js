@@ -1384,7 +1384,7 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
         sourceIndex: 13,
         week: '14',
         theme: 'Final Game Jam, The Stage Is Set. Let the Game Begin!',
-        title: '최종 게임 통합과 제작 도구',
+        title: 'Cyber Runner의 전투 UI와 장면 전환',
         summary: '팀 게임 Cyber Runner에서 장면이 바뀌어도 점수와 전투 UI가 이어지도록 했습니다. 첫 플레이 때는 도입 연출을 보여 주고 재시작할 때는 건너뛰게 했습니다.',
         topic: '게임 통합',
         role: '장면 전환과 전투 UI 연동',
@@ -1543,25 +1543,25 @@ window.GAME_TECH_LAB_KO_PART_08_14 = {
                 trace: { label: 'Exporter 수정 코드' }
             },
             {
-                kicker: '비동기 Scene 전환',
+                kicker: '비동기 장면 전환',
                 title: '도입 연출이 로딩보다 먼저 끝날 때',
                 summary: '연출이 끝나도 Tokyo_Current를 불러오는 동안은 전환을 보류했습니다. 장면이 준비됐다는 신호를 받으면 플레이를 시작합니다.',
                 tags: ['패키징 빌드', '비동기 로딩', '사례 01'],
                 facts: [
-                    { label: 'Transition 순서', value: 'Wait → Ready → Commit', detail: 'Tokyo_Current Packaged 실행' }
+                    { label: '전환 순서', value: 'Wait → Ready → Commit', detail: 'Windows 빌드에서 도쿄 장면 실행' }
                 ],
-                trace: { label: '수정 후 transition sequence' },
+                trace: { label: '수정 후 장면 전환 로그' },
                 method: 'Wait → Ready → Commit 순서로 전환하며, 각 상태 변경을 패키징 빌드의 로그에 기록합니다.'
             },
             {
-                kicker: 'Clear Time 저장',
+                kicker: '클리어 시간 저장',
                 title: '장면 전환 뒤에도 남는 클리어 시간',
                 summary: '이번 플레이에서 걸린 시간은 85.688초였습니다. 점수 파일과 순위표에 같은 기록을 남겨 다음 장면에서도 불러올 수 있게 했습니다.',
-                tags: ['Clear Time 저장', '점수 저장', '사례 01'],
+                tags: ['클리어 시간 저장', '점수 저장', '사례 01'],
                 facts: [
                     { label: '저장된 값', value: '85.688 sec', detail: 'LastClearScore.txt = GameFlowScoreboard.tsv' }
                 ],
-                trace: { label: '저장된 Clear Time' },
+                trace: { label: '저장된 클리어 시간' },
                 method: 'LastClearScore.txt와 GameFlowScoreboard.tsv에 저장된 시간을 대조했습니다.'
             },
         ],
@@ -1765,18 +1765,18 @@ window.GAME_TECH_LAB_TROUBLESHOOTING_KO = {
     },
     '14': {
         0: {
-            title: '장면을 바꿀 때 사라진 점수와 재시작 때 반복되던 연출',
-            symptom: '완료 점수가 사라지거나, 다음 Scene이 준비되기 전에 Cutscene이 끝났습니다. 재시작할 때 첫 진입 연출이 반복되는 문제도 있었습니다.',
-            cause: 'Scene 전환과 점수 저장, 로딩 대기, 첫 진입, 재시작을 한 흐름에서 처리했습니다.',
-            fix: '전환 전에 점수를 저장하고 Wait → Ready → Commit 상태를 도입했습니다. 첫 진입과 재시작은 별도로 분기했습니다.',
-            result: 'Scene 전환 후에도 점수를 유지하며, 로딩이 완료된 뒤에만 전환합니다. 재시작할 때는 처음의 도입 연출을 건너뜁니다.'
+            title: '엔딩에서 사라진 클리어 기록과 재시작 때 반복된 연출',
+            symptom: '전투를 끝내고 엔딩으로 넘어가면 클리어 시간이 사라졌습니다. 도입 연출이 로딩보다 먼저 끝나는 경우도 있었고, 재시작할 때도 같은 연출이 반복됐습니다.',
+            cause: '장면이 바뀌면 전투 타이머가 초기화됐습니다. 연출이 끝나는 시점과 다음 장면의 로딩 완료 시점도 달랐습니다. 첫 플레이와 재시작은 같은 전환 코드를 쓰고 있었습니다.',
+            fix: '전투가 끝날 때 클리어 시간을 한 번 저장하고 다음 장면에서 다시 읽었습니다. 연출이 먼저 끝나면 로딩 화면을 유지하고, 재시작할 때는 도입 연출을 건너뛰게 했습니다.',
+            result: '클리어 기록 파일과 점수판에 같은 시간인 85.688초가 남았습니다. 실행 로그에서도 다음 장면이 준비된 뒤에 전환되는 순서를 확인했습니다.'
         },
         1: {
             title: '언리얼 장면을 옮기자 100배로 커진 충돌 영역과 틀어진 조명 방향',
-            symptom: 'Blocking Volume의 행렬 Scale이 100배로 내보내졌고, 환경, 조명 Actor가 잘못된 방향으로 배치됐습니다.',
-            cause: 'Scale 값은 미터인데 World Matrix는 센티미터 단위를 유지했습니다. Actor를 가져올 때 Unreal 좌표계 변환도 일부 빠져 있었습니다.',
-            fix: '내보내는 행렬을 미터 단위로 통일하고, 환경, 조명 Transform에 좌표계와 회전 변환을 적용했습니다.',
-            result: 'Blocking Volume 11개의 행렬과 Scale 값이 일치하고, 환경 Actor가 의도한 방향으로 배치됩니다.'
+            symptom: '도쿄 장면을 옮기자 이동을 막는 영역이 원래 크기의 100배가 됐고 조명이 다른 방향을 비췄습니다.',
+            cause: '크기는 미터로 변환했지만 월드 행렬에는 센티미터 값이 남았습니다. 배경과 조명을 가져올 때 두 엔진의 좌표축 차이도 일부 반영하지 못했습니다.',
+            fix: '행렬에 넣는 크기도 미터로 바꾸고, 배경과 조명을 가져올 때 좌표축과 회전 방향을 변환했습니다.',
+            result: '충돌 영역 11개 모두 행렬에서 읽은 크기가 따로 저장한 값과 일치했습니다. 배경과 조명도 원래 방향을 향하게 됐습니다.'
         }
     }
 };

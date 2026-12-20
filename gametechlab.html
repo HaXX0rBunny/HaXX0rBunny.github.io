@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" id="pageDescription" content="Over 14 weeks at KRAFTON Jungle, I worked on a C++ engine, from rendering 50,000 objects in DirectX 11 to packaging a Windows game." data-i18n-attr-content="lab.pageDescription">
-    <title data-i18n="lab.pageTitle">C++ rendering and engine development | Jo sanghyeon</title>
+    <meta name="description" id="pageDescription" content="During 14 weeks at KRAFTON Jungle, I worked on a C++ game engine. I added real-time shadows, built a physics editor and worked on the combat UI for Cyber Runner." data-i18n-attr-content="lab.pageDescription">
+    <title data-i18n="lab.pageTitle">C++ Game Engine Development | Jo sanghyeon</title>
     <link rel="canonical" href="https://haxx0rbunny.github.io/gametechlab.html">
     <meta property="og:type" content="website">
-    <meta property="og:title" content="C++ rendering and engine development | Jo sanghyeon">
-    <meta property="og:description" content="Over 14 weeks at KRAFTON Jungle, I worked on a C++ engine, from rendering 50,000 objects in DirectX 11 to packaging a Windows game.">
+    <meta property="og:title" content="C++ Game Engine Development | Jo sanghyeon">
+    <meta property="og:description" content="During 14 weeks at KRAFTON Jungle, I worked on a C++ game engine. I added real-time shadows, built a physics editor and worked on the combat UI for Cyber Runner.">
     <meta property="og:url" content="https://haxx0rbunny.github.io/gametechlab.html">
-    <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/GameTechLab3rd-Engine-Editor.png">
+    <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/gametechlab/evidence/week13-physics.png">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261214-16">
+    <link rel="stylesheet" href="brand.css?v=20261221-1">
     <script defer src="analytics.js"></script>
 </head>
 <body class="lab-page">
@@ -34,8 +34,8 @@
             <div class="container lab-hero-grid">
                 <div class="lab-hero-copy">
                     <p class="section-kicker" data-i18n="lab.heroKicker">KRAFTON Jungle, Game Tech Lab 3rd</p>
-                    <h1 data-i18n="lab.heroTitle">C++ rendering and engine development</h1>
-                    <p data-i18n="lab.heroDescription">I worked on a C++ engine with a new team each week for 14 weeks. In week 5 I wrote the tool and shader that let us render 50,000 apples. In week 9 I made our game run outside the editor.</p>
+                    <h1 data-i18n="lab.heroTitle">C++ Game Engine Development</h1>
+                    <p data-i18n="lab.heroDescription">For 14 weeks, I worked on a C++ game engine with a different team each week. I added real-time shadows and built tools for editing character collisions. In the final week, our team used the engine to build Cyber Runner.</p>
 
                     <div class="lab-hero-meta">
                         <div>
@@ -48,7 +48,7 @@
                         </div>
                         <div>
                             <span data-i18n="lab.heroRole">Primary Role</span>
-                            <strong data-i18n="lab.heroRoleValue">Rendering and Windows builds</strong>
+                            <strong data-i18n="lab.heroRoleValue">Engine and gameplay programming</strong>
                         </div>
                         <div>
                             <span data-i18n="lab.heroStack">Core Stack</span>
@@ -59,45 +59,50 @@
 
                 <div class="lab-hero-visual frame-set">
                     <div class="frame-picks">
-                        <button aria-controls="fullMesh" aria-pressed="true" data-i18n="index.mesh">Full mesh</button>
-                        <button aria-controls="impostor" aria-pressed="false" data-i18n="index.impostor">Impostor</button>
-                        <button aria-controls="editor" aria-pressed="false" data-i18n="index.editor">Editor</button>
+                        <button aria-controls="shadows" aria-pressed="false" data-i18n="index.shadows">Shadows</button>
+                        <button aria-controls="physics" aria-pressed="true" data-i18n="index.physics">Editor</button>
+                        <button aria-controls="combat" aria-pressed="false" data-i18n="index.combat">Combat</button>
                     </div>
-                    <figure id="fullMesh">
-                        <a href="#week05/evidence"><img src="Assets/images/previews/view-mesh.webp" alt="Full mesh, 50,000 objects" data-i18n-attr-alt="index.meshNote" width="1280" height="720"></a>
-                        <figcaption data-i18n="index.meshNote">Full mesh / 10,725 draw calls / 6.62 ms</figcaption>
+                    <figure id="shadows" hidden>
+                        <a href="#week08/evidence"><img src="Assets/images/gametechlab/evidence/week08-shadow.png" alt="Week 8 / Blocks casting shadows under a directional light" data-i18n-attr-alt="index.shadowsNote" width="1600" height="900" loading="lazy"></a>
+                        <figcaption data-i18n="index.shadowsNote">Week 8 / Blocks casting shadows under a directional light</figcaption>
                     </figure>
-                    <figure id="impostor" hidden>
-                        <a href="#week05/evidence"><img src="Assets/images/previews/view-impostor.webp" alt="Impostor, 50,000 objects" data-i18n-attr-alt="index.impostorNote" width="1280" height="720" loading="lazy"></a>
-                        <figcaption data-i18n="index.impostorNote">Impostor / 2 draw calls / 3.21 ms</figcaption>
+                    <figure id="physics">
+                        <a href="#week13/evidence"><img src="Assets/images/gametechlab/evidence/week13-physics.png" alt="Week 13 / Editing collision shapes on a character rig" data-i18n-attr-alt="index.physicsNote" width="1904" height="1041"></a>
+                        <figcaption data-i18n="index.physicsNote">Week 13 / Editing collision shapes on a character rig</figcaption>
                     </figure>
-                    <figure id="editor" hidden>
-                        <a href="#week12/evidence"><img src="Assets/images/previews/view-editor.webp" alt="Custom C++ engine particle editor developed during Game Tech Lab" data-i18n-attr-alt="lab.heroImageAlt" loading="lazy"></a>
-                        <figcaption data-i18n="lab.heroImageCaption">Week 12 / Particle editor in our C++ engine</figcaption>
+                    <figure id="combat" hidden>
+                        <a href="#week14/evidence"><img src="Assets/images/gametechlab/evidence/week14-cyber-runner-boss-combat.png" alt="Week 14 / Combat HUD during the Cyber Runner boss fight" data-i18n-attr-alt="index.combatNote" width="1680" height="720" loading="lazy"></a>
+                        <figcaption data-i18n="index.combatNote">Week 14 / Combat HUD during the Cyber Runner boss fight</figcaption>
                     </figure>
                 </div>
             </div>
         </section>
 
         <section class="lab-highlights container" aria-label="Selected engine work" data-i18n-attr-aria-label="lab.selectedWorkAria">
-            <a class="lab-highlight" href="#week05/evidence">
-                <span>WEEK 05, DirectX 11</span>
-                <h2 data-i18n="lab.impostorTitle">50,000-object rendering comparison</h2>
-                <div class="frame-comparison">
-                    <div><span>Full Mesh</span><i aria-hidden="true"></i><b>6.62 ms</b></div>
-                    <div><span>Impostor</span><i aria-hidden="true"></i><b>3.21 ms</b></div>
-                </div>
-                <p data-i18n="lab.impostorSummary">The scene contains 25,000 whole apples and 25,000 with a bite taken out. Both frame times come from the HUD on the same PC at 1280 × 720, using a Release build with VSync off.</p>
-                <span class="highlight-link" data-i18n="lab.resultLink">View comparison and conditions ↗</span>
+            <a class="lab-highlight" href="#week04/evidence">
+                <span>WEEKS 01–04</span>
+                <h2 data-i18n="lab.sceneTitle">Scene editing and mesh import</h2>
+                <p data-i18n="lab.sceneSummary">I started with collisions in a brick breaker, then added camera controls and scene saving to the 3D editor. I cached imported OBJ meshes so the editor could reuse them.</p>
+                <span class="highlight-link" data-i18n="lab.sceneLink">See the reloaded robot scene ↗</span>
             </a>
-            <a class="lab-highlight" href="#week09/evidence">
-                <span>WEEK 09, C++</span>
-                <h2 data-i18n="lab.standaloneTitle">Run the game outside the editor</h2>
-                <div class="build-stages" aria-label="Build, Cook, Stage">
-                    <span>Build</span><i aria-hidden="true">›</i><span>Cook</span><i aria-hidden="true">›</i><span>Stage</span>
-                </div>
-                <p data-i18n="lab.standaloneSummary">I converted the game scenes for the Windows build, fixed asset paths and initialized the viewport and back buffer. The game starts at the menu and loads the story scene outside the editor.</p>
-                <span class="highlight-link" data-i18n="lab.buildLink">View runtime captures and implementation ↗</span>
+            <a class="lab-highlight" href="#week05/troubleshooting">
+                <span>WEEKS 05–08</span>
+                <h2 data-i18n="lab.renderTitle">Rendering and lighting</h2>
+                <p data-i18n="lab.renderSummary">I used impostors and instancing to cut frame time from 6.62 ms to 3.21 ms in a scene with 50,000 objects. I also worked on fog, lighting and real-time shadows.</p>
+                <span class="highlight-link" data-i18n="lab.renderLink">See how I fixed clipped captures ↗</span>
+            </a>
+            <a class="lab-highlight" href="#week13/evidence">
+                <span>WEEKS 10–13</span>
+                <h2 data-i18n="lab.characterTitle">Character animation and effects</h2>
+                <p data-i18n="lab.characterSummary">I matched animation tracks to bones, fixed how the editor copies particle effects and built a tool for fitting collision shapes to characters.</p>
+                <span class="highlight-link" data-i18n="lab.characterLink">See the Physics Asset editor ↗</span>
+            </a>
+            <a class="lab-highlight" href="#week14/troubleshooting">
+                <span>WEEKS 09 &amp; 14</span>
+                <h2 data-i18n="lab.gameTitle">Windows builds and gameplay</h2>
+                <p data-i18n="lab.gameSummary">I packaged Engine Dive for Windows. In Cyber Runner, I built the combat HUD and kept the clear time available after the next scene loaded.</p>
+                <span class="highlight-link" data-i18n="lab.gameLink">See how I preserved the score ↗</span>
             </a>
         </section>
 
@@ -108,7 +113,7 @@
                         <p class="section-kicker" data-i18n="lab.developmentRecord">Development Record</p>
                         <h2 id="labExplorerTitle" data-i18n="lab.explorerHeading">Engine work by week</h2>
                     </div>
-                    <p data-i18n="lab.explorerIntro">In the first week I worked on the levels and collisions for a brick breaker. Later projects included a particle editor and a standalone Windows build.</p>
+                    <p data-i18n="lab.explorerIntro">From a brick breaker to Cyber Runner, select a week to see my contributions, code and results.</p>
                 </div>
 
                 <div class="lab-primary-tabs" role="tablist" aria-label="Game Tech Lab views" data-i18n-attr-aria-label="lab.viewsAria">
@@ -180,11 +185,11 @@
         </div>
     </footer>
 
-    <script src="locale.js?v=20261214-14"></script>
+    <script src="locale.js?v=20261221-1"></script>
     <script src="atlas.js?v=20261214-11"></script>
     <script src="detail-shell.js?v=20261214-5"></script>
-    <script src="gametechlab.ko.js?v=20261214-13"></script>
-    <script src="gametechlab.js?v=20261214-13"></script>
+    <script src="gametechlab.ko.js?v=20261221-1"></script>
+    <script src="gametechlab.js?v=20261221-1"></script>
     <script src="code-view.js?v=20261017-theme16"></script>
 </body>
 </html>

@@ -2918,9 +2918,9 @@ const labTroubleshootingCuration = {
             content: {
                 title: 'Scene changes lost scores and retries replayed the opening',
                 symptom: 'A completed score could be lost, cutscenes could finish before the target scene was ready, and retry replayed first-entry presentation.',
-                cause: 'Scene transition, persistence, readiness, and first-entry/retry behavior were coupled to one transient flow.',
-                fix: 'Persist the score before transition, introduce Wait → Ready → Commit states, and branch first entry from retry.',
-                result: 'Scores survive transitions, scenes commit only when ready, and retry skips onboarding sequences.'
+                cause: 'Changing scenes reset the combat timer. The cutscene and the scene loader finished at different times, and retries used the same transition as new runs.',
+                fix: 'I saved the clear time before leaving combat and read it back in the next scene. I kept the loading screen visible until the scene was ready and skipped the introduction on retries.',
+                result: 'The score file and the scoreboard both recorded 85.688 seconds. The Windows build log confirmed the scene loaded before the switch.'
             }
         },
         {
@@ -3445,7 +3445,7 @@ function renderTimeline() {
             <button type="button" data-timeline-week="${index}" aria-label="${escapeMarkup(`${getLabText('timelineOpen', 'Open')} ${weekLabel} ${week.week}: ${week.title}`)}">
                 <span class="lab-timeline-week">${weekLabel} ${week.week}</span>
                 <span class="lab-timeline-copy">
-                    <small>${week.theme}</small>
+                    <small>${week.role}</small>
                     <strong>${week.title}</strong>
                     <span>${week.summary}</span>
                 </span>
@@ -3533,7 +3533,10 @@ function initializeLabExplorer() {
         if (tile) tile.closest('.lab-trouble-card').scrollIntoView({ behavior: 'instant' });
         else document.querySelector('.lab-week-workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    applyWeekLink();
+    const preview = new URLSearchParams(location.search).get('view');
+    const oldWeek = preview === 'editor' ? '12' : ['fullMesh', 'impostor'].includes(preview) ? '05' : null;
+    if (!location.hash && oldWeek) history.replaceState(null, '', '#week' + oldWeek + '/evidence');
+    if (!location.hash.startsWith('#week')) setView('timeline');
     window.addEventListener('hashchange', () => applyWeekLink(true));
     if (location.hash.startsWith('#week')) requestAnimationFrame(() => applyWeekLink(true));
     document.querySelectorAll('.lab-highlight').forEach(link => {
