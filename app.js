@@ -19,7 +19,7 @@ const projectsData = {
             "C++",
             "Blueprint"
         ],
-        "byline": "Team lead / 4 members, then 3",
+        "byline": "Team lead / Final team of 3",
         "cardSummary": "I wrote the movement, dodge and camera controls in C++. A Blueprint scales the Niagara raindrops as time slows down.",
         "description": "I led the team and built the stages and player character for this 3D action game. I used Motion Matching for movement and Blueprint to control time and rain.",
         "videoUrl": "https://www.youtube.com/embed/264Wfi25UOU",
@@ -29,7 +29,7 @@ const projectsData = {
             "youtube": "https://youtube.com/watch?v=264Wfi25UOU"
         },
         "collaboration_details": {
-            "team_size": "Started with 4; completed with 3",
+            "team_size": "Final team of 3",
             "my_role": "Team lead, player controls and stages",
             "team_roles": [
                 "I led the team, built the stages and programmed the character, animation transitions, time control and rain.",
@@ -38,10 +38,16 @@ const projectsData = {
             ],
             "collaboration_tools": [
                 "Git",
-                "GitHub",
+                "GitHub Projects",
                 "Google Drive"
             ],
-            "team_dynamics": "We started with four people and finished with three. I set priorities with the team and tracked progress. When a project rename broke packaging, I restored the shared build and proposed Git rules for changes to project settings."
+            "team_heading": "Planning the work one day at a time",
+            "team_dynamics": "After planning, we were briefly short-handed. A teammate joined remotely, but some tasks still ran late. I split weekly goals into daily tasks to catch delays sooner. I led short daily check-ins using GitHub Projects, tracking boss pattern design and balancing separately. We reassigned work and set priorities each week. We also revised the plan to put 2D quick-time events in the boss fight instead of a separate running stage.",
+            "team_issues": [
+                { "label": "Boss pattern design", "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/issues/2" },
+                { "label": "Boss pattern balancing", "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/issues/3" }
+            ],
+            "stage_plan": [["First plan", "Training → 2D running stage → 3D boss fight"], ["New plan", "Training → 3D boss fight with 2D quick-time events"]]
         },
         "technical_challenges": [
             "I handled camera input in EDHeroComponent. In EDMovementComponent, I used the camera’s forward and right vectors to calculate the dodge direction, including diagonals.",
@@ -361,7 +367,8 @@ const projectsData = {
             "Perforce"
         ],
         "byline": "Team lead / 3 people / Released on Fab",
-        "description": "The plug-in exaggerates motion while leaving the source animation intact. I built the motion analyzer, GPU deformation and Slate editor, then linked them to the renderer with my team.",
+        "description": "I built the motion analyzer and GPU deformation that stretch an arm mid-swing. As team lead, I chose which effects to show and adjusted our schedule to meet the deadline.",
+        "highlights": [{ "label": "Leadership", "href": "overanimation.html#contribution" }],
         "views": [["cover"], ["original", "overanimation/motion-phase-original-grid.png"], ["deformed", "overanimation/motion-phase-deformed-grid.png"]],
         "coverImage": "Assets/images/overanimation/dynamic-overanimation-hero.webp",
         "coverAlt": "Dynamic OverAnimation on Fab",
@@ -466,7 +473,8 @@ const projectsData = {
             "Diversion"
         ],
         "byline": "2026 Epic AI MegaJam / Team of 3",
-        "description": "Switching to a gamepad mid-fight changes the prompts on the HUD. I wrote the device detection, menus and hit reactions.",
+        "description": "I put the player’s health and the fortress’s health together on the HUD. When a staggered enemy could still land a hit, I traced the damage to a timer and cancelled it at the start of the stagger.",
+        "highlights": [{ "label": "Stagger", "href": "recycle.html#combat" }],
         "views": [["cover"], ["keyboard", "recycle/hud-keyboard.webp"], ["controller", "recycle/hud-gamepad.webp"]],
         "coverImage": "Assets/images/recycle/recycle-cover.webp",
         "coverAlt": "The walking fortress in Recycle",
@@ -855,6 +863,7 @@ function createProjectCard(id, project) {
         };
     });
     const links = frames.length ? (project.highlights || []).map(item => `<a href="${item.href}">${item.label}</a>`) : [];
+    if (id === '1') links.push('<a href="#project-1/collaboration">' + getPortfolioText('modal.tabCollaboration') + '</a>');
     if (project.links?.fab) links.push(`<a href="${project.links.fab}" target="_blank" rel="noopener noreferrer">${t('fabLink')}</a>`);
     if (id === '5') links.push('<a href="overanimation.html#region-switch">' + t('skillCoreLink') + '</a>');
     if (id === '6') links.push(
@@ -1169,8 +1178,11 @@ function populateCollaborationTab(project) {
     const info = project.collaboration_details;
     collaborationContent.innerHTML = `
         <div class="team-overview">
-            <h3>${getPortfolioText('global.teamOverview')}</h3>
+            <h3>${info.team_heading || getPortfolioText('global.teamOverview')}</h3>
             <p>${info.team_dynamics}</p>
+            ${info.team_issues ? `<div class="project-evidence-links">${evidenceLinks(info.team_issues)}</div>` : ''}
+            ${info.stage_plan ? `<dl class="stage-plan">${info.stage_plan.map(([label, flow]) =>
+                `<div><dt>${label}</dt><dd>${flow}</dd></div>`).join('')}</dl>` : ''}
         </div>
         <div class="team-roles">
             <h3>${getPortfolioText('global.teamComposition')}</h3>

@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261221-1">
+    <link rel="stylesheet" href="brand.css?v=20261221-2">
     <script defer src="analytics.js"></script>
 </head>
 <body class="overanim-page">
@@ -35,7 +35,7 @@
                 <div class="overanim-hero-copy">
                     <p class="section-kicker" data-oa-key="hero.kicker">KRAFTON Jungle Epic Project, DynaMax</p>
                     <h1>Dynamic<br><span>OverAnimation</span></h1>
-                    <p class="overanim-hero-lede" data-oa-key="hero.lede">This Unreal Engine plug-in stretches a character’s arm mid-swing while leaving the original clip intact. I built the motion analyzer, GPU mesh deformation and Slate editor.</p>
+                    <p class="overanim-hero-lede" data-oa-key="hero.lede">This Unreal Engine plug-in stretches a character’s arm at the height of a swing. I led a team of three and built the motion analyzer, GPU mesh deformation and Slate editor.</p>
 
                     <div class="overanim-hero-actions">
                         <a class="btn btn--primary overanim-cta overanim-cta--result" href="#logic"><span data-oa-key="sectionNav.logic">Core logic</span><span aria-hidden="true">↓</span></a>
@@ -89,7 +89,7 @@
             <div class="container">
                 <a href="#result" data-oa-key="sectionNav.result">Before &amp; after</a>
                 <a href="#overview" data-oa-key="sectionNav.overview">Overview</a>
-                <a href="#contribution" data-oa-key="sectionNav.contribution">My contribution</a>
+                <a href="#contribution" data-oa-key="sectionNav.contribution">Team and code</a>
                 <a href="#architecture" data-oa-key="sectionNav.architecture">Architecture</a>
                 <a href="#phase-analyzer" data-oa-key="sectionNav.analyzer">Phase Analyzer</a>
                 <a href="#logic" data-oa-key="sectionNav.logic">Troubleshooting</a>
@@ -104,8 +104,8 @@
                     <span>01</span>
                     <div>
                         <p class="section-kicker" data-oa-key="overview.kicker">The plug-in</p>
-                        <h2 data-oa-key="overview.title">Adding exaggeration to an existing clip</h2>
-                        <p data-oa-key="overview.lede">We built the plug-in so small teams could reuse an effect across animations. Artists choose Regions and Chains and set the conditions in a Response Rule. Motion analysis or a gameplay request can then trigger deformation on the GPU. The original clip stays intact.</p>
+                        <h2 data-oa-key="overview.title">Reusing an effect across attacks</h2>
+                        <p data-oa-key="overview.lede">A quick jab and a wide swing reach full extension at different times. We wanted to reuse the effect without keyframing it for every attack. The plug-in reads the original motion and deforms the selected region at runtime. For a specific cue, the game can trigger the effect directly.</p>
                     </div>
                 </header>
 
@@ -152,37 +152,51 @@
                 <header class="overanim-section-heading">
                     <span>02</span>
                     <div>
-                        <p class="section-kicker" data-oa-key="contribution.kicker">Team roles</p>
-                        <h2 data-oa-key="contribution.title">How we divided the work</h2>
-                        <p data-oa-key="contribution.lede">All three of us were new to exaggerated animation, so we started by recreating the same reference motion. As team lead, I chose the demo motions and planned the order of integration. My teammates built the rendering proxy, vertex factory, related modules and demo content. The teammate handling rendering and I agreed on the data format and when to send each motion update.</p>
+                        <p class="section-kicker" data-oa-key="contribution.kicker">DynaMax team of three</p>
+                        <h2 data-oa-key="contribution.title">Leading the team</h2>
+                        <p data-oa-key="contribution.lede">All three of us were new to exaggerated animation. We recreated a punch to agree on when the arm should stretch and how far. To meet the deadline, I narrowed the scope of the demo. We focused on showing the same move with squash and stretch switched on and off.</p>
                     </div>
                 </header>
 
-                <aside class="field-study">
-                    <div>
-                        <small data-oa-key="maintenance.patch">After release</small>
-                        <h3 data-oa-key="maintenance.patchTitle">A warning before the first pose arrived</h3>
-                        <p data-oa-key="maintenance.patchBody">When a character first connected, the analyzer could run before the first external pose arrived. I changed the warning to fire only after 30 consecutive samples without a pose. Receiving a pose or reconnecting resets the counter.</p>
+                <figure class="demo-scope">
+                    <div role="img" aria-label="The same punch with the effect off and on. The green character’s arm stretches farther with the effect on." data-oa-key="contribution.punch" data-oa-attr="aria-label">
+                        <span class="pose-sample original"><b data-oa-key="validation.originalTitle">Before</b></span>
+                        <span class="pose-sample"><b data-oa-key="validation.resultTitle">After</b></span>
                     </div>
-                    <ol class="pose-samples">
-                        <li><b>01–29</b><span data-oa-key="maintenance.missing">Missing samples</span></li>
-                        <li><b>30</b><span data-oa-key="maintenance.alert">Warning</span></li>
-                        <li><b>↺ 0</b><span data-oa-key="maintenance.reset">Pose received or rebound</span></li>
-                    </ol>
-                </aside>
+                    <figcaption>
+                        <strong data-oa-key="contribution.scopeTitle">From our task board</strong>
+                        <dl>
+                            <dt data-oa-key="contribution.done">Done</dt>
+                            <dd data-oa-key="contribution.doneTasks">Squash, stretch and the in-game effect toggle</dd>
+                            <dt data-oa-key="contribution.icebox">On hold</dt>
+                            <dd data-oa-key="contribution.iceboxTasks">Lyra integration trial and networking</dd>
+                        </dl>
+                    </figcaption>
+                </figure>
+
+                <div class="overanim-split">
+                    <article class="overanim-panel">
+                        <h3 data-oa-key="contribution.paceTitle">Making time to rest</h3>
+                        <p data-oa-key="contribution.paceBody">When all three of us were worn out, I rearranged the schedule so my teammates could rest. I took on several tasks during those breaks. I often told them I was confident we could finish on time with the smaller scope.</p>
+                    </article>
+                    <article class="overanim-panel">
+                        <h3 data-oa-key="contribution.buildTitle">Putting the demo together</h3>
+                        <p data-oa-key="contribution.buildBody">I built the motion analyzer, GPU deformation code and editor. My teammates handled the render proxy, vertex factory, integration modules and demo content. I planned the integration order and agreed with the rendering programmer on which values to pass and when. We used automated tests to check phase detection, then replayed the punch in the editor to see if the stretch started at the expected time. We finished the demo on time and released the plug-in on Fab.</p>
+                    </article>
+                </div>
 
                 <div class="overanim-contribution-grid">
-                    <article class="overanim-panel overanim-panel--accent">
-
+                    <details class="overanim-panel overanim-extra" open>
+                        <summary data-oa-key="contribution.personalLabel">My implementation</summary>
                         <ul class="overanim-responsibility-list">
-                            <li><strong data-oa-key="contribution.personal0Title">Choosing the input</strong><span data-oa-key="contribution.personal0Body">I separated effects triggered by the pose from effects triggered explicitly by the user. Regions and bone chains define where the effect applies.</span></li>
-                            <li><strong data-oa-key="contribution.personal1Title">Detecting a change in motion</strong><span data-oa-key="contribution.personal1Body">I classified motion into six phases. I used the previous phase and the score gap between body regions to keep a brief spike from switching the effect to another limb.</span></li>
-                            <li><strong data-oa-key="contribution.personal2Title">Handling overlapping effects</strong><span data-oa-key="contribution.personal2Body">I routed each motion signal to the matching rules, resolved competing requests by priority and ran the selected effects in order.</span></li>
-                            <li><strong data-oa-key="contribution.personal3Title">Passing work to the GPU</strong><span data-oa-key="contribution.personal3Body">I copied the selected deformation parameters into the render queue and connected the GPU pass that updates vertex positions, normals and tangents.</span></li>
-                            <li><strong data-oa-key="contribution.personal4Title">Preview and testing</strong><span data-oa-key="contribution.personal4Body">I added effect controls and phase diagnostics to the asset editor and wrote automated tests for the runtime.</span></li>
-                            <li><strong data-oa-key="contribution.personal5Title">Keeping attachments in place</strong><span data-oa-key="contribution.personal5Body">I adjusted visual attachments to follow the deformed socket, then restored their original positions when the effect ended. I excluded objects under physics simulation.</span></li>
+                            <li><strong data-oa-key="contribution.personal0Title">When to trigger an effect</strong><span data-oa-key="contribution.personal0Body">I let the pose trigger an effect automatically or the user cue it directly. Body regions and connected bones determine how far it spreads.</span></li>
+                            <li><strong data-oa-key="contribution.personal1Title">Telling a punch from its recovery</strong><span data-oa-key="contribution.personal1Body">The hand moves quickly in both directions. I used direction, acceleration and the previous phase to distinguish six phases of motion. A small score difference keeps the effect on the current body region.</span></li>
+                            <li><strong data-oa-key="contribution.personal2Title">Handling overlapping effects</strong><span data-oa-key="contribution.personal2Body">When effects competed for the same slot, I matched the signal to its rules and compared priority and strength to decide which effects to run and in what order.</span></li>
+                            <li><strong data-oa-key="contribution.personal3Title">Keeping render inputs stable</strong><span data-oa-key="contribution.personal3Body">I copied the chosen parameters into the render queue so the renderer could finish one pose while the analyzer read the next. I connected the RDG pass that updates vertex positions, normals and tangents on the GPU.</span></li>
+                            <li><strong data-oa-key="contribution.personal4Title">Checking timing and strength</strong><span data-oa-key="contribution.personal4Body">I displayed the current phase in the editor so we could tell whether an arm stretched too early or too far. Artists can adjust strength while replaying the same clip.</span></li>
+                            <li><strong data-oa-key="contribution.personal5Title">Keeping attachments in place</strong><span data-oa-key="contribution.personal5Body">The socket stayed behind as the arm stretched. I offset visual attachments to keep them in the hand and restored their positions when the effect ended. I left physics-driven objects alone.</span></li>
                         </ul>
-                    </article>
+                    </details>
 
                     <details class="overanim-panel overanim-extra">
                         <summary data-oa-key="contribution.evidenceLabel">Development notes</summary>
@@ -657,6 +671,19 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
                         </div>
                     </div>
                 </div>
+
+                <aside class="field-study">
+                    <div>
+                        <small data-oa-key="maintenance.patch">After release</small>
+                        <h3 data-oa-key="maintenance.patchTitle">A warning before the first pose arrived</h3>
+                        <p data-oa-key="maintenance.patchBody">When a character first connected, the analyzer could run before the first external pose arrived. I changed the warning to fire only after 30 consecutive samples without a pose. Receiving a pose or reconnecting resets the counter.</p>
+                    </div>
+                    <ol class="pose-samples">
+                        <li><b>01–29</b><span data-oa-key="maintenance.missing">Missing samples</span></li>
+                        <li><b>30</b><span data-oa-key="maintenance.alert">Warning</span></li>
+                        <li><b>↺ 0</b><span data-oa-key="maintenance.reset">Pose received or rebound</span></li>
+                    </ol>
+                </aside>
             </div>
         </section>
     </main>
@@ -680,8 +707,8 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
         </div>
     </footer>
 
-    <script src="locale.js?v=20261221-1"></script>
-    <script src="overanimation.ko.js?v=20261214-13"></script>
+    <script src="locale.js?v=20261221-2"></script>
+    <script src="overanimation.ko.js?v=20261221-2"></script>
     <script src="overanimation-localize.js"></script>
     <script src="detail-shell.js?v=20261214-16"></script>
     <script src="code-view.js?v=20261017-theme16"></script>

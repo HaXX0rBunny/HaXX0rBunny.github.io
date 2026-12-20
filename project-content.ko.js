@@ -3,11 +3,11 @@ window.PORTFOLIO_PROJECT_KO = {
         "team_label": "최종 3인 팀, 2024.12 – 2025.02",
         "scope_label": "게임플레이",
         "my_role": "팀장 겸 게임플레이 프로그래머",
-        "byline": "팀장 / 4인으로 시작, 최종 3인",
+        "byline": "팀장 / 최종 3인",
         "cardSummary": "이동과 회피, 시점 조작은 C++로 구현했습니다. 게임 속도를 늦추면 빗방울 크기도 달라지도록 Blueprint에서 Niagara를 제어했습니다.",
         "description": "시간을 늦출 수 있는 3D 액션 게임입니다. 팀장으로 스테이지와 플레이어 캐릭터를 맡아 Motion Matching으로 이동 동작을 연결하고 Blueprint로 시간 배율과 비 연출을 제어했습니다.",
         "collaboration_details": {
-            "team_size": "4명으로 시작, 최종 3명",
+            "team_size": "최종 3명",
             "my_role": "팀장, 스테이지, 캐릭터, 시간 제어",
             "team_roles": [
                 "저는 팀장을 맡아 스테이지와 캐릭터 조작, 애니메이션, 시간 제어와 비 연출을 개발했습니다.",
@@ -16,10 +16,16 @@ window.PORTFOLIO_PROJECT_KO = {
             ],
             "collaboration_tools": [
                 "Git",
-                "GitHub",
+                "GitHub Projects",
                 "Google Drive"
             ],
-            "team_dynamics": "네 명으로 시작해 한 명이 빠진 뒤 세 명이 완성했습니다. 팀장으로서 작업 순서를 정하고 진행 상황을 공유했습니다. 프로젝트 이름을 바꾼 뒤 빌드가 중단됐을 때는 참조 경로를 고치고 설정 파일을 Git으로 관리하는 규칙을 제안했습니다."
+            "team_heading": "주간 목표를 하루 단위로 나눈 이유",
+            "team_dynamics": "초기 기획을 마친 뒤 한동안 팀에 공백이 생겼습니다. 이후 원격으로 팀원이 합류했지만 일부 작업은 여전히 늦어졌습니다. 저는 주간 회의 전에 어디서 일이 막혔는지 알 수 있도록 주간 목표를 하루 단위로 나눴습니다. 보스전은 패턴 기획과 난이도 조정을 별개로 등록했습니다. 매일 짧게 모여 GitHub Projects에서 진행 상황을 확인하고, 주간 회의에서는 담당과 우선순위를 조정했습니다. 팀은 별도 스테이지로 기획했던 2D 구간도 보스전 안에 넣기로 했습니다.",
+            "team_issues": [
+                { "label": "보스 패턴 기획서 작성", "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/issues/2" },
+                { "label": "보스 패턴 밸런싱", "href": "https://github.com/Team-Illegal-Design-Club/EdgeDrive/issues/3" }
+            ],
+            "stage_plan": [["초기 기획", "훈련장 → 2D 러닝 스테이지 → 3D 보스전"], ["수정 기획", "훈련장 → 3D 보스전 (전투 중 2D 입력 패턴)"]]
         },
         "technical_challenges": [
             "시점 입력은 EDHeroComponent에서 처리했습니다. EDMovementComponent에서는 카메라의 앞쪽과 오른쪽을 기준으로 이동 입력을 조합해 대각선으로도 회피할 수 있게 했습니다.",
@@ -320,7 +326,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "my_role": "팀장, 동작 분석, GPU 변형, 편집 도구",
         "subtitle": "애니메이션 과장 변형 플러그인",
         "byline": "팀장 / 3인 팀 / Fab 출시",
-        "description": "원본 애니메이션을 그대로 두고 움직임을 과장하는 플러그인입니다. 동작 분석기와 GPU 변형 기능, Slate 편집기를 만들고 팀원의 렌더링 코드와 연결했습니다.",
+        "description": "주먹을 뻗는 순간을 찾아 팔을 길게 늘리는 동작 분석기와 GPU 변형 기능을 만들었습니다. 팀장으로서 데모에 담을 연출을 고르고 일정을 조율했습니다.",
+        "highlights": [{ "label": "팀장 역할", "href": "overanimation.html#contribution" }],
         "coverAlt": "Fab에 공개한 Dynamic OverAnimation의 대표 이미지",
         "coverLabel": "Dynamic OverAnimation",
         "collaboration_details": {
@@ -407,7 +414,8 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "itch.io Windows 빌드 공개",
         "my_role": "전투 피드백, HUD와 메뉴, 입력",
         "byline": "2026 Epic AI MegaJam / 3인 팀",
-        "description": "전투 중 게임패드로 조작하면 HUD의 키보드 안내가 패드 버튼으로 바뀝니다. 이 전환을 처리하는 코드와 메뉴, 피격 반응을 만들었습니다.",
+        "description": "요새를 호위하는 동안 내 체력과 요새의 체력을 함께 볼 수 있도록 HUD를 만들었습니다. 적의 공격을 끊었는데도 피해를 입던 문제는 경직이 시작될 때 피해 타이머를 취소해 고쳤습니다.",
+        "highlights": [{ "label": "피격 반응", "href": "recycle.html#combat" }],
         "coverAlt": "사막의 보행 요새와 Recycle 게임플레이",
         "downloadLabel": "itch.io"
     }
