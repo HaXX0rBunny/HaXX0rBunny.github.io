@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/recycle/recycle-cover.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261020-hero22">
-    <link rel="stylesheet" href="brand.css?v=20261214-16">
+    <link rel="stylesheet" href="brand.css?v=20261221-3">
     <link rel="stylesheet" href="recycle.css?v=20261214-12">
     <script defer src="analytics.js"></script>
 </head>
@@ -101,7 +101,7 @@
                 <figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/settings-en.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/settings-en.webp" width="2560" height="1400" loading="lazy" alt="English options screen with display, language, vibration and audio settings" data-i18n-attr-alt="recycle.settingsEnAlt"></a><figcaption data-i18n="recycle.settingsEnCaption">English options with display, language, controller vibration and audio settings.</figcaption></figure>
                 <figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/settings-ko.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/settings-ko.webp" width="2560" height="1400" loading="lazy" alt="Korean settings screen during development" data-i18n-attr-alt="recycle.settingsKoAlt"></a><figcaption data-i18n="recycle.settingsKoCaption">An earlier version of the settings menu in Korean.</figcaption></figure>
             </div>
-            <div class="rc-grid rc-text-columns"><article><h3 data-i18n="recycle.focusTitle">Returning control to the right place</h3><p data-i18n="recycle.focusBody">Opening a menu sends input to the UI and focuses the first button. Moving the mouse over a button moves focus with it. Closing settings returns focus to the menu. Gameplay input resumes only when the player returns to the game.</p></article><article><h3 data-i18n="recycle.languageTitle">Updating prompts when the device or language changes</h3><p data-i18n="recycle.languageBody">Switching from the keyboard or mouse to a gamepad changes the button hints, even in a menu that is already open. A local player subsystem tracks the device and looks up the current bindings. The stick also moves the landing marker. English and Korean prompts come from a String Table. Changing language updates existing widgets and saves the choice for the next launch.</p></article></div>
+            <div class="rc-grid rc-text-columns"><article><h3 data-i18n="recycle.focusTitle">Returning control to the right place</h3><p data-i18n="recycle.focusBody">Opening a menu sends input to the UI and focuses the first button. Moving the mouse over a button moves focus with it. Closing settings returns focus to the menu. Gameplay input resumes only when the player returns to the game.</p></article><article><h3 data-i18n="recycle.languageTitle">Updating prompts when the device or language changes</h3><p data-i18n="recycle.languageBody">Pick up a gamepad with the menu open and its confirm and back buttons replace Enter and Esc. The combat HUD reads the active bindings for that device and hides prompts for unbound actions. I used a String Table so switching between Korean and English updates open widgets. The game remembers the language on the next launch.</p></article></div>
             <div class="rc-split" id="cinematic-input">
                 <figure class="rc-photo "><a class="rc-image-link" href="Assets/images/recycle/cinematic-skip.webp" target="_blank" rel="noopener" aria-label="View screenshot at full size" data-i18n-attr-aria-label="recycle.openImage"><img src="Assets/images/recycle/cinematic-skip.webp" width="2560" height="1400" loading="lazy" alt="Fortress cinematic with a hold-to-skip prompt at the lower right" data-i18n-attr-alt="recycle.cinematicAlt"></a><figcaption data-i18n="recycle.cinematicCaption">Hold-to-skip prompt in the lower right.</figcaption></figure>
                 <div><h3 data-i18n="recycle.cinematicTitle">Input during cinematics</h3><p data-i18n="recycle.cinematicBody">If a player held a key as a cutscene started, the game could keep processing it. I cleared held inputs at the transition and restored control when the scene ended. A prompt shows which key to hold to skip.</p></div>
@@ -189,7 +189,7 @@ return FVector2D(
         </div>
     </footer>
 
-    <script src="locale.js?v=20261221-2"></script>
+    <script src="locale.js?v=20261221-3"></script>
     <script src="detail-shell.js?v=20261214-16"></script>
 </body>
 </html>

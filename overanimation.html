@@ -13,7 +13,7 @@
     <meta property="og:image" content="https://haxx0rbunny.github.io/Assets/images/overanimation/dynamic-overanimation-hero.webp">
     <link rel="preload" href="Assets/fonts/space-grotesk.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css?v=20261019-ppt21">
-    <link rel="stylesheet" href="brand.css?v=20261221-2">
+    <link rel="stylesheet" href="brand.css?v=20261221-3">
     <script defer src="analytics.js"></script>
 </head>
 <body class="overanim-page">
@@ -95,6 +95,7 @@
                 <a href="#logic" data-oa-key="sectionNav.logic">Troubleshooting</a>
                 <a href="#validation" data-oa-key="sectionNav.validation">Editor</a>
                 <a href="#product" data-oa-key="sectionNav.product">Product</a>
+                <a href="#impact" data-oa-key="sectionNav.impact">Landings and stops</a>
             </div>
         </nav>
 
@@ -686,6 +687,42 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
                 </aside>
             </div>
         </section>
+
+        <section class="overanim-section" id="impact">
+            <div class="container presentation-sheet">
+                <header class="overanim-section-heading">
+                    <span>08</span>
+                    <div>
+                        <p class="section-kicker" data-oa-key="impact.kicker">Unreleased test build</p>
+                        <h2 data-oa-key="impact.title">Giving landings and stops a sense of weight</h2>
+                        <p data-oa-key="impact.lede">In our team demo, the arm stretched to emphasize a punch. After release, I wanted players to feel the character’s weight as the foot hit the ground. I made the right calf compress and rebound, using a mask to limit deformation near the knee and ankle.</p>
+                    </div>
+                </header>
+
+                <figure>
+                    <figcaption>
+                        <h3 data-oa-key="impact.landing">Landing</h3>
+                        <p data-oa-key="impact.landingBody">Fall speed just before landing determines how much the calf compresses. I toned down the bulge just below the knee.</p>
+                    </figcaption>
+                    <a href="Assets/images/overanimation/impact-landing.png" target="_blank" rel="noopener noreferrer">
+                        <img src="Assets/images/overanimation/impact-landing.png" width="1080" height="374" loading="lazy" alt="In the same landing pose, the upper calf bulges less in the right panel than in the middle one." data-oa-key="impact.landingAlt" data-oa-attr="alt">
+                        <span data-oa-key="impact.order">From left to right, effect off, before tuning, after tuning</span>
+                        <span data-i18n="index.fullSize">Open original in a new tab</span>
+                    </a>
+                </figure>
+                <figure>
+                    <figcaption>
+                        <h3 data-oa-key="impact.stop">Stopping</h3>
+                        <p data-oa-key="impact.stopBody">For stops and reversals, I used the change in horizontal velocity. I made the calf widen a little more so the effect was visible even on a moderate stop.</p>
+                    </figcaption>
+                    <a href="Assets/images/overanimation/impact-stop.png" target="_blank" rel="noopener noreferrer">
+                        <img src="Assets/images/overanimation/impact-stop.png" width="1080" height="374" loading="lazy" alt="In the same stopping pose, the calf on the planted leg is wider in the right panel than in the middle one." data-oa-key="impact.stopAlt" data-oa-attr="alt">
+                        <span data-oa-key="impact.order">From left to right, effect off, before tuning, after tuning</span>
+                        <span data-i18n="index.fullSize">Open original in a new tab</span>
+                    </a>
+                </figure>
+            </div>
+        </section>
     </main>
 
     <footer class="more-work">
@@ -707,8 +744,8 @@ if (bSameSource &amp;&amp; bSameRoute &amp;&amp; bNearbyContact &amp;&amp;
         </div>
     </footer>
 
-    <script src="locale.js?v=20261221-2"></script>
-    <script src="overanimation.ko.js?v=20261221-2"></script>
+    <script src="locale.js?v=20261221-3"></script>
+    <script src="overanimation.ko.js?v=20261221-3"></script>
     <script src="overanimation-localize.js"></script>
     <script src="detail-shell.js?v=20261214-16"></script>
     <script src="code-view.js?v=20261017-theme16"></script>

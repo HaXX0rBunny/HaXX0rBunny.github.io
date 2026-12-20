@@ -848,7 +848,8 @@ main > nav:is(.rc-nav,.huntress-section-nav,.overanim-section-nav) a[aria-curren
     }
     .work-heading h2 { font-size: clamp(26px,6vw,36px); }
     .work-heading h2:lang(en) { font-size: clamp(24px,5.1vw,36px); }
-    .work-heading nav { width: 100%; }
+    .work-heading nav { display: grid; grid-template-columns: repeat(3, 1fr); width: min(100%, 460px); column-gap: 0; }
+    .work-heading nav a { justify-content: center; }
     :is(.overanim-hero,.huntress-hero) h1 { font-family: var(--roman); font-weight: 400; letter-spacing: -.035em; }
     .reel-controls { bottom: 24px; }
     .reel-controls a { font-size: 14px; margin-right: 3px; }
@@ -875,7 +876,6 @@ main > nav:is(.rc-nav,.huntress-section-nav,.overanim-section-nav) a[aria-curren
     .reach .contact-art { width: min(22%,115px); }
     .closing .site-footer-content span { display: none; }
     .work-grid { margin-top: 24px; }
-    .work-heading nav { column-gap: 14px; }
     .pose-divider::after { width: 40px; height: 40px; font-size: 18px; }
     .overanim-section > .presentation-sheet, .huntress-section > .presentation-sheet { width: calc(100% - 40px); padding: 28px 0; }
 }
@@ -921,7 +921,6 @@ main > nav:is(.rc-nav,.huntress-section-nav,.overanim-section-nav) a[aria-curren
     html[data-color-scheme] { --margin: 16px; }
     .navbar .nav-controls::before, .reel .discipline::after { display: none; }
     .portfolio .navbar .nav-logo { font-size: 14px; }
-    .work-heading nav { column-gap: 12px; }
     .work-links { column-gap: 11px; }
     #work-gametechlab .work-links a { font-size: 13px; }
 }
@@ -985,6 +984,21 @@ main > nav:is(.rc-nav,.huntress-section-nav,.overanim-section-nav) a[aria-curren
 .field-study a { display: inline-block; color: var(--color-primary); margin: 14px 22px 0 0; font-size: 15px; font-weight: 600; }
 .field-study a:hover { text-decoration: underline; text-underline-offset: 4px; }
 .field-study ol { list-style: none; margin: 0; padding: 0; }
+#impact figure {
+    display: grid; grid-template-columns: 1fr minmax(0,3fr); gap: 24px;
+    align-items: center; margin: 28px 0 0;
+}
+#impact h3 { font-size: 21px; letter-spacing: -.025em; }
+#impact figcaption p { margin: 10px 0 0; font-size: 16px; line-height: 1.75; color: var(--color-text-secondary); }
+#impact a {
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px;
+    font-size: 14px; color: var(--color-text-secondary); cursor: zoom-in;
+}
+#impact img { width: 100%; height: auto; }
+#impact a span:last-child { color: var(--color-primary); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 960px) {
+    #impact figure { grid-template-columns: minmax(0,1fr); gap: 14px; }
+}
 .pose-samples li { display: grid; grid-template-columns: 85px 1fr; align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--color-card-border); }
 .pose-samples b { font: 600 21px/1.25 var(--display); font-variant-numeric: tabular-nums; }
 .pose-samples li:nth-child(2) { color: var(--color-primary); font-weight: 700; }

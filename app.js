@@ -102,9 +102,9 @@ const projectsData = {
         "my_role": "Gameplay and systems programmer",
         "technologies": ["C", "CProcessing", "FMOD"],
         "byline": "Gameplay / Team of 2",
-        "cardSummary": "I programmed the boss and its projectile pool in C. When projectiles froze at 120 Hz, I changed how the game divided each frame into movement steps.",
+        "cardSummary": "I programmed the boss and its projectile pool in C. When projectiles froze at 120 fps, I changed how the game divided each frame into movement steps.",
         "description": "I programmed the boss’s attacks, hit reactions and death, along with collision detection. Each projectile returns to a pool when its attack ends.",
-        "source_note": "At 120 Hz a frame takes about 8.3 ms. Our movement loop counted whole 10 ms steps, so it ran zero times. I split the frame into three equal steps and checked for collisions after each move.",
+        "source_note": "At 120 fps a frame takes about 8.3 ms. Our movement loop counted whole 10 ms steps, so it ran zero times. I split the frame into three equal steps and checked for collisions after each move.",
         "highlights": [
             {"label": "Boss state changes in C", "href": "https://github.com/HaXX0rBunny/APETI/commit/4a10d7fc5a4c4706954347e10d445597a5fc70b1"},
             {"label": "View the change in bullet.c", "issue": "projectile_timestep", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
@@ -134,9 +134,9 @@ const projectsData = {
         ],
         "troubleshooting": {
             "projectile_timestep": {
-                "title": "Why projectiles froze at 120 Hz",
-                "problem": "Projectile movement could slow down at 60 Hz and stop updating at frame times below 0.01 seconds.",
-                "root_cause": "At 120 Hz, a frame lasts about 8.3 ms. The loop counted only whole 10 ms steps, so it skipped movement entirely.",
+                "title": "Why projectiles froze at 120 fps",
+                "problem": "Projectile movement could slow down at 60 fps and stop updating at frame times below 0.01 seconds.",
+                "root_cause": "At 120 fps, a frame lasts about 8.3 ms. The loop counted only whole 10 ms steps, so it skipped movement entirely.",
                 "solution": "I changed the loop in bullet.c to run three times per frame. Each pass uses a time step of dt / 3 to move the projectile and check for collisions.",
                 "result": "Projectiles now move even when a frame takes less than 10 ms."
             },
@@ -229,7 +229,7 @@ const projectsData = {
             "FBX SDK"
         ],
         "byline": "KRAFTON Jungle / 14 weeks, teams of 3–4",
-        "cardSummary": "I started with collision handling in a brick breaker, then built tools for importing 3D models and editing scenes. I worked on lighting, shadows and character animation, and built a collision editor. For our final game, Cyber Runner, I handled the combat HUD and scene transitions.",
+        "cardSummary": "I built tools for teammates to place models and save scenes, then cut the cost of drawing thousands of copies of the same mesh. In the final week I used the engine to build the combat HUD and scene transitions for Cyber Runner.",
         "description": "Over 14 weeks I worked on a DirectX 11 renderer and editor tools in rotating teams. I packaged Engine Dive for Windows and connected the combat HUD and scene transitions in Cyber Runner.",
         "title": "C++ Game Engine Development",
         "views": [["shadows", "gametechlab/evidence/week08-shadow.png"], ["physics"], ["combat", "gametechlab/evidence/week14-cyber-runner-boss-combat.png"]],
@@ -344,7 +344,7 @@ const projectsData = {
             ]
         },
         "highlights": [
-            { "label": "Mesh import", "href": "gametechlab.html#week04/evidence" },
+            { "label": "50k objects", "href": "gametechlab.html#week05/troubleshooting" },
             { "label": "Skinning", "href": "gametechlab.html#week10/evidence" },
             { "label": "Scene changes", "href": "gametechlab.html#week14/troubleshooting" }
         ]

@@ -73,9 +73,9 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "게임 프로젝트",
         "my_role": "게임플레이와 시스템 개발",
         "byline": "게임플레이 / 2인 팀",
-        "cardSummary": "C로 보스의 행동과 발사체 풀을 구현했습니다. 120Hz에서 발사체가 멈추는 문제는 한 프레임을 세 구간으로 나눠 해결했습니다.",
+        "cardSummary": "C로 보스의 행동과 발사체 풀을 구현했습니다. 120fps에서 발사체가 멈추는 문제는 한 프레임을 세 구간으로 나눠 해결했습니다.",
         "description": "보스가 공격하다가 맞거나 쓰러질 때의 상태 전환과 충돌 판정을 구현했습니다. 공격이 끝나면 발사체를 풀에 돌려보내 다음 공격에 다시 썼습니다.",
-        "source_note": "120Hz에서 한 프레임은 약 8.3ms입니다. 10ms가 지날 때마다 한 번씩 이동하도록 만든 코드가 이보다 짧은 프레임에서는 한 번도 실행되지 않았습니다.",
+        "source_note": "한 프레임이 10ms보다 짧으면 이동 횟수가 0이 됐습니다. 프레임 시간을 셋으로 나누고 각 구간에서 발사체를 옮긴 뒤 충돌을 검사했습니다.",
         "highlights": [
             {"label": "보스 상태 전환 코드", "href": "https://github.com/HaXX0rBunny/APETI/commit/4a10d7fc5a4c4706954347e10d445597a5fc70b1"},
             {"label": "bullet.c 수정 코드", "issue": "projectile_timestep", "href": "https://github.com/HaXX0rBunny/APETI/commit/1398ef09c783d242d40dde9ab30b02dbf2123aec"}
@@ -102,11 +102,11 @@ window.PORTFOLIO_PROJECT_KO = {
         ],
         "troubleshooting": {
             "projectile_timestep": {
-                "problem": "60Hz에서 발사체가 느려졌고 한 프레임이 10ms보다 짧아지면 아예 멈췄습니다.",
-                "root_cause": "프레임 시간을 0.01초로 나눈 뒤 소수점을 버렸습니다. 120Hz에서는 한 프레임이 약 0.008초여서 업데이트 횟수가 0이 됐습니다.",
+                "problem": "60fps에서 발사체가 느려졌고 한 프레임이 10ms보다 짧아지면 아예 멈췄습니다.",
+                "root_cause": "프레임 시간을 0.01초로 나눈 뒤 소수점을 버렸습니다. 120fps에서는 한 프레임이 약 0.008초여서 업데이트 횟수가 0이 됐습니다.",
                 "solution": "bullet.c의 반복문을 프레임마다 세 번 실행하도록 바꿨습니다. 매번 프레임 시간의 3분의 1(dt / 3)만큼 이동을 계산한 뒤 충돌을 검사했습니다.",
                 "result": "프레임 간격이 10ms보다 짧을 때도 발사체가 움직입니다.",
-                "title": "120Hz에서 멈추던 발사체"
+                "title": "120fps에서 멈추던 발사체"
             },
             "enemy_patrol_collision": {
                 "problem": "순찰하던 적이 벽에 파고들거나 발판 끝을 넘어선 뒤에야 방향을 바꿨습니다.",
@@ -203,7 +203,7 @@ window.PORTFOLIO_PROJECT_KO = {
         "scope_label": "에디터, 렌더링, 게임 실행",
         "my_role": "엔진과 게임플레이 개발",
         "byline": "크래프톤 정글 게임테크랩 3기 / 14주, 3~4인 팀",
-        "cardSummary": "벽돌 깨기 게임의 충돌 처리부터 시작해 3D 장면 편집과 실시간 그림자를 구현했습니다. 캐릭터에 FBX 애니메이션을 연결하고 충돌체 편집기를 만들었습니다. 마지막 팀 게임 Cyber Runner에서는 전투 UI와 장면 전환을 맡았습니다.",
+        "cardSummary": "팀원들이 게임에 쓸 장면을 직접 구성할 수 있도록 에디터를 만들었습니다. 같은 모델을 많이 배치할 때 드는 렌더링 비용을 줄이고, 마지막 주에는 이 엔진으로 만든 Cyber Runner의 전투 UI와 장면 전환을 맡았습니다.",
         "description": "14주 동안 팀을 바꿔 가며 DirectX 11 렌더러와 에디터를 개발했습니다. Engine Dive에서는 Windows 빌드를, Cyber Runner에서는 전투 UI와 비동기 장면 전환을 맡았습니다.",
         "title": "C++ 게임 엔진 개발",
         "coverAlt": "캐릭터의 뼈대에 맞춰 충돌체를 배치하는 물리 에셋 편집기",
@@ -315,7 +315,7 @@ window.PORTFOLIO_PROJECT_KO = {
         },
         "subtitle": "C++ 게임 엔진 개발",
         "highlights": [
-            { "label": "모델 로딩", "href": "gametechlab.html#week04/evidence" },
+            { "label": "5만 개 렌더링", "href": "gametechlab.html#week05/troubleshooting" },
             { "label": "스키닝", "href": "gametechlab.html#week10/evidence" },
             { "label": "장면 전환", "href": "gametechlab.html#week14/troubleshooting" }
         ]
